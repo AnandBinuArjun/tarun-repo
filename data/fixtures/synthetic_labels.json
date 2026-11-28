@@ -1,0 +1,93 @@
+{
+  "synthetic_warning": "FOR SMOKE TESTS ONLY",
+  "labels": [
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000001",
+      "vulnerability_class": "CWE-89",
+      "present": "present",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-dvwa-vuln-v1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000002",
+      "vulnerability_class": "CWE-89",
+      "present": "absent",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-dvwa-patched-v2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000003",
+      "vulnerability_class": "CWE-79",
+      "present": "present",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-js-vuln-v1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000004",
+      "vulnerability_class": "CWE-79",
+      "present": "absent",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-js-patched-v2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000005",
+      "vulnerability_class": "CWE-22",
+      "present": "present",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-wg-vuln-v1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000006",
+      "vulnerability_class": "CWE-22",
+      "present": "unknown",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-wg-unk-v1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000007",
+      "vulnerability_class": "CWE-798",
+      "present": "present",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-cfg-vuln-v1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000008",
+      "vulnerability_class": "CWE-89",
+      "present": "present",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-api-vuln-v1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000009",
+      "vulnerability_class": "CWE-89",
+      "present": "absent",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-api-patched-v2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000010",
+      "vulnerability_class": "CWE-79",
+      "present": "present",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-portal-vuln-v1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000011",
+      "vulnerability_class": "CWE-798",
+      "present": "absent",
+      "independent_verifier": "synthetic_fixture_generator",
+      "verification_evidence": "SYNTHETIC SMOKE TEST LABEL for snap-portal-patched-v2"
+    }
+  ]
+}

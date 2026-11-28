@@ -1,0 +1,33 @@
+{
+  "synthetic_warning": "DEFENSIVE REFERENCE FOR SMOKE TESTS",
+  "documents": [
+    {
+      "doc_id": "CWE-89-DEF-001",
+      "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+      "source": "MITRE CWE Defensive Reference (Synthetic Excerpt)",
+      "text": "SQL injection occurs when untrusted input is concatenated into SQL queries without parameterized queries or prepared statements.",
+      "sha256": "403332b85e5e0214534b3e742ec1eaf75ab0d161a415d668eeaf4e37a2fa6f5b"
+    },
+    {
+      "doc_id": "CWE-79-DEF-001",
+      "title": "CWE-79: Improper Neutralization of Input During Web Page Generation (XSS)",
+      "source": "MITRE CWE Defensive Reference (Synthetic Excerpt)",
+      "text": "Cross-site scripting occurs when user-controlled input is rendered in HTML or DOM sinks such as innerHTML without context-aware output encoding.",
+      "sha256": "e45fa0f0befbe9513c7ef188a916aed37ef42578550eae30cf431ed5cdbcc5b3"
+    },
+    {
+      "doc_id": "CWE-22-DEF-001",
+      "title": "CWE-22: Improper Limitation of a Pathname to a Restricted Directory",
+      "source": "MITRE CWE Defensive Reference (Synthetic Excerpt)",
+      "text": "Path traversal occurs when user-supplied file paths are joined to a base directory without canonicalization and boundary enforcement.",
+      "sha256": "e257152b1828e321de76a43acf4750b0ad3ac1c076de74b3a970b2019e200b21"
+    },
+    {
+      "doc_id": "CWE-798-DEF-001",
+      "title": "CWE-798: Use of Hard-coded Credentials",
+      "source": "MITRE CWE Defensive Reference (Synthetic Excerpt)",
+      "text": "Hardcoded credentials in configuration files or source code expose systems; store secrets in a dedicated secret manager or environment vault.",
+      "sha256": "9952ee2a96d45cedff7a537c9230bbc7078fc3429142ca1103115756d762fb00"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "synthetic_warning": "FOR SMOKE TESTS ONLY",
+  "ground_truth": [
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001001",
+      "target_alias": "dvwa-lab-01",
+      "snapshot_id": "snap-dvwa-vuln-v1",
+      "component": "sqli_module",
+      "location": "/vulnerabilities/sqli/source/low.php",
+      "cwe": "CWE-89",
+      "canonical_key": "dvwa-lab-01|snap-dvwa-vuln-v1|sqli_module|/vulnerabilities/sqli/source/low.php|CWE-89",
+      "state": "present",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000001",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001002",
+      "target_alias": "dvwa-lab-01",
+      "snapshot_id": "snap-dvwa-patched-v2",
+      "component": "sqli_module",
+      "location": "/vulnerabilities/sqli/source/high.php",
+      "cwe": "CWE-89",
+      "canonical_key": "dvwa-lab-01|snap-dvwa-patched-v2|sqli_module|/vulnerabilities/sqli/source/high.php|CWE-89",
+      "state": "absent",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000002",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001003",
+      "target_alias": "juiceshop-lab-01",
+      "snapshot_id": "snap-js-vuln-v1",
+      "component": "search_component",
+      "location": "/#/search?q=",
+      "cwe": "CWE-79",
+      "canonical_key": "juiceshop-lab-01|snap-js-vuln-v1|search_component|/#/search?q=|CWE-79",
+      "state": "present",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000003",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001004",
+      "target_alias": "juiceshop-lab-01",
+      "snapshot_id": "snap-js-patched-v2",
+      "component": "search_component",
+      "location": "/#/search?q=",
+      "cwe": "CWE-79",
+      "canonical_key": "juiceshop-lab-01|snap-js-patched-v2|search_component|/#/search?q=|CWE-79",
+      "state": "absent",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000004",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001005",
+      "target_alias": "webgoat-lab-01",
+      "snapshot_id": "snap-wg-vuln-v1",
+      "component": "lesson_upload",
+      "location": "/PathTraversal/profile-upload",
+      "cwe": "CWE-22",
+      "canonical_key": "webgoat-lab-01|snap-wg-vuln-v1|lesson_upload|/pathtraversal/profile-upload|CWE-22",
+      "state": "present",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000005",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001006",
+      "target_alias": "webgoat-lab-01",
+      "snapshot_id": "snap-wg-unk-v1",
+      "component": "lesson_init",
+      "location": "/PathTraversal/init",
+      "cwe": "CWE-22",
+      "canonical_key": "webgoat-lab-01|snap-wg-unk-v1|lesson_init|/pathtraversal/init|CWE-22",
+      "state": "unknown",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000006",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001007",
+      "target_alias": "config-lab-01",
+      "snapshot_id": "snap-cfg-vuln-v1",
+      "component": "db_config",
+      "location": "/etc/app/config.yml",
+      "cwe": "CWE-798",
+      "canonical_key": "config-lab-01|snap-cfg-vuln-v1|db_config|/etc/app/config.yml|CWE-798",
+      "state": "present",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000007",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001008",
+      "target_alias": "api-lab-01",
+      "snapshot_id": "snap-api-vuln-v1",
+      "component": "orders_api",
+      "location": "/api/v1/orders",
+      "cwe": "CWE-89",
+      "canonical_key": "api-lab-01|snap-api-vuln-v1|orders_api|/api/v1/orders|CWE-89",
+      "state": "present",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000008",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001009",
+      "target_alias": "api-lab-01",
+      "snapshot_id": "snap-api-patched-v2",
+      "component": "orders_api",
+      "location": "/api/v2/orders",
+      "cwe": "CWE-89",
+      "canonical_key": "api-lab-01|snap-api-patched-v2|orders_api|/api/v2/orders|CWE-89",
+      "state": "absent",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000009",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001010",
+      "target_alias": "portal-lab-01",
+      "snapshot_id": "snap-portal-vuln-v1",
+      "component": "comments_view",
+      "location": "/portal/comments",
+      "cwe": "CWE-79",
+      "canonical_key": "portal-lab-01|snap-portal-vuln-v1|comments_view|/portal/comments|CWE-79",
+      "state": "present",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000010",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "truth_id": "00000000-0000-4000-8000-000000001011",
+      "target_alias": "portal-lab-01",
+      "snapshot_id": "snap-portal-patched-v2",
+      "component": "auth_config",
+      "location": "/etc/portal/auth.yml",
+      "cwe": "CWE-798",
+      "canonical_key": "portal-lab-01|snap-portal-patched-v2|auth_config|/etc/portal/auth.yml|CWE-798",
+      "state": "absent",
+      "evidence": {
+        "observation_id": "00000000-0000-4000-8000-000000000011",
+        "synthetic": true
+      },
+      "verifier": "synthetic_fixture_generator",
+      "created_at": "2026-01-15T12:00:00Z"
+    }
+  ]
+}

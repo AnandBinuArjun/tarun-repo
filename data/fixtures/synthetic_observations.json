@@ -1,0 +1,214 @@
+{
+  "synthetic_warning": "FOR SMOKE TESTS ONLY",
+  "observations": [
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000001",
+      "target_alias": "dvwa-lab-01",
+      "snapshot_id": "snap-dvwa-vuln-v1",
+      "family_id": "fam-dvwa",
+      "evidence_type": "source_snippet",
+      "sanitised_text": "SELECT first_name, last_name FROM users WHERE user_id = '$id' concatenated directly without prepared statement.",
+      "structured_features": {
+        "language": "php",
+        "has_user_input": true,
+        "uses_prepared_stmt": false,
+        "status_code": 200
+      },
+      "source": "sanitised_code_review_export",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "70b17db0423ab684ee0905f5ec293fabc03e67fe81284e376c3aeb07de536225",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000002",
+      "target_alias": "dvwa-lab-01",
+      "snapshot_id": "snap-dvwa-patched-v2",
+      "family_id": "fam-dvwa",
+      "evidence_type": "source_snippet",
+      "sanitised_text": "Prepared statement PDO::prepare('SELECT first_name, last_name FROM users WHERE user_id = :id') with bound integer parameter.",
+      "structured_features": {
+        "language": "php",
+        "has_user_input": true,
+        "uses_prepared_stmt": true,
+        "status_code": 200
+      },
+      "source": "sanitised_code_review_export",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "ee30625f3953ad0cc6139fcf4915ba2686ac304a98a44785529387a10f924ee5",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000003",
+      "target_alias": "juiceshop-lab-01",
+      "snapshot_id": "snap-js-vuln-v1",
+      "family_id": "fam-juiceshop",
+      "evidence_type": "http_response",
+      "sanitised_text": "Reflected search query parameter q rendered unescaped inside innerHTML DOM sink in search results template.",
+      "structured_features": {
+        "language": "typescript",
+        "has_user_input": true,
+        "uses_output_encoding": false,
+        "status_code": 200
+      },
+      "source": "sanitised_http_trace",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "f50c38e2d32fffdf83231610987b7f26c8b4e79f47a59c5226a07df686abe9df",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000004",
+      "target_alias": "juiceshop-lab-01",
+      "snapshot_id": "snap-js-patched-v2",
+      "family_id": "fam-juiceshop",
+      "evidence_type": "http_response",
+      "sanitised_text": "Search query parameter q sanitized via DomSanitizer and HTML entity encoding before rendering.",
+      "structured_features": {
+        "language": "typescript",
+        "has_user_input": true,
+        "uses_output_encoding": true,
+        "status_code": 200
+      },
+      "source": "sanitised_http_trace",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "8f73d18fd1afc405240d2eb78bc49dfcacbaba08bb74d434e3e660fcf7f2a968",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000005",
+      "target_alias": "webgoat-lab-01",
+      "snapshot_id": "snap-wg-vuln-v1",
+      "family_id": "fam-webgoat",
+      "evidence_type": "source_snippet",
+      "sanitised_text": "File download handler joins basePath with user-supplied filename parameter without canonical path check or traversal filter.",
+      "structured_features": {
+        "language": "java",
+        "has_user_input": true,
+        "uses_path_canonicalization": false,
+        "status_code": 200
+      },
+      "source": "sanitised_code_review_export",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "1942e2224b7183f07b78818b75642907bd4b9dfab750b4d04415c864aeb28f99",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000006",
+      "target_alias": "webgoat-lab-01",
+      "snapshot_id": "snap-wg-unk-v1",
+      "family_id": "fam-webgoat",
+      "evidence_type": "log_excerpt",
+      "sanitised_text": "Truncated application log showing HTTP 500 error during file handler initialization; source code unavailable.",
+      "structured_features": {
+        "language": "java",
+        "has_user_input": false,
+        "uses_path_canonicalization": false,
+        "status_code": 500
+      },
+      "source": "sanitised_app_log",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "d0c9c674b90109469a3a8e3afc4a142e786f97d1ee1d10eb2521e96fa901aa2d",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000007",
+      "target_alias": "config-lab-01",
+      "snapshot_id": "snap-cfg-vuln-v1",
+      "family_id": "fam-config",
+      "evidence_type": "config_snippet",
+      "sanitised_text": "Hardcoded default database credential placeholder in legacy service configuration file with weak password policy.",
+      "structured_features": {
+        "language": "yaml",
+        "has_user_input": false,
+        "uses_secret_manager": false,
+        "status_code": 0
+      },
+      "source": "sanitised_config_export",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "7cad25a90e2dc52df17de5df117a60a6419ddc719de13a1159956a6e6879d25d",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000008",
+      "target_alias": "api-lab-01",
+      "snapshot_id": "snap-api-vuln-v1",
+      "family_id": "fam-api",
+      "evidence_type": "source_snippet",
+      "sanitised_text": "Order lookup endpoint builds SQL query via string formatting f'SELECT * FROM orders WHERE id={order_id}'.",
+      "structured_features": {
+        "language": "python",
+        "has_user_input": true,
+        "uses_prepared_stmt": false,
+        "status_code": 200
+      },
+      "source": "sanitised_code_review_export",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "ca9bcb2b9e95580fc289ac422e96db4eb398ea25f3f801d78a92f356bc7ce831",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000009",
+      "target_alias": "api-lab-01",
+      "snapshot_id": "snap-api-patched-v2",
+      "family_id": "fam-api",
+      "evidence_type": "source_snippet",
+      "sanitised_text": "Order lookup endpoint uses SQLAlchemy parameterized bindparam('order_id') with integer type validation.",
+      "structured_features": {
+        "language": "python",
+        "has_user_input": true,
+        "uses_prepared_stmt": true,
+        "status_code": 200
+      },
+      "source": "sanitised_code_review_export",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "57df8862d9185343f5686bdca131e8aa44179ccc8f528d9a8d68b35bbcca7910",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000010",
+      "target_alias": "portal-lab-01",
+      "snapshot_id": "snap-portal-vuln-v1",
+      "family_id": "fam-portal",
+      "evidence_type": "http_response",
+      "sanitised_text": "Comment field echoes raw script tag payload in HTML response without Content-Security-Policy or escaping.",
+      "structured_features": {
+        "language": "javascript",
+        "has_user_input": true,
+        "uses_output_encoding": false,
+        "status_code": 200
+      },
+      "source": "sanitised_http_trace",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "5b74aedc875a6ddf7afa96656709393f614090d369300238b3e214363dffc8b9",
+      "is_synthetic": true
+    },
+    {
+      "schema_version": "1.0.0",
+      "observation_id": "00000000-0000-4000-8000-000000000011",
+      "target_alias": "portal-lab-01",
+      "snapshot_id": "snap-portal-patched-v2",
+      "family_id": "fam-portal",
+      "evidence_type": "config_snippet",
+      "sanitised_text": "Secrets loaded exclusively from runtime environment vault; no hardcoded credentials in repository config.",
+      "structured_features": {
+        "language": "yaml",
+        "has_user_input": false,
+        "uses_secret_manager": true,
+        "status_code": 0
+      },
+      "source": "sanitised_config_export",
+      "collection_time": "2026-01-15T12:00:00Z",
+      "sha256": "e7e473e55691a4097c4a1b949b49d6ad22e8162849b5846236c21579df6378d7",
+      "is_synthetic": true
+    }
+  ]
+}

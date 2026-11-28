@@ -1,0 +1,2 @@
+# Reproducibility manifest
+Record Git commit, dependency lock hash, OS, Python, CPU/GPU/RAM, target image hashes, snapshot IDs, evidence/dataset/split hashes, model digest, corpus hash, hyperparameters, thresholds, seed, runtime settings, start/end UTC and failures. Store immutable run directories with config, predictions, logs, reviews and metrics. Publish sanitised data where licence and ethics permit; otherwise publish schema and synthetic fixtures with access limitations. Document nondeterminism and tolerances. Never overwrite original runs.

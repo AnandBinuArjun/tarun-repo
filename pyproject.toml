@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aipt-rf"
+version = "0.1.0"
+description = "AIPT-RF: Reproducible academic research framework comparing manual evidence assessment with VulnForest, VulnNeural, and VulnReason."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "PyYAML>=6.0.2,<7.0.0",
+    "click>=8.1.7,<9.0.0",
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn>=0.32.0,<1.0.0",
+    "SQLAlchemy>=2.0.36,<3.0.0",
+    "alembic>=1.14.0,<2.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "python-multipart>=0.0.12,<1.0.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "numpy>=1.26.4,<3.0.0",
+    "pandas>=2.2.3,<3.0.0",
+    "scipy>=1.14.1,<2.0.0",
+    "scikit-learn>=1.5.2,<2.0.0",
+    "joblib>=1.4.2,<2.0.0",
+    "torch>=2.5.1,<3.0.0",
+    "faiss-cpu>=1.9.0,<2.0.0",
+]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+    "pytest-asyncio>=0.24.0,<2.0.0",
+    "aiosqlite>=0.20.0,<1.0.0",
+]
+
+[project.scripts]
+aipt = "aipt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+asyncio_mode = "auto"

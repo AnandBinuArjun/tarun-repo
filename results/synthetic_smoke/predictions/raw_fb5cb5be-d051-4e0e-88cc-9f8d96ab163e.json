@@ -1,0 +1,244 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "223c2b51-8c0d-486a-8cff-c27c8b3aa1c3",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000001",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.468958,
+        "CWE-79": 0.501861,
+        "CWE-798": 0.514454,
+        "CWE-89": 0.493905
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "a61ea02522c259066bd523479cc7d63ef08c522224ed4af02730f633e4ecaf7c",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "6411632f-570f-46d2-a577-daaa9755d4d2",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000002",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.469817,
+        "CWE-79": 0.504629,
+        "CWE-798": 0.512018,
+        "CWE-89": 0.496134
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "cf4162f9a4804edbe8f3bdd43b2f14f2348bdf2137cc363f88b6e0d8e79ed402",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "3e51ad1c-7d9e-4299-86db-b3d732be78c0",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000003",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.475658,
+        "CWE-79": 0.505582,
+        "CWE-798": 0.507225,
+        "CWE-89": 0.494066
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "27b5292b4a81232487278cb83b0e66d1db5ff3b6668bc8c14d92e70fc592ff6d",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "5da414eb-fd61-4aa9-93f5-c6262c5c1516",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000004",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.471717,
+        "CWE-79": 0.502519,
+        "CWE-798": 0.507472,
+        "CWE-89": 0.487678
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "08c3a6e409e33195bd697952de12ffd57b42608da0bae3210559b1b03a0e430a",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "fcdfd50f-e02f-4e50-97e6-1d4657b99bf9",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000005",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.474909,
+        "CWE-79": 0.508886,
+        "CWE-798": 0.506738,
+        "CWE-89": 0.49668
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "4cbc4b9316c470fe3030bbec7ff002c6ab8c262d37a8089d95ff6ef448765210",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "1e29cdd5-406a-40b5-a76f-dee7e6a83c56",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000006",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.476253,
+        "CWE-79": 0.520577,
+        "CWE-798": 0.507655,
+        "CWE-89": 0.486166
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "9dddbea8273976a2c125fc203a72a31919507bf6fc0f20d47f4a7f4156473b6b",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "6e4cd45b-334b-4b62-9d34-170b99c7d047",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000007",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.47188,
+        "CWE-79": 0.499067,
+        "CWE-798": 0.517377,
+        "CWE-89": 0.493217
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "d586467b837ee8e584bdae10670e3ef36402b25b5f1bd8f2f85db7fdd67a8a94",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "afe2dd54-8ba1-4906-8560-233450988e9d",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000008",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.466897,
+        "CWE-79": 0.498535,
+        "CWE-798": 0.514727,
+        "CWE-89": 0.495742
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "2eb160fd562de3a2e41b14f1ff2f31188d543cf4885d65780566574e043dc881",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "316cb62d-616d-46a9-a963-5a1c8be3ddb1",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000009",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.477792,
+        "CWE-79": 0.504164,
+        "CWE-798": 0.509491,
+        "CWE-89": 0.496669
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "f753f506b12a413a8eaacaecfe478a0e3a9255704754e59d198231dbb6be265d",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "800480cf-d346-41f5-8d75-a76748da9607",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000010",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.473299,
+        "CWE-79": 0.504837,
+        "CWE-798": 0.508502,
+        "CWE-89": 0.492951
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "f1564d7590a06c9704a7df493d4b7697da8a01b866feac87fce528b4b0bbe539",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  },
+  {
+    "schema_version": "1.0.0",
+    "prediction_id": "95533750-d4dc-4871-a86e-d9c0d4383ed3",
+    "run_id": "fb5cb5be-d051-4e0e-88cc-9f8d96ab163e",
+    "observation_id": "00000000-0000-4000-8000-000000000011",
+    "payload": {
+      "probabilities": {
+        "CWE-22": 0.476108,
+        "CWE-79": 0.499868,
+        "CWE-798": 0.514977,
+        "CWE-89": 0.489984
+      },
+      "thresholds": {
+        "CWE-22": 0.5,
+        "CWE-79": 0.5,
+        "CWE-798": 0.5,
+        "CWE-89": 0.2
+      }
+    },
+    "sha256": "897d3659c8b032ced1d4b81af54c692eced4f8876ef72673b4d296f7cc83be51",
+    "created_at": "2026-11-28T20:32:10.475523Z"
+  }
+]

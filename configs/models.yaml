@@ -1,0 +1,55 @@
+schema_version: "1.0.0"
+
+features:
+  max_tfidf_features: 512
+  tfidf_ngram_range: [1, 2]
+  min_df: 1
+  numeric_imputation_strategy: "median"
+  categorical_handle_unknown: "ignore"
+
+vuln_forest:
+  model_name: "VulnForest"
+  model_version: "1.0.0"
+  n_estimators: 200
+  max_depth: 20
+  min_samples_split: 5
+  class_weight: "balanced"
+  random_state: 42
+  calibrate_probabilities: true
+  min_calibration_samples: 20
+  default_threshold: 0.50
+  tuning_grid:
+    n_estimators: [100, 200]
+    max_depth: [10, 20]
+
+vuln_neural:
+  model_name: "VulnNeural"
+  model_version: "1.0.0"
+  hidden_dims: [128, 64]
+  dropout: 0.2
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 32
+  max_epochs: 100
+  early_stopping_patience: 10
+  use_pos_weight: true
+  device: "auto"
+  default_threshold: 0.50
+
+vuln_reason:
+  model_name: "VulnReason"
+  model_version: "1.0.0"
+  ollama_base_url: "http://127.0.0.1:11434"
+  llm_model: "qwen2.5:7b-instruct"
+  embed_model: "nomic-embed-text"
+  temperature: 0.0
+  top_k: 5
+  chunk_size_chars: 800
+  chunk_overlap_chars: 120
+  timeout_seconds: 120
+  ablation_retrieval_off: false
+  confidence_policy: "null_unless_calibrated"
+
+rule_baseline:
+  model_name: "DeterministicRuleBaseline"
+  model_version: "1.0.0"

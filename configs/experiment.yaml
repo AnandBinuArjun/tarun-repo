@@ -1,0 +1,40 @@
+schema_version: "1.0.0"
+experiment_name: "aipt-rf-baseline-comparison"
+frozen: true
+
+protocol:
+  seeds: [42, 101, 202, 303, 404]
+  split_ratios:
+    train: 0.60
+    validation: 0.20
+    test: 0.20
+  group_by: "family_id"
+  evidence_budget_per_target_seconds: 1800
+  allow_external_network: false
+  treat_unknown_as_negative: false
+  canonical_identity_fields:
+    - "target_alias"
+    - "snapshot_id"
+    - "component"
+    - "location"
+    - "cwe"
+
+evaluation:
+  bootstrap_resamples: 1000
+  confidence_level: 0.95
+  multiple_comparison_correction: "holm"
+  min_independent_groups_for_significance: 6
+  metrics:
+    - "precision"
+    - "recall"
+    - "f1"
+    - "false_discovery_rate"
+    - "coverage"
+    - "abstention_rate"
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  splits_dir: "data/splits"
+  knowledge_dir: "data/knowledge"
+  artifacts_dir: "artifacts"
