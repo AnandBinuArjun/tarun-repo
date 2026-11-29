@@ -108,6 +108,7 @@ class VulnNeuralArtifactManifest:
     versions: dict[str, str]
     state_dict_sha256: str
     preprocessor_sha256: str
+    joblib_bundle_sha256: str
     created_at_utc: str
 
 
@@ -250,11 +251,26 @@ def train_vuln_neural(
 
     state_path = artifact_dir / "vuln_neural.pt"
     prep_path = artifact_dir / "preprocessor.joblib"
-    torch.save(model.state_dict(), state_path)
+    joblib_bundle_path = artifact_dir / "vuln_neural.joblib"
+    cpu_state = {k: v.detach().cpu() for k, v in model.state_dict().items()}
+    torch.save(cpu_state, state_path)
     joblib.dump(preprocessor, prep_path)
+    joblib.dump(
+        {
+            "model_version": MODEL_VERSION,
+            "seed": seed,
+            "input_dim": int(X_train.shape[1]),
+            "cwe_classes": cwe_classes,
+            "thresholds": thresholds,
+            "preprocessor": preprocessor,
+            "state_dict": cpu_state,
+        },
+        joblib_bundle_path,
+    )
 
     state_sha = sha256_hex(state_path.read_bytes())
     prep_sha = sha256_hex(prep_path.read_bytes())
+    joblib_sha = sha256_hex(joblib_bundle_path.read_bytes())
     _, peak_bytes = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     wall_seconds = round(time.perf_counter() - t0, 4)
@@ -290,6 +306,7 @@ def train_vuln_neural(
         versions=versions,
         state_dict_sha256=state_sha,
         preprocessor_sha256=prep_sha,
+        joblib_bundle_sha256=joblib_sha,
         created_at_utc=utc_now().isoformat(),
     )
     (artifact_dir / "manifest.json").write_text(json.dumps(manifest.__dict__, indent=2), encoding="utf-8")
@@ -354,14 +371,18 @@ def predict_vuln_neural(
             )
         )
 
+        sf = obs.structured_features or {}
+        comp = str(sf.get("component") or obs.source)
+        loc = str(sf.get("location") or obs.snapshot_id)
+
         if not predicted:
             findings.append(
                 Finding(
                     run_id=run_id,
                     target_alias=obs.target_alias,
                     snapshot_id=obs.snapshot_id,
-                    component=obs.source,
-                    location=obs.snapshot_id,
+                    component=comp,
+                    location=loc,
                     cwe=cwe_classes[0],
                     severity=Severity.UNKNOWN,
                     confidence=None,
@@ -379,8 +400,8 @@ def predict_vuln_neural(
                         run_id=run_id,
                         target_alias=obs.target_alias,
                         snapshot_id=obs.snapshot_id,
-                        component=obs.source,
-                        location=obs.snapshot_id,
+                        component=comp,
+                        location=loc,
                         cwe=cwe,
                         severity=sev,
                         confidence=round(prob, 4),

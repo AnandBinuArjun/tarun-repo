@@ -166,6 +166,8 @@ class DeterministicRuleBaseline:
         for obs in observations:
             text_l = obs.sanitised_text.lower()
             sf = obs.structured_features or {}
+            comp = str(sf.get("component") or obs.source)
+            loc = str(sf.get("location") or obs.snapshot_id)
             matched_cwes: list[tuple[str, Severity, str]] = []
 
             if ("select " in text_l or "sql" in text_l) and sf.get("uses_prepared_stmt") is False:
@@ -190,8 +192,8 @@ class DeterministicRuleBaseline:
                         run_id=run_id,
                         target_alias=obs.target_alias,
                         snapshot_id=obs.snapshot_id,
-                        component=obs.source,
-                        location=obs.snapshot_id,
+                        component=comp,
+                        location=loc,
                         cwe="CWE-89",
                         severity=Severity.UNKNOWN,
                         confidence=None,
@@ -208,8 +210,8 @@ class DeterministicRuleBaseline:
                             run_id=run_id,
                             target_alias=obs.target_alias,
                             snapshot_id=obs.snapshot_id,
-                            component=obs.source,
-                            location=obs.snapshot_id,
+                            component=comp,
+                            location=loc,
                             cwe=cwe,
                             severity=sev,
                             confidence=None,

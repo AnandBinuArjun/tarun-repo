@@ -50,6 +50,8 @@ def test_vuln_neural_train_predict_roundtrip_and_tamper_check(tmp_path: Path) ->
     assert manifest.epochs_ran >= 1
     assert len(manifest.learning_curves["train_loss"]) == manifest.epochs_ran
     assert (art_dir / "vuln_neural.pt").exists()
+    assert (art_dir / "vuln_neural.joblib").exists()
+    assert len(manifest.joblib_bundle_sha256) == 64
 
     exp_id = uuid4()
     test_obs = [o for o in obs if split.observation_splits[str(o.observation_id)].value == "test"]

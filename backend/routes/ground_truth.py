@@ -64,6 +64,8 @@ def list_ground_truth(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     rows = db.scalars(select(GroundTruthORM)).all()
+    db.add(AuditEventORM(actor=role.value, action="ground_truth.list", object_id="all", details={"count": len(rows)}))
+    db.commit()
     return {
         "items": [
             {

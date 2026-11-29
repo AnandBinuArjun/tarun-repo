@@ -120,3 +120,16 @@ def paired_comparison(
         "p_value": round(float(p_val), 6),
         "status": "tested",
     }
+
+
+def cohens_kappa(decisions_a: list[str], decisions_b: list[str]) -> float | None:
+    """Compute Cohen's kappa inter-rater agreement for two blinded reviewers."""
+    if len(decisions_a) != len(decisions_b) or len(decisions_a) == 0:
+        return None
+    n = len(decisions_a)
+    labels = sorted(set(decisions_a) | set(decisions_b))
+    p_o = sum(1 for a, b in zip(decisions_a, decisions_b) if a == b) / n
+    p_e = sum((decisions_a.count(lbl) / n) * (decisions_b.count(lbl) / n) for lbl in labels)
+    if p_e == 1.0:
+        return None
+    return round((p_o - p_e) / (1.0 - p_e), 6)

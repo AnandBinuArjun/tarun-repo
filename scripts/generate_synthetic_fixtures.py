@@ -201,13 +201,16 @@ def generate_fixtures(out_dir: Path) -> None:
     truth = []
     for item in raw_obs:
         obs_id = _uuid(item["id"])
+        sf = dict(item["structured_features"])
+        sf["component"] = item["component"]
+        sf["location"] = item["location"]
         digest = Observation.compute_content_sha256(
             target_alias=item["target_alias"],
             snapshot_id=item["snapshot_id"],
             family_id=item["family_id"],
             evidence_type=item["evidence_type"],
             sanitised_text=item["sanitised_text"],
-            structured_features=item["structured_features"],
+            structured_features=sf,
             source=item["source"],
         )
         obs = Observation(
@@ -217,7 +220,7 @@ def generate_fixtures(out_dir: Path) -> None:
             family_id=item["family_id"],
             evidence_type=item["evidence_type"],
             sanitised_text=item["sanitised_text"],
-            structured_features=item["structured_features"],
+            structured_features=sf,
             source=item["source"],
             collection_time=FIXED_TIME,
             sha256=digest,

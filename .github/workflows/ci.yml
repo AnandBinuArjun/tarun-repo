@@ -1,0 +1,52 @@
+name: AIPT-RF CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[ml,dev]"
+      - name: Run Alembic migration check (SQLite)
+        run: alembic upgrade head
+      - name: Run pytest (unit, integration, security)
+        run: pytest -v
+      - name: Run synthetic CLI smoke pipeline
+        run: |
+          export PYTHONPATH="src:."
+          python -m aipt.cli import --observations data/fixtures/synthetic_observations.json --labels data/fixtures/synthetic_labels.json --out data/processed
+          python -m aipt.cli split --observations data/processed/observations.json --seed 42 --out data/splits/split_manifest.json
+          python -m aipt.cli train --model forest --observations data/processed/observations.json --labels data/processed/labels.json --split data/splits/split_manifest.json --seed 42 --out artifacts/ci_forest
+          python -m aipt.cli predict --model forest --observations data/processed/observations.json --artifact-dir artifacts/ci_forest --out artifacts/ci_preds
+          python scripts/export_results.py --predictions-dir artifacts/ci_preds --ground-truth data/fixtures/synthetic_ground_truth.json --out artifacts/ci_export
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build

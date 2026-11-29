@@ -17,6 +17,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SCHEMA_VERSION = "1.0.0"
+CANONICAL_IDENTITY_VERSION = "2.0.0"
 
 CWE_PATTERN = re.compile(r"^CWE-\d+$")
 CVE_PATTERN = re.compile(r"^CVE-\d{4}-\d{4,}$")
@@ -64,6 +65,34 @@ class LabelState(str, Enum):
     UNKNOWN = "unknown"
 
 
+class AdjudicationState(str, Enum):
+    """Explicit ground-truth adjudication states (unmatched predictions are pending_review, never FP)."""
+
+    CONFIRMED_PRESENT = "confirmed_present"
+    CONFIRMED_ABSENT = "confirmed_absent"
+    PENDING_REVIEW = "pending_review"
+    DISPUTED = "disputed"
+    UNASSESSABLE = "unassessable"
+
+
+def coerce_adjudication_state(state: AdjudicationState | LabelState | str) -> AdjudicationState:
+    """Normalize legacy LabelState or string values into AdjudicationState."""
+    val = state.value if isinstance(state, Enum) else str(state).strip().lower()
+    mapping = {
+        "present": AdjudicationState.CONFIRMED_PRESENT,
+        "confirmed_present": AdjudicationState.CONFIRMED_PRESENT,
+        "absent": AdjudicationState.CONFIRMED_ABSENT,
+        "confirmed_absent": AdjudicationState.CONFIRMED_ABSENT,
+        "pending_review": AdjudicationState.PENDING_REVIEW,
+        "disputed": AdjudicationState.DISPUTED,
+        "unknown": AdjudicationState.UNASSESSABLE,
+        "unassessable": AdjudicationState.UNASSESSABLE,
+    }
+    if val not in mapping:
+        raise ValueError(f"Unsupported adjudication state: {state!r}")
+    return mapping[val]
+
+
 class Severity(str, Enum):
     CRITICAL = "critical"
     HIGH = "high"
@@ -101,8 +130,72 @@ class SplitName(str, Enum):
 
 
 def normalize_component(value: str) -> str:
-    """Normalize component/location strings for canonical matching."""
-    return re.sub(r"\s+", " ", value.strip().lower())
+    """Normalize component strings for canonical matching."""
+    return re.sub(r"[\s_\-]+", "_", value.strip().lower()).strip("_")
+
+
+def normalize_location(value: str) -> str:
+    """Normalize location paths/endpoints (POSIX slashes, collapsed spaces, strip trailing slash)."""
+    s = value.strip().lower().replace("\\", "/")
+    s = re.sub(r"\s+", " ", s)
+    if len(s) > 1 and s.endswith("/"):
+        s = s.rstrip("/")
+    return s
+
+
+def normalize_cwe(value: str) -> str:
+    """Normalize CWE identifier; raises ValueError for unmapped/malformed CWE."""
+    cwe_norm = value.strip().upper()
+    if not CWE_PATTERN.match(cwe_norm):
+        raise ValueError(f"Invalid CWE identifier: {value!r}")
+    return cwe_norm
+
+
+class CanonicalIdentityV2(BaseModel):
+    """Canonical finding identity v2 contract with provenance and location aliases."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    identity_version: str = Field(default=CANONICAL_IDENTITY_VERSION)
+    target_alias: str = Field(min_length=1, max_length=128)
+    snapshot_id: str = Field(min_length=1, max_length=128)
+    component: str = Field(min_length=1, max_length=256)
+    location: str = Field(min_length=1, max_length=512)
+    vulnerability_family: str = Field(min_length=5, max_length=32)
+    location_aliases: list[str] = Field(default_factory=list)
+    source_observation_ids: list[UUID] = Field(default_factory=list)
+    canonical_key: str = Field(default="")
+
+    @field_validator("vulnerability_family")
+    @classmethod
+    def _val_cwe(cls, v: str) -> str:
+        return normalize_cwe(v)
+
+    @model_validator(mode="after")
+    def _build_key(self) -> "CanonicalIdentityV2":
+        self.canonical_key = build_canonical_key(
+            self.target_alias,
+            self.snapshot_id,
+            self.component,
+            self.location,
+            self.vulnerability_family,
+        )
+        return self
+
+    def all_candidate_keys(self) -> set[str]:
+        """Return primary canonical key plus any normalized location-alias keys."""
+        keys = {self.canonical_key}
+        for alias in self.location_aliases:
+            keys.add(
+                build_canonical_key(
+                    self.target_alias,
+                    self.snapshot_id,
+                    self.component,
+                    alias,
+                    self.vulnerability_family,
+                )
+            )
+        return keys
 
 
 def build_canonical_key(
@@ -112,19 +205,17 @@ def build_canonical_key(
     location: str,
     cwe: str,
 ) -> str:
-    """Construct the frozen canonical vulnerability identity key.
+    """Construct the frozen canonical vulnerability identity key (v2 normalization).
 
     Identity = target_alias + snapshot_id + component + location + CWE.
     CVE alone is insufficient.
     """
-    cwe_norm = cwe.strip().upper()
-    if not CWE_PATTERN.match(cwe_norm):
-        raise ValueError(f"Invalid CWE identifier: {cwe!r}")
+    cwe_norm = normalize_cwe(cwe)
     parts = [
         normalize_component(target_alias),
         normalize_component(snapshot_id),
         normalize_component(component),
-        normalize_component(location),
+        normalize_location(location),
         cwe_norm,
     ]
     return "|".join(parts)
@@ -241,6 +332,8 @@ class Finding(BaseModel):
     rationale: str = Field(min_length=1, max_length=4096)
     abstained: bool = Field(default=False)
     model_version: str = Field(min_length=1, max_length=128)
+    identity_version: str = Field(default=CANONICAL_IDENTITY_VERSION)
+    location_aliases: list[str] = Field(default_factory=list)
     canonical_key: str = Field(default="")
 
     @field_validator("cwe")
@@ -320,8 +413,10 @@ class GroundTruthRecord(BaseModel):
     component: str = Field(min_length=1, max_length=256)
     location: str = Field(min_length=1, max_length=512)
     cwe: str = Field(min_length=5, max_length=32)
+    identity_version: str = Field(default=CANONICAL_IDENTITY_VERSION)
+    location_aliases: list[str] = Field(default_factory=list)
     canonical_key: str = Field(default="")
-    state: LabelState
+    state: AdjudicationState | LabelState
     evidence: dict[str, Any] = Field(default_factory=dict)
     verifier: str = Field(min_length=1, max_length=128)
     created_at: datetime = Field(default_factory=utc_now)

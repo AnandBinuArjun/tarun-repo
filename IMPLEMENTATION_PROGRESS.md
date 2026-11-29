@@ -64,3 +64,17 @@
   - `results/synthetic_smoke/predictions/{run,raw,findings}_*.json` for `vuln_forest` (`4086ac51-9e6b-48fd-9da1-906e29450b14`), `vuln_neural` (`fb5cb5be-d051-4e0e-88cc-9f8d96ab163e`), `vuln_reason` (`b2c759ec-cbcb-44e2-a7d0-ed29d92ce4ab`), and `rule_baseline` (`b1f5fcd9-ae5d-464c-a056-aff18000ea63`).
   - `results/synthetic_smoke/manifests/` (`vuln_forest_manifest.json`, `vuln_forest_permutation_importance.json`, `vuln_neural_manifest.json`, `vuln_reason_corpus_manifest.json`).
 - **Note**: `vuln_reason` abstained (`0` candidates) because `ollama` is not running on `127.0.0.1:11434` (`parsed_ok: false` recorded in `raw_b2c759ec-cbcb-44e2-a7d0-ed29d92ce4ab.json`).
+
+## Phases 0–8 Completion Audit & Repairs (2026-11-29)
+- **Date**: 2026-11-29
+- **Completed**:
+  - Phase 0: `docs/REPOSITORY_GAP_AUDIT.md`, `docs/IMPLEMENTATION_PLAN.md`.
+  - Phase 1: `src/aipt/diagnose.py`, `CanonicalIdentityV2` & `AdjudicationState` (`src/aipt/schemas.py`), repaired `evaluate.py` (`pending_review` != FP, `coverage in [0,1]`), `docs/PHASE1_RCA.md`, `tests/unit/test_evaluation_invariants.py`.
+  - Phase 2: Fail-closed `backend/auth.py`, `scripts/generate_tokens.py`, `/health/dependencies`, `.github/workflows/ci.yml`.
+  - Phase 3: `backend/runner.py`, `backend/routes/models.py`, `backend/routes/runs.py` (lifecycle, idempotency, cancel).
+  - Phases 4–5: `src/aipt/safety.py`, `src/aipt/adapters.py`, `cohens_kappa` (`src/aipt/statistics.py`), `docs/{LAB_PROTOCOL,DATASET_CARD,ASSESSOR_PROTOCOL}.md`.
+  - Phases 6–8: `scripts/export_results.py`, interactive `frontend/src/App.tsx`, `README.md`, `docs/{COMPLETION_REPORT,TEST_MATRIX,EXPERIMENT_CHECKLIST,DISSERTATION_RESULT_TEMPLATE}.md`.
+- **Verified Test Outputs**:
+  - `pytest -v` -> **`42 passed, 1 warning in 42.07s`** (exit 0).
+  - `cd frontend; npm.cmd run build` -> **`✓ built in 830ms`** (exit 0).
+- **Blockers**: `git`, `docker`/PostgreSQL 16, `ollama`, and real lab/human trials remain pending operator environment setup (see `docs/COMPLETION_REPORT.md`).

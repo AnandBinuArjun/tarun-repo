@@ -191,7 +191,7 @@ def export_experiment(
 
     buf = io.StringIO()
     writer = csv.writer(buf)
-    writer.writerow(["experiment_id", "run_id", "method", "tp", "fp", "fn", "unknown_matched", "precision", "recall", "f1", "fdr", "abstention_rate"])
+    writer.writerow(["experiment_id", "run_id", "method", "tp", "fp", "fn", "pending_review", "unknown_matched", "precision", "candidate_precision_lower_bound", "recall", "f1", "fdr", "coverage", "abstention_rate"])
     for item in metrics_data["runs"]:
         s = item["summary"]
         writer.writerow([
@@ -201,11 +201,14 @@ def export_experiment(
             s["tp"],
             s["fp"],
             s["fn"],
+            s["pending_review"],
             s["unknown_matched"],
             s["precision"],
+            s["candidate_precision_lower_bound"],
             s["recall"],
             s["f1"],
             s["false_discovery_rate"],
+            s["coverage"],
             s["abstention_rate"],
         ])
     return Response(content=buf.getvalue(), media_type="text/csv")

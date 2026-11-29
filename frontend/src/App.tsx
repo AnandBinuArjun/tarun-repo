@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import {
   AiptApiClient,
+  DependencyHealth,
   ExperimentItem,
   FindingItem,
+  ModelItem,
   ObservationItem,
   RunMetricsSummary,
 } from "./api/client";
@@ -40,9 +42,11 @@ const NAV_ITEMS: { key: PageKey; label: string }[] = [
 
 export default function App() {
   const [page, setPage] = useState<PageKey>("overview");
-  const [token, setToken] = useState<string>("local-reviewer-token-change-me");
+  const [token, setToken] = useState<string>("");
   const [observations, setObservations] = useState<ObservationItem[]>([]);
   const [experiments, setExperiments] = useState<ExperimentItem[]>([]);
+  const [models, setModels] = useState<ModelItem[]>([]);
+  const [deps, setDeps] = useState<DependencyHealth | null>(null);
   const [selectedRunId, setSelectedRunId] = useState<string>("");
   const [findings, setFindings] = useState<FindingItem[]>([]);
   const [metricsRuns, setMetricsRuns] = useState<
@@ -50,6 +54,19 @@ export default function App() {
   >([]);
   const [apiStatus, setApiStatus] = useState<string>("checking...");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+
+  // Review form state
+  const [revFindingId, setRevFindingId] = useState<string>("");
+  const [revPseudonym, setRevPseudonym] = useState<string>("reviewer-01");
+  const [revDecision, setRevDecision] = useState<"confirmed" | "rejected" | "unknown">("confirmed");
+  const [revRationale, setRevRationale] = useState<string>("");
+  const [revSeconds, setRevSeconds] = useState<number>(30);
+
+  // Experiment / Run launch state
+  const [newExpName, setNewExpName] = useState<string>("exp-local-01");
+  const [runMethod, setRunMethod] = useState<string>("rule_baseline");
+  const [runArtifactDir, setRunArtifactDir] = useState<string>("artifacts/run_forest");
 
   const client = new AiptApiClient(token);
 
@@ -61,9 +78,21 @@ export default function App() {
       .catch(() => setApiStatus("offline (start uvicorn backend.main:app --host 127.0.0.1)"));
 
     client
+      .healthDependencies()
+      .then((d) => setDeps(d))
+      .catch(() => setDeps(null));
+
+    if (!token) return;
+
+    client
       .listObservations()
       .then((d) => setObservations(d.items))
       .catch((e) => setErrorMsg(String(e)));
+
+    client
+      .listModels()
+      .then((d) => setModels(d.items))
+      .catch(() => {});
 
     client
       .listExperiments()
@@ -88,6 +117,60 @@ export default function App() {
       .catch((e) => setErrorMsg(String(e)));
   };
 
+  const handleCreateExperiment = () => {
+    setErrorMsg(null);
+    setStatusMsg(null);
+    client
+      .createExperiment(newExpName, "b".repeat(64))
+      .then((res) => {
+        setStatusMsg(`Created experiment ${res.experiment_id}`);
+        return client.listExperiments();
+      })
+      .then((d) => setExperiments(d.items))
+      .catch((e) => setErrorMsg(String(e)));
+  };
+
+  const handleLaunchRun = () => {
+    if (experiments.length === 0) {
+      setErrorMsg("Create an experiment first.");
+      return;
+    }
+    setErrorMsg(null);
+    setStatusMsg(null);
+    client
+      .createRun({
+        experiment_id: experiments[0].experiment_id,
+        method: runMethod,
+        artifact_dir: runMethod === "rule_baseline" ? undefined : runArtifactDir,
+        execute_now: true,
+      })
+      .then((res) => {
+        setStatusMsg(`Run ${res.run_id} finished with status=${res.status}, findings=${res.findings_count}`);
+        setSelectedRunId(res.run_id);
+      })
+      .catch((e) => setErrorMsg(String(e)));
+  };
+
+  const handleSubmitReview = () => {
+    if (!revFindingId || !revRationale) {
+      setErrorMsg("Finding ID and rationale are required.");
+      return;
+    }
+    setErrorMsg(null);
+    setStatusMsg(null);
+    const targetFinding = findings.find((f) => f.finding_id === revFindingId);
+    client
+      .submitReview(revFindingId, {
+        reviewer_pseudonym: revPseudonym,
+        decision: revDecision,
+        rationale: revRationale,
+        evidence_ids: targetFinding?.evidence_ids ?? [],
+        active_seconds: revSeconds,
+      })
+      .then((res) => setStatusMsg(`Review recorded: ${res.review_id}`))
+      .catch((e) => setErrorMsg(String(e)));
+  };
+
   const hasSynthetic = observations.some((o) => o.is_synthetic);
 
   return (
@@ -95,12 +178,13 @@ export default function App() {
       <aside className="sidebar" aria-label="Primary navigation">
         <div className="brand">AIPT-RF Research</div>
         <label htmlFor="role-token" style={{ fontSize: "0.75rem", color: "var(--muted)" }}>
-          Role Bearer Token
+          Role Bearer Token (from .env)
         </label>
         <input
           id="role-token"
           type="password"
           value={token}
+          placeholder="Paste AIPT_*_TOKEN"
           onChange={(e) => setToken(e.target.value)}
           aria-label="Role Bearer Token"
           style={{ marginBottom: "0.75rem" }}
@@ -118,10 +202,23 @@ export default function App() {
       </aside>
 
       <main className="main">
+        {!token && (
+          <div className="card" role="status" style={{ borderColor: "var(--accent)" }}>
+            <strong>Authentication Required:</strong> Paste your role Bearer token from <code>.env</code> in the sidebar
+            to load observations, models, experiments, and blinded reviews.
+          </div>
+        )}
+
         {hasSynthetic && (
           <div className="card" role="status" style={{ borderColor: "var(--warn)" }}>
             <span className="badge badge-synthetic">SYNTHETIC FIXTURE DATA PRESENT</span>{" "}
             <span>Synthetic smoke-test fixtures are loaded; do not report as real experimental evidence.</span>
+          </div>
+        )}
+
+        {statusMsg && (
+          <div className="card" role="status" style={{ borderColor: "var(--ok)" }}>
+            {statusMsg}
           </div>
         )}
 
@@ -135,24 +232,88 @@ export default function App() {
           <section aria-labelledby="overview-heading">
             <h1 id="overview-heading">Overview</h1>
             <div className="card">
-              <p>
-                <strong>Backend API:</strong> {apiStatus}
-              </p>
-              <p>
-                <strong>Imported Observations:</strong> {observations.length}
-              </p>
-              <p>
-                <strong>Registered Experiments:</strong> {experiments.length}
-              </p>
-              <p>
-                <strong>Evaluated Runs:</strong> {metricsRuns.length}
-              </p>
+              <p><strong>Backend API:</strong> {apiStatus}</p>
+              <p><strong>Imported Observations:</strong> {observations.length}</p>
+              <p><strong>Registered Models:</strong> {models.length}</p>
+              <p><strong>Registered Experiments:</strong> {experiments.length}</p>
+              <p><strong>Evaluated Runs:</strong> {metricsRuns.length}</p>
             </div>
-            {metricsRuns.length === 0 && (
-              <div className="empty-state">
-                No completed evaluation runs yet. Run experiments via CLI or Experiment Builder to populate metrics.
+            {deps && (
+              <div className="card">
+                <h2>Dependency Readiness</h2>
+                <ul>
+                  <li>Database: {deps.database}</li>
+                  <li>Free Disk: {deps.disk_free_gb} GB</li>
+                  <li>Ollama Daemon: {deps.ollama}</li>
+                  <li>VulnForest Artifact: {deps.forest_artifact_present ? "present" : "missing"}</li>
+                  <li>VulnNeural Artifact: {deps.neural_artifact_present ? "present" : "missing"}</li>
+                  <li>VulnReason RAG Index: {deps.rag_index_present ? "present" : "missing"}</li>
+                </ul>
               </div>
             )}
+          </section>
+        )}
+
+        {page === "models" && (
+          <section>
+            <h1>Model Registry</h1>
+            {models.length === 0 ? (
+              <div className="empty-state">No registered model versions yet.</div>
+            ) : (
+              <div className="card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Version</th>
+                      <th>Artifact SHA-256</th>
+                      <th>Created</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {models.map((m) => (
+                      <tr key={m.model_id}>
+                        <td>{m.name}</td>
+                        <td>{m.version}</td>
+                        <td>{m.artifact_hash.slice(0, 16)}…</td>
+                        <td>{m.created_at}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        )}
+
+        {page === "experiments" && (
+          <section>
+            <h1>Experiment Builder & Run Launcher</h1>
+            <div className="card">
+              <h2>Create Experiment</h2>
+              <input value={newExpName} onChange={(e) => setNewExpName(e.target.value)} aria-label="Experiment name" />{" "}
+              <button type="button" className="primary" onClick={handleCreateExperiment} disabled={!token}>
+                Create Experiment
+              </button>
+            </div>
+            <div className="card">
+              <h2>Execute Model Run</h2>
+              <select value={runMethod} onChange={(e) => setRunMethod(e.target.value)} aria-label="Model method">
+                <option value="rule_baseline">DeterministicRuleBaseline</option>
+                <option value="vuln_forest">VulnForest</option>
+                <option value="vuln_neural">VulnNeural</option>
+                <option value="vuln_reason">VulnReason (Ollama + RAG)</option>
+              </select>{" "}
+              <input
+                value={runArtifactDir}
+                onChange={(e) => setRunArtifactDir(e.target.value)}
+                placeholder="Artifact dir"
+                aria-label="Artifact directory"
+              />{" "}
+              <button type="button" className="primary" onClick={handleLaunchRun} disabled={!token}>
+                Execute Run
+              </button>
+            </div>
           </section>
         )}
 
@@ -207,10 +368,53 @@ export default function App() {
                 onChange={(e) => setSelectedRunId(e.target.value)}
                 placeholder="Paste run UUID"
               />{" "}
-              <button type="button" className="primary" onClick={() => loadFindings(selectedRunId)}>
+              <button type="button" className="primary" onClick={() => loadFindings(selectedRunId)} disabled={!token}>
                 Load Findings
               </button>
             </div>
+            {page === "review" && (
+              <div className="card">
+                <h2>Submit Blinded Review</h2>
+                <div style={{ display: "grid", gap: "0.5rem", maxWidth: "520px" }}>
+                  <input
+                    value={revFindingId}
+                    onChange={(e) => setRevFindingId(e.target.value)}
+                    placeholder="Finding UUID"
+                    aria-label="Finding UUID"
+                  />
+                  <input
+                    value={revPseudonym}
+                    onChange={(e) => setRevPseudonym(e.target.value)}
+                    placeholder="Reviewer pseudonym"
+                    aria-label="Reviewer pseudonym"
+                  />
+                  <select
+                    value={revDecision}
+                    onChange={(e) => setRevDecision(e.target.value as "confirmed" | "rejected" | "unknown")}
+                    aria-label="Review decision"
+                  >
+                    <option value="confirmed">confirmed</option>
+                    <option value="rejected">rejected</option>
+                    <option value="unknown">unknown</option>
+                  </select>
+                  <textarea
+                    value={revRationale}
+                    onChange={(e) => setRevRationale(e.target.value)}
+                    placeholder="Mandatory verification rationale"
+                    aria-label="Mandatory verification rationale"
+                  />
+                  <input
+                    type="number"
+                    value={revSeconds}
+                    onChange={(e) => setRevSeconds(Number(e.target.value))}
+                    aria-label="Active seconds"
+                  />
+                  <button type="button" className="primary" onClick={handleSubmitReview} disabled={!token}>
+                    Submit Review
+                  </button>
+                </div>
+              </div>
+            )}
             {findings.length === 0 ? (
               <div className="empty-state">No findings loaded for the selected run.</div>
             ) : (
@@ -218,22 +422,22 @@ export default function App() {
                 <table>
                   <thead>
                     <tr>
+                      <th>Finding ID</th>
                       <th>Canonical Key</th>
                       <th>CWE</th>
-                      <th>Severity</th>
                       <th>Confidence</th>
-                      <th>Status</th>
+                      <th>Model</th>
                       <th>Rationale</th>
                     </tr>
                   </thead>
                   <tbody>
                     {findings.map((f) => (
                       <tr key={f.finding_id}>
+                        <td>{f.finding_id.slice(0, 8)}…</td>
                         <td>{f.canonical_key}</td>
                         <td>{f.cwe}</td>
-                        <td>{f.severity}</td>
                         <td>{f.confidence === null ? "null" : f.confidence.toFixed(3)}</td>
-                        <td>{f.abstained ? "Abstained" : "Candidate"}</td>
+                        <td>{f.model_identity}</td>
                         <td>{f.rationale}</td>
                       </tr>
                     ))}
@@ -260,11 +464,11 @@ export default function App() {
                       <th>TP</th>
                       <th>FP</th>
                       <th>FN</th>
-                      <th>Unknown</th>
+                      <th>Pending</th>
                       <th>Precision (den)</th>
                       <th>Recall (den)</th>
+                      <th>Coverage [0..1]</th>
                       <th>F1</th>
-                      <th>Abstention Rate</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -274,7 +478,7 @@ export default function App() {
                         <td>{r.summary.tp}</td>
                         <td>{r.summary.fp}</td>
                         <td>{r.summary.fn}</td>
-                        <td>{r.summary.unknown_matched}</td>
+                        <td>{r.summary.pending_review}</td>
                         <td>
                           {r.summary.precision === null ? "null" : r.summary.precision.toFixed(3)} (n=
                           {r.summary.tp + r.summary.fp})
@@ -283,12 +487,8 @@ export default function App() {
                           {r.summary.recall === null ? "null" : r.summary.recall.toFixed(3)} (n=
                           {r.summary.tp + r.summary.fn})
                         </td>
+                        <td>{r.summary.coverage === null ? "null" : r.summary.coverage.toFixed(3)}</td>
                         <td>{r.summary.f1 === null ? "null" : r.summary.f1.toFixed(3)}</td>
-                        <td>
-                          {r.summary.abstention_rate === null
-                            ? "null"
-                            : r.summary.abstention_rate.toFixed(3)}
-                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -298,13 +498,13 @@ export default function App() {
           </section>
         )}
 
-        {(page === "lab" || page === "models" || page === "manual" || page === "experiments") && (
+        {(page === "lab" || page === "manual") && (
           <section>
             <h1>{NAV_ITEMS.find((n) => n.key === page)?.label}</h1>
             <div className="empty-state">
-              Connected to local AIPT-RF API. Use the CLI (`aipt import`, `aipt split`, `aipt train`, `aipt predict`,
-              `aipt evaluate`) or API endpoints to register lab snapshots, model artifacts, manual baselines, and
-              experiments.
+              {page === "lab"
+                ? "Lab targets must run on an isolated host-only virtual network (see docs/LAB_PROTOCOL.md). No real lab snapshots imported yet."
+                : "Manual baseline submissions are ingested via `aipt manual-import` per docs/ASSESSOR_PROTOCOL.md."}
             </div>
           </section>
         )}
