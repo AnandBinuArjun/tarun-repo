@@ -9,6 +9,7 @@ from uuid import UUID, uuid4
 import click
 
 from aipt import __version__
+from aipt.diagnose import diagnose_files
 from aipt.evaluate import evaluate_findings
 from aipt.features import DeterministicRuleBaseline
 from aipt.ingest import import_ground_truth, import_labels, import_observations, ingest_manual_baseline
@@ -173,6 +174,15 @@ def evaluate_cmd(findings_path: Path, gt_path: Path) -> None:
     gt = import_ground_truth(gt_path)
     summary = evaluate_findings(findings, gt)
     click.echo(json.dumps(summary.__dict__, indent=2))
+
+
+@main.command("diagnose")
+@click.option("--findings", "findings_path", type=click.Path(exists=True, path_type=Path), required=True)
+@click.option("--ground-truth", "gt_path", type=click.Path(exists=True, path_type=Path), required=True)
+def diagnose_cmd(findings_path: Path, gt_path: Path) -> None:
+    """Print side-by-side field diffs between predicted findings and ground truth."""
+    rep = diagnose_files(findings_path, gt_path)
+    click.echo(json.dumps(rep.__dict__, indent=2))
 
 
 if __name__ == "__main__":

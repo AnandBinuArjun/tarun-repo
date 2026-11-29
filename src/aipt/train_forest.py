@@ -323,14 +323,18 @@ def predict_vuln_forest(
             )
         )
 
+        sf = obs.structured_features or {}
+        comp = str(sf.get("component") or obs.source)
+        loc = str(sf.get("location") or obs.snapshot_id)
+
         if not predicted_cwes:
             findings.append(
                 Finding(
                     run_id=run_id,
                     target_alias=obs.target_alias,
                     snapshot_id=obs.snapshot_id,
-                    component=obs.source,
-                    location=obs.snapshot_id,
+                    component=comp,
+                    location=loc,
                     cwe=cwe_classes[0],
                     severity=Severity.UNKNOWN,
                     confidence=None,
@@ -348,8 +352,8 @@ def predict_vuln_forest(
                         run_id=run_id,
                         target_alias=obs.target_alias,
                         snapshot_id=obs.snapshot_id,
-                        component=obs.source,
-                        location=obs.snapshot_id,
+                        component=comp,
+                        location=loc,
                         cwe=cwe,
                         severity=sev,
                         confidence=round(prob, 4),

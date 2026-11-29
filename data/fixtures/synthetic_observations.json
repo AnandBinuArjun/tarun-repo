@@ -13,11 +13,13 @@
         "language": "php",
         "has_user_input": true,
         "uses_prepared_stmt": false,
-        "status_code": 200
+        "status_code": 200,
+        "component": "sqli_module",
+        "location": "/vulnerabilities/sqli/source/low.php"
       },
       "source": "sanitised_code_review_export",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "70b17db0423ab684ee0905f5ec293fabc03e67fe81284e376c3aeb07de536225",
+      "sha256": "95edb17e826d24f12fc7d82744fec21d9a4050c7963424e3c4fbe1c57fa37d4b",
       "is_synthetic": true
     },
     {
@@ -32,11 +34,13 @@
         "language": "php",
         "has_user_input": true,
         "uses_prepared_stmt": true,
-        "status_code": 200
+        "status_code": 200,
+        "component": "sqli_module",
+        "location": "/vulnerabilities/sqli/source/high.php"
       },
       "source": "sanitised_code_review_export",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "ee30625f3953ad0cc6139fcf4915ba2686ac304a98a44785529387a10f924ee5",
+      "sha256": "14d1fa349ecd736aeda932808b58c4dfe0bcf6d84144afd4addb2c18bfabd03e",
       "is_synthetic": true
     },
     {
@@ -51,11 +55,13 @@
         "language": "typescript",
         "has_user_input": true,
         "uses_output_encoding": false,
-        "status_code": 200
+        "status_code": 200,
+        "component": "search_component",
+        "location": "/#/search?q="
       },
       "source": "sanitised_http_trace",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "f50c38e2d32fffdf83231610987b7f26c8b4e79f47a59c5226a07df686abe9df",
+      "sha256": "3ddebdc61de4109657bce4e7f18b64653bc8730953a11caa03b93e3adb741c0b",
       "is_synthetic": true
     },
     {
@@ -70,11 +76,13 @@
         "language": "typescript",
         "has_user_input": true,
         "uses_output_encoding": true,
-        "status_code": 200
+        "status_code": 200,
+        "component": "search_component",
+        "location": "/#/search?q="
       },
       "source": "sanitised_http_trace",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "8f73d18fd1afc405240d2eb78bc49dfcacbaba08bb74d434e3e660fcf7f2a968",
+      "sha256": "077c17945593d5a698e2f9b3d999a13aa56a984d8c6062b1141be1dc37c51f45",
       "is_synthetic": true
     },
     {
@@ -89,11 +97,13 @@
         "language": "java",
         "has_user_input": true,
         "uses_path_canonicalization": false,
-        "status_code": 200
+        "status_code": 200,
+        "component": "lesson_upload",
+        "location": "/PathTraversal/profile-upload"
       },
       "source": "sanitised_code_review_export",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "1942e2224b7183f07b78818b75642907bd4b9dfab750b4d04415c864aeb28f99",
+      "sha256": "93be1a0a8a2f94e5d618208b44ad74553f74ade3bb393c3400b8960c96a451bd",
       "is_synthetic": true
     },
     {
@@ -108,11 +118,13 @@
         "language": "java",
         "has_user_input": false,
         "uses_path_canonicalization": false,
-        "status_code": 500
+        "status_code": 500,
+        "component": "lesson_init",
+        "location": "/PathTraversal/init"
       },
       "source": "sanitised_app_log",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "d0c9c674b90109469a3a8e3afc4a142e786f97d1ee1d10eb2521e96fa901aa2d",
+      "sha256": "e628d90f759f5408260aae86e3644b8a6d9bb1df27448fa0de779bbed92619c2",
       "is_synthetic": true
     },
     {
@@ -127,11 +139,13 @@
         "language": "yaml",
         "has_user_input": false,
         "uses_secret_manager": false,
-        "status_code": 0
+        "status_code": 0,
+        "component": "db_config",
+        "location": "/etc/app/config.yml"
       },
       "source": "sanitised_config_export",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "7cad25a90e2dc52df17de5df117a60a6419ddc719de13a1159956a6e6879d25d",
+      "sha256": "cf08eccf8a6916e26e6795a0d4b6ad693f26ceb6b5784be96f310905e56f78b9",
       "is_synthetic": true
     },
     {
@@ -146,11 +160,13 @@
         "language": "python",
         "has_user_input": true,
         "uses_prepared_stmt": false,
-        "status_code": 200
+        "status_code": 200,
+        "component": "orders_api",
+        "location": "/api/v1/orders"
       },
       "source": "sanitised_code_review_export",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "ca9bcb2b9e95580fc289ac422e96db4eb398ea25f3f801d78a92f356bc7ce831",
+      "sha256": "49438c38339d4d0e8cfe0990f852bf6d5be779a4ee0afba158e5306e47da9c13",
       "is_synthetic": true
     },
     {
@@ -165,11 +181,13 @@
         "language": "python",
         "has_user_input": true,
         "uses_prepared_stmt": true,
-        "status_code": 200
+        "status_code": 200,
+        "component": "orders_api",
+        "location": "/api/v2/orders"
       },
       "source": "sanitised_code_review_export",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "57df8862d9185343f5686bdca131e8aa44179ccc8f528d9a8d68b35bbcca7910",
+      "sha256": "b4eac86d0bf09f106cba7894f98a2d5ccd4e0941415cc7262806ed9104ff8657",
       "is_synthetic": true
     },
     {
@@ -184,11 +202,13 @@
         "language": "javascript",
         "has_user_input": true,
         "uses_output_encoding": false,
-        "status_code": 200
+        "status_code": 200,
+        "component": "comments_view",
+        "location": "/portal/comments"
       },
       "source": "sanitised_http_trace",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "5b74aedc875a6ddf7afa96656709393f614090d369300238b3e214363dffc8b9",
+      "sha256": "f28b81242f856789e15ad9e9b66647e2900fdfe7d56c8d97e9d6011fbd808d65",
       "is_synthetic": true
     },
     {
@@ -203,11 +223,13 @@
         "language": "yaml",
         "has_user_input": false,
         "uses_secret_manager": true,
-        "status_code": 0
+        "status_code": 0,
+        "component": "auth_config",
+        "location": "/etc/portal/auth.yml"
       },
       "source": "sanitised_config_export",
       "collection_time": "2026-01-15T12:00:00Z",
-      "sha256": "e7e473e55691a4097c4a1b949b49d6ad22e8162849b5846236c21579df6378d7",
+      "sha256": "29eaab7fd594437b5fc15b069956cb1202914955da0b30f29c9b17c6e6cf7077",
       "is_synthetic": true
     }
   ]

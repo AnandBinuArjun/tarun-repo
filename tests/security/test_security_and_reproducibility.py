@@ -99,14 +99,29 @@ def test_path_traversal_and_oversized_import_blocked(tmp_path: Path) -> None:
 def test_api_sql_injection_and_role_isolation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     db_file = tmp_path / "sec_api.db"
     monkeypatch.setenv("SYNC_DATABASE_URL", f"sqlite:///{db_file.as_posix()}")
+    monkeypatch.delenv("AIPT_ANALYST_TOKEN", raising=False)
+    monkeypatch.delenv("AIPT_REVIEWER_TOKEN", raising=False)
+    monkeypatch.delenv("AIPT_EVALUATOR_TOKEN", raising=False)
     import backend.db as db_mod
 
     db_mod._engine = None
     db_mod._session_factory = None
     init_db()
 
-    analyst_hdr = {"Authorization": f"Bearer {os.environ.get('AIPT_ANALYST_TOKEN', 'local-analyst-token-change-me')}"}
     with TestClient(app) as client:
+        # Fail closed (503) when no tokens are configured
+        r_unconfigured = client.get("/observations")
+        assert r_unconfigured.status_code == 503
+
+        # Now configure strong ephemeral test tokens
+        monkeypatch.setenv("AIPT_ANALYST_TOKEN", "ephemeral-analyst-sec-token-111x")
+        monkeypatch.setenv("AIPT_REVIEWER_TOKEN", "ephemeral-reviewer-sec-token-222y")
+
+        # Legacy weak default token must be rejected (403)
+        r_weak = client.get("/observations", headers={"Authorization": "Bearer local-analyst-token-change-me"})
+        assert r_weak.status_code == 403
+
+        analyst_hdr = {"Authorization": "Bearer ephemeral-analyst-sec-token-111x"}
         # Unauthenticated request -> 403
         r_unauth = client.get("/observations")
         assert r_unauth.status_code == 403

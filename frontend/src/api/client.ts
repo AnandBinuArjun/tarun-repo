@@ -17,6 +17,15 @@ export interface ExperimentItem {
   created_at: string;
 }
 
+export interface ModelItem {
+  model_id: string;
+  name: string;
+  version: string;
+  artifact_hash: string;
+  config: Record<string, unknown>;
+  created_at: string;
+}
+
 export interface FindingItem {
   finding_id: string;
   run_id: string;
@@ -35,15 +44,29 @@ export interface RunMetricsSummary {
   tp: number;
   fp: number;
   fn: number;
+  pending_review: number;
+  disputed: number;
+  unassessable_matched: number;
   unknown_matched: number;
   abstentions: number;
   total_candidates: number;
   precision: number | null;
+  candidate_precision_lower_bound: number | null;
   recall: number | null;
   f1: number | null;
   false_discovery_rate: number | null;
   coverage: number | null;
+  candidate_output_rate: number | null;
   abstention_rate: number | null;
+}
+
+export interface DependencyHealth {
+  database: string;
+  disk_free_gb: number;
+  ollama: string;
+  forest_artifact_present: boolean;
+  neural_artifact_present: boolean;
+  rag_index_present: boolean;
 }
 
 const API_BASE = "http://127.0.0.1:8000";
@@ -60,7 +83,7 @@ export class AiptApiClient {
       ...init,
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${this.token}`,
+        ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}),
         ...(init?.headers ?? {}),
       },
     });
@@ -74,12 +97,44 @@ export class AiptApiClient {
     return fetch(`${API_BASE}/health`).then((r) => r.json());
   }
 
+  healthDependencies(): Promise<DependencyHealth> {
+    return fetch(`${API_BASE}/health/dependencies`).then((r) => r.json());
+  }
+
   listObservations(): Promise<{ items: ObservationItem[] }> {
     return this.request("/observations");
   }
 
   listExperiments(): Promise<{ items: ExperimentItem[] }> {
     return this.request("/experiments");
+  }
+
+  createExperiment(name: string, manifestHash: string): Promise<{ experiment_id: string }> {
+    return this.request("/experiments", {
+      method: "POST",
+      body: JSON.stringify({
+        name,
+        dataset: { manifest_hash: manifestHash, split_manifest: { source: "ui" } },
+        protocol: { seed: 42 },
+      }),
+    });
+  }
+
+  listModels(): Promise<{ items: ModelItem[] }> {
+    return this.request("/models");
+  }
+
+  createRun(payload: {
+    experiment_id: string;
+    method: string;
+    artifact_dir?: string;
+    execute_now?: boolean;
+  }): Promise<{ run_id: string; status: string; findings_count: number }> {
+    return this.request("/runs", { method: "POST", body: JSON.stringify(payload) });
+  }
+
+  cancelRun(runId: string): Promise<{ run_id: string; status: string }> {
+    return this.request(`/runs/${encodeURIComponent(runId)}/cancel`, { method: "POST" });
   }
 
   getRunFindings(runId: string): Promise<{ items: FindingItem[] }> {

@@ -1,18 +1,15 @@
-"""Run creation, execution (deterministic rules / stored findings), and paginated findings."""
+"""Run creation, unified model execution, cancellation, and paginated findings."""
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Any
-from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from aipt.features import DeterministicRuleBaseline
-from aipt.schemas import EvidenceType, Observation, RunMethod, canonical_json_bytes, sha256_hex
+from aipt.schemas import RunMethod
 from backend.auth import Role, require_roles
 from backend.db import get_db
 from backend.models import (
@@ -20,12 +17,9 @@ from backend.models import (
     EvidenceLinkORM,
     ExperimentORM,
     FindingORM,
-    ObservationORM,
-    RawPredictionORM,
     RunORM,
-    SnapshotORM,
-    TargetORM,
 )
+from backend.runner import execute_run_by_id, request_cancel
 
 router = APIRouter(prefix="/runs", tags=["runs"])
 
@@ -35,12 +29,17 @@ class CreateRunRequest(BaseModel):
     method: RunMethod
     model_id: str | None = None
     seed: int | None = 42
+    artifact_dir: str | None = None
+    retrieval_off: bool = Field(default=False)
+    idempotency_key: str | None = Field(default=None, max_length=128)
     execute_now: bool = Field(default=True)
+    sync_execute: bool = Field(default=True, description="Run inline or via background task.")
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_run(
     body: CreateRunRequest,
+    background_tasks: BackgroundTasks,
     role: Role = Depends(require_roles(Role.ANALYST, Role.EVALUATOR)),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
@@ -48,76 +47,63 @@ def create_run(
     if exp is None:
         raise HTTPException(status_code=404, detail="Experiment not found")
 
+    if body.idempotency_key:
+        existing_runs = db.scalars(select(RunORM).where(RunORM.experiment_id == body.experiment_id)).all()
+        for er in existing_runs:
+            if (er.timing or {}).get("idempotency_key") == body.idempotency_key:
+                return {
+                    "run_id": er.id,
+                    "status": er.status,
+                    "method": er.method,
+                    "findings_count": (er.timing or {}).get("findings_count", 0),
+                    "idempotent_replay": True,
+                }
+
     run_orm = RunORM(
         experiment_id=body.experiment_id,
         model_id=body.model_id,
         method=body.method.value,
         seed=body.seed,
-        status="pending",
+        status="queued",
+        timing={"idempotency_key": body.idempotency_key} if body.idempotency_key else {},
     )
     db.add(run_orm)
     db.flush()
-
-    findings_count = 0
-    if body.execute_now and body.method == RunMethod.RULE_BASELINE:
-        obs_rows = db.scalars(select(ObservationORM)).all()
-        snap_rows = {s.id: s for s in db.scalars(select(SnapshotORM)).all()}
-        target_rows = {t.id: t for t in db.scalars(select(TargetORM)).all()}
-
-        obs_list: list[Observation] = []
-        for o in obs_rows:
-            snap = snap_rows[o.snapshot_id]
-            targ = target_rows[snap.target_id]
-            obs_list.append(
-                Observation(
-                    observation_id=UUID(o.id),
-                    target_alias=targ.alias,
-                    snapshot_id=snap.version,
-                    family_id=targ.family,
-                    evidence_type=EvidenceType(o.type),
-                    sanitised_text=o.text,
-                    structured_features=o.features,
-                    source=o.source,
-                    collection_time=o.collection_time,
-                    sha256=o.hash,
-                    is_synthetic=o.is_synthetic,
-                )
-            )
-        run_rec, raw_preds, findings = DeterministicRuleBaseline().predict(obs_list, UUID(body.experiment_id))
-        run_orm.status = "completed"
-        run_orm.timing = {"wall_seconds": run_rec.wall_seconds}
-        run_orm.finished_at = datetime.now(timezone.utc)
-
-        for rp in raw_preds:
-            db.add(
-                RawPredictionORM(
-                    run_id=run_orm.id,
-                    observation_id=str(rp.observation_id) if rp.observation_id else None,
-                    payload=rp.payload,
-                    hash=sha256_hex(canonical_json_bytes(rp.payload)),
-                )
-            )
-        for f in findings:
-            f_orm = FindingORM(
-                id=str(f.finding_id),
-                run_id=run_orm.id,
-                canonical_key=f.canonical_key,
-                cwe=f.cwe,
-                cve=f.cve,
-                severity=f.severity.value,
-                confidence=f.confidence,
-                rationale=f.rationale,
-                abstained=f.abstained,
-            )
-            db.add(f_orm)
-            db.flush()
-            for ev_id in f.evidence_ids:
-                db.add(EvidenceLinkORM(finding_id=f_orm.id, observation_id=str(ev_id)))
-            findings_count += 1
-
     db.add(AuditEventORM(actor=role.value, action="runs.create", object_id=run_orm.id, details={"method": body.method.value}))
     db.commit()
-    return {"run_id": run_orm.id, "status": run_orm.status, "method": run_orm.method, "findings_count": findings_count}
+
+    if body.execute_now:
+        if body.sync_execute:
+            execute_run_by_id(run_orm.id, artifact_dir=body.artifact_dir, retrieval_off=body.retrieval_off)
+            db.refresh(run_orm)
+        else:
+            background_tasks.add_task(
+                execute_run_by_id, run_orm.id, artifact_dir=body.artifact_dir, retrieval_off=body.retrieval_off
+            )
+
+    return {
+        "run_id": run_orm.id,
+        "status": run_orm.status,
+        "method": run_orm.method,
+        "findings_count": (run_orm.timing or {}).get("findings_count", 0),
+    }
+
+
+@router.post("/{run_id}/cancel")
+def cancel_run(
+    run_id: str,
+    role: Role = Depends(require_roles(Role.ANALYST, Role.EVALUATOR)),
+    db: Session = Depends(get_db),
+) -> dict[str, str]:
+    run_orm = db.get(RunORM, run_id)
+    if run_orm is None:
+        raise HTTPException(status_code=404, detail="Run not found")
+    request_cancel(run_id)
+    if run_orm.status in {"queued", "running"}:
+        run_orm.status = "cancelled"
+        db.add(AuditEventORM(actor=role.value, action="runs.cancel", object_id=run_id, details={}))
+        db.commit()
+    return {"run_id": run_id, "status": run_orm.status}
 
 
 @router.get("/{run_id}")
