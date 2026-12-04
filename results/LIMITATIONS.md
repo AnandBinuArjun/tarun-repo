@@ -1,6 +1,6 @@
 # Limitations & Threats to Validity
 
-> **Data Provenance Watermark**: `SYNTHETIC_SMOKE_ONLY` — Synthetic smoke fixtures were used because real BlogHub container trials and human baselines have not been collected yet.
+> **Data Provenance Watermark**: `SYNTHETIC_SMOKE_ONLY`.
 
 - Docker unavailable on host: BlogHub live container was not started.
 - Ollama unavailable on host: VulnReason live LLM inference blocked.

@@ -1,4 +1,4 @@
 run_id,model,seed,status,training_seconds,inference_seconds,peak_memory_mb,cpu_utilization_pct,total_candidates,tp,fp,fn,precision,recall,f1,coverage
-cddba59c-f386-400e-ad46-db39aef7012d,vuln_neural,42,completed,19.859671,0.087889,0.1774,53.24,6,0,0,6,,0.0,0.0,0.0
-a3e22093-f761-4bf8-9d26-4f1497d7e2e5,vuln_forest,42,completed,91.767833,1.30785,3.6412,84.81,2,0,0,6,,0.0,0.0,0.0
-9c8950a2-273f-4b0f-a831-c57794d247a0,vuln_reason,42,blocked_ollama_unavailable,0.0,1.352767,0.1347,98.17,0,,,,,,,
+792c05bc-45dd-410a-9335-8414389e7d04,vuln_neural,42,completed,15.625554,0.067183,0.1784,92.78,6,0,0,6,,0.0,0.0,0.0
+2faf3597-0946-4131-a4a1-170a26cb49a9,vuln_forest,42,completed,71.094486,0.912693,3.6413,95.86,2,0,0,6,,0.0,0.0,0.0
+599927b3-50d8-420a-80eb-2c031d4ae4e6,vuln_reason,42,blocked_ollama_unavailable,0.0,1.220687,0.1346,97.27,0,,,,,,,

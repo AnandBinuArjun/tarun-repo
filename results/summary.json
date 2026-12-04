@@ -1,12 +1,12 @@
 {
   "watermark": "SYNTHETIC_SMOKE_ONLY",
-  "experiment_id": "44138a72-744e-49c6-830e-d156d8364f55",
+  "experiment_id": "c68653a4-ffcd-4175-b52d-39d1b467afd5",
   "environment": {
-    "timestamp_utc": "2026-12-04T10:37:52.307006+00:00",
+    "timestamp_utc": "2026-12-04T12:32:49.680038+00:00",
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.12.10",
     "cpu_count": 8,
-    "disk_free_gb": 16.74,
+    "disk_free_gb": 16.25,
     "packages": {
       "torch": "2.15.0+cpu",
       "cuda_available": false,
@@ -52,9 +52,11 @@
     "reserved_api_port": 8000,
     "compose_sha256": "0c8d15b5c804a494a35c8027f0a0d86e676f960b8ee62b8d3ff97ae884a96b61",
     "containment_ok": true,
+    "runtime_containment_verified": false,
+    "containment_status": "RUNTIME_NOT_AVAILABLE",
     "docker_runtime_started": false,
     "blocker": "Docker unavailable on host",
-    "timestamp_utc": "2026-12-04T10:37:52.880092+00:00"
+    "timestamp_utc": "2026-12-04T12:32:50.210100+00:00"
   },
   "models": {
     "manual": {
@@ -62,8 +64,8 @@
     },
     "vuln_forest": {
       "status": "completed (1/1 runs)",
-      "training_seconds": 91.7678,
-      "inference_seconds": 1.3078,
+      "training_seconds": 71.0945,
+      "inference_seconds": 0.9127,
       "total_candidates": 2.0,
       "tp": 0.0,
       "fp": 0.0,
@@ -73,14 +75,14 @@
       "recall": 0.0,
       "f1": 0.0,
       "coverage": 0.0,
-      "peak_memory_mb": 3.6412,
-      "cpu_utilization_pct": 84.81,
+      "peak_memory_mb": 3.6413,
+      "cpu_utilization_pct": 95.86,
       "gpu_memory_mb": null
     },
     "vuln_neural": {
       "status": "completed (1/1 runs)",
-      "training_seconds": 19.8597,
-      "inference_seconds": 0.0879,
+      "training_seconds": 15.6256,
+      "inference_seconds": 0.0672,
       "total_candidates": 6.0,
       "tp": 0.0,
       "fp": 0.0,
@@ -90,21 +92,22 @@
       "recall": 0.0,
       "f1": 0.0,
       "coverage": 0.0,
-      "peak_memory_mb": 0.1774,
-      "cpu_utilization_pct": 53.24,
+      "peak_memory_mb": 0.1784,
+      "cpu_utilization_pct": 92.78,
       "gpu_memory_mb": null
     },
     "vuln_reason": {
       "status": "blocked_ollama_unavailable",
       "error": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
-      "inference_seconds": 1.352767
+      "inference_seconds": null,
+      "failure_duration_seconds": 1.220687
     }
   },
   "failures": [
     {
       "seed": 42,
       "model": "vuln_reason",
-      "elapsed_s": 1.352767,
+      "elapsed_s": 1.220687,
       "reason": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
     }
   ]

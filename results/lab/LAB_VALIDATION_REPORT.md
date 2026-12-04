@@ -1,4 +1,7 @@
-# Lab Validation Report (Task 03)
+# BlogHub Lab Validation Report
 
-- **Containment Status**: `RUNTIME_NOT_AVAILABLE` (static compose config validated; runtime Docker containment not available on this host).
-- **Real Research Experiments Allowed**: `false` (fail-closed until Docker runtime containment is verified).
+- **Lab ID**: `bloghub-lab-01`
+- **Compose Loopback Bound**: `True`
+- **Internal Network Isolated**: `True`
+- **Seeded DB Snapshot SHA-256**: `f04e6afa150c42bf6237280a80bd8524419063684e9b17f6459be1ffeb1d5e02`
+- **Docker Runtime Status**: `blocked (Docker not installed)`

@@ -1,6 +1,6 @@
 # RQ3 — Limitations & Human Verification
 
-> **Data Provenance Watermark**: `SYNTHETIC_SMOKE_ONLY` — Synthetic smoke fixtures were used because real BlogHub container trials and human baselines have not been collected yet.
+> **Data Provenance Watermark**: `SYNTHETIC_SMOKE_ONLY`.
 
-- VulnReason failures/outages recorded: `1` (Ollama unreachable on `127.0.0.1:11434`).
-- Human verification queue status: **Pending reviewer submissions**.
+- VulnReason failures/outages recorded: `1` (status=`blocked_ollama_unavailable`).
+- Human verification status: `pending` (total review seconds: `pending`).

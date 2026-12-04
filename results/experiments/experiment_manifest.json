@@ -1,5 +1,5 @@
 {
-  "experiment_id": "44138a72-744e-49c6-830e-d156d8364f55",
+  "experiment_id": "c68653a4-ffcd-4175-b52d-39d1b467afd5",
   "seeds": [
     42
   ],
@@ -8,38 +8,38 @@
     {
       "seed": 42,
       "model": "vuln_reason",
-      "elapsed_s": 1.352767,
+      "elapsed_s": 1.220687,
       "reason": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
     }
   ],
   "timing_summary_by_model": {
     "vuln_forest": {
-      "mean_s": 1.30785,
-      "median_s": 1.30785,
-      "min_s": 1.30785,
-      "max_s": 1.30785,
+      "mean_s": 0.912693,
+      "median_s": 0.912693,
+      "min_s": 0.912693,
+      "max_s": 0.912693,
       "std_s": 0.0,
-      "p95_s": 1.30785,
+      "p95_s": 0.912693,
       "observations_per_second": null,
       "verified_findings_per_minute": null
     },
     "vuln_neural": {
-      "mean_s": 0.087889,
-      "median_s": 0.087889,
-      "min_s": 0.087889,
-      "max_s": 0.087889,
+      "mean_s": 0.067183,
+      "median_s": 0.067183,
+      "min_s": 0.067183,
+      "max_s": 0.067183,
       "std_s": 0.0,
-      "p95_s": 0.087889,
+      "p95_s": 0.067183,
       "observations_per_second": null,
       "verified_findings_per_minute": null
     },
     "vuln_reason": {
-      "mean_s": 1.352767,
-      "median_s": 1.352767,
-      "min_s": 1.352767,
-      "max_s": 1.352767,
+      "mean_s": 1.220687,
+      "median_s": 1.220687,
+      "min_s": 1.220687,
+      "max_s": 1.220687,
       "std_s": 0.0,
-      "p95_s": 1.352767,
+      "p95_s": 1.220687,
       "observations_per_second": null,
       "verified_findings_per_minute": null
     }

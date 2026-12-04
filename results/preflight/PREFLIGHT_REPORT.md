@@ -1,8 +1,8 @@
 # Preflight Validation Report
 
-- **Timestamp (UTC)**: 2026-12-04T10:37:52.307006+00:00
+- **Timestamp (UTC)**: 2026-12-04T12:32:49.680038+00:00
 - **OS / Python**: Windows-11-10.0.26300-SP0 / Python 3.12.10
-- **CPU / CUDA / Disk Free**: 8 cores / CUDA=False / 16.74 GB
+- **CPU / CUDA / Disk Free**: 8 cores / CUDA=False / 16.25 GB
 - **PyTorch / scikit-learn / pandas**: 2.15.0+cpu / 1.9.1 / 3.1.1
 - **Docker CLI**: `False`
 - **PostgreSQL CLI**: `False`

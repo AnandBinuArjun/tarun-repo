@@ -1,8 +1,8 @@
 [
   {
     "schema_version": "1.0.0",
-    "finding_id": "e39ee3f3-a0b5-4fbb-aead-53075790ef9a",
-    "run_id": "cddba59c-f386-400e-ad46-db39aef7012d",
+    "finding_id": "cb881e5b-c4fb-4bad-b42e-aa98595a1615",
+    "run_id": "792c05bc-45dd-410a-9335-8414389e7d04",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-vuln-v1",
     "component": "lesson_upload",
@@ -24,8 +24,8 @@
   },
   {
     "schema_version": "1.0.0",
-    "finding_id": "43313c8c-d596-43b6-8faa-2774c979f0f0",
-    "run_id": "cddba59c-f386-400e-ad46-db39aef7012d",
+    "finding_id": "9bb5605e-2578-466f-bc21-ccd82daba97a",
+    "run_id": "792c05bc-45dd-410a-9335-8414389e7d04",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-vuln-v1",
     "component": "lesson_upload",
@@ -47,8 +47,8 @@
   },
   {
     "schema_version": "1.0.0",
-    "finding_id": "2b8e4554-a321-453a-8bde-e652fac8ce7e",
-    "run_id": "cddba59c-f386-400e-ad46-db39aef7012d",
+    "finding_id": "bc472586-88b0-48a6-b156-28bae51c3263",
+    "run_id": "792c05bc-45dd-410a-9335-8414389e7d04",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-vuln-v1",
     "component": "lesson_upload",
@@ -70,8 +70,8 @@
   },
   {
     "schema_version": "1.0.0",
-    "finding_id": "3b26b719-58ab-41d2-a064-f436f0c75e48",
-    "run_id": "cddba59c-f386-400e-ad46-db39aef7012d",
+    "finding_id": "b35f647c-ceb5-49b7-bf96-1f8b32c7f5ca",
+    "run_id": "792c05bc-45dd-410a-9335-8414389e7d04",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-unk-v1",
     "component": "lesson_init",
@@ -93,8 +93,8 @@
   },
   {
     "schema_version": "1.0.0",
-    "finding_id": "125602df-ad92-4ae9-b8e5-4741ca604fe2",
-    "run_id": "cddba59c-f386-400e-ad46-db39aef7012d",
+    "finding_id": "f48cba6e-857c-424b-8732-07fb6fd363ab",
+    "run_id": "792c05bc-45dd-410a-9335-8414389e7d04",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-unk-v1",
     "component": "lesson_init",
@@ -116,8 +116,8 @@
   },
   {
     "schema_version": "1.0.0",
-    "finding_id": "bfa9d280-984f-437d-9017-b3b28a2d5a1f",
-    "run_id": "cddba59c-f386-400e-ad46-db39aef7012d",
+    "finding_id": "1730650e-1064-4354-a285-10a022dcc5d1",
+    "run_id": "792c05bc-45dd-410a-9335-8414389e7d04",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-unk-v1",
     "component": "lesson_init",

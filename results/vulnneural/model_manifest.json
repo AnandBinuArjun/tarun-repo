@@ -219,8 +219,8 @@
     ]
   },
   "resource_usage": {
-    "wall_seconds": 19.8317,
-    "peak_cpu_memory_mb": 68.1182
+    "wall_seconds": 15.5958,
+    "peak_cpu_memory_mb": 68.1245
   },
   "versions": {
     "python": "3.12.10",
@@ -230,6 +230,6 @@
   },
   "state_dict_sha256": "f1e25419159c0e52dd1bbe48baab2b8d0f2a285f6f07fb8b3917a35bed78a0ed",
   "preprocessor_sha256": "2970af9b1c86e11a30d40e3c2af143a97b9ab74d5d5a781f63de6119dd1f9134",
-  "joblib_bundle_sha256": "d141252fd0c383f581d4e57ecf6b7c4b7ff73520a732b15984003593aaa8b942",
-  "created_at_utc": "2026-12-04T10:38:12.822301+00:00"
+  "joblib_bundle_sha256": "9ff322b3ce16322ae2738e31940b80290430863df31f1c9ec8890d600f9d8420",
+  "created_at_utc": "2026-12-04T12:33:05.882493+00:00"
 }

@@ -1,8 +1,8 @@
 [
   {
     "schema_version": "1.0.0",
-    "finding_id": "cb19e5ad-0c84-4df9-b1e8-cfc8ac9a9318",
-    "run_id": "a3e22093-f761-4bf8-9d26-4f1497d7e2e5",
+    "finding_id": "a01d5033-2418-45d3-a82a-b3f9520e7162",
+    "run_id": "2faf3597-0946-4131-a4a1-170a26cb49a9",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-vuln-v1",
     "component": "lesson_upload",
@@ -24,8 +24,8 @@
   },
   {
     "schema_version": "1.0.0",
-    "finding_id": "5439e3a0-5403-459a-8973-287fadd6bd6f",
-    "run_id": "a3e22093-f761-4bf8-9d26-4f1497d7e2e5",
+    "finding_id": "168317ae-e881-4f4f-b605-385973bd7f00",
+    "run_id": "2faf3597-0946-4131-a4a1-170a26cb49a9",
     "target_alias": "webgoat-lab-01",
     "snapshot_id": "snap-wg-unk-v1",
     "component": "lesson_init",

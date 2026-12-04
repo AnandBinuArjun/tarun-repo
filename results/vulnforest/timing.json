@@ -2,20 +2,20 @@
   "phases": [
     {
       "phase": "training",
-      "start_utc": "2026-12-04T10:38:12.913952+00:00",
-      "end_utc": "2026-12-04T10:39:44.682067+00:00",
-      "duration_seconds": 91.767833,
-      "duration_ms": 91767.833,
-      "human_duration": "00:01:31.768",
+      "start_utc": "2026-12-04T12:33:05.951948+00:00",
+      "end_utc": "2026-12-04T12:34:17.042027+00:00",
+      "duration_seconds": 71.094486,
+      "duration_ms": 71094.486,
+      "human_duration": "00:01:11.094",
       "overlaps_with": []
     },
     {
       "phase": "inference",
-      "start_utc": "2026-12-04T10:39:44.686087+00:00",
-      "end_utc": "2026-12-04T10:39:45.992278+00:00",
-      "duration_seconds": 1.30785,
-      "duration_ms": 1307.85,
-      "human_duration": "00:00:01.308",
+      "start_utc": "2026-12-04T12:34:17.042027+00:00",
+      "end_utc": "2026-12-04T12:34:17.965169+00:00",
+      "duration_seconds": 0.912693,
+      "duration_ms": 912.693,
+      "human_duration": "00:00:00.913",
       "overlaps_with": []
     }
   ]

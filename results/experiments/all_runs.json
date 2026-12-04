@@ -1,8 +1,8 @@
 {
-  "experiment_id": "44138a72-744e-49c6-830e-d156d8364f55",
+  "experiment_id": "c68653a4-ffcd-4175-b52d-39d1b467afd5",
   "runs": [
     {
-      "experiment_id": "44138a72-744e-49c6-830e-d156d8364f55",
+      "experiment_id": "c68653a4-ffcd-4175-b52d-39d1b467afd5",
       "seed": 42,
       "model": "vuln_neural",
       "execution_order": [
@@ -12,12 +12,12 @@
       ],
       "observations_processed": 2,
       "is_synthetic": true,
-      "run_id": "cddba59c-f386-400e-ad46-db39aef7012d",
+      "run_id": "792c05bc-45dd-410a-9335-8414389e7d04",
       "status": "completed",
-      "training_seconds": 19.859671,
-      "inference_seconds": 0.087889,
-      "peak_memory_mb": 0.1774,
-      "cpu_utilization_pct": 53.24,
+      "training_seconds": 15.625554,
+      "inference_seconds": 0.067183,
+      "peak_memory_mb": 0.1784,
+      "cpu_utilization_pct": 92.78,
       "gpu_memory_mb": null,
       "tp": 0,
       "fp": 0,
@@ -40,7 +40,7 @@
       "abstention_rate": 0.0
     },
     {
-      "experiment_id": "44138a72-744e-49c6-830e-d156d8364f55",
+      "experiment_id": "c68653a4-ffcd-4175-b52d-39d1b467afd5",
       "seed": 42,
       "model": "vuln_forest",
       "execution_order": [
@@ -50,12 +50,12 @@
       ],
       "observations_processed": 2,
       "is_synthetic": true,
-      "run_id": "a3e22093-f761-4bf8-9d26-4f1497d7e2e5",
+      "run_id": "2faf3597-0946-4131-a4a1-170a26cb49a9",
       "status": "completed",
-      "training_seconds": 91.767833,
-      "inference_seconds": 1.30785,
-      "peak_memory_mb": 3.6412,
-      "cpu_utilization_pct": 84.81,
+      "training_seconds": 71.094486,
+      "inference_seconds": 0.912693,
+      "peak_memory_mb": 3.6413,
+      "cpu_utilization_pct": 95.86,
       "gpu_memory_mb": null,
       "tp": 0,
       "fp": 0,
@@ -78,7 +78,7 @@
       "abstention_rate": 0.0
     },
     {
-      "experiment_id": "44138a72-744e-49c6-830e-d156d8364f55",
+      "experiment_id": "c68653a4-ffcd-4175-b52d-39d1b467afd5",
       "seed": 42,
       "model": "vuln_reason",
       "execution_order": [
@@ -88,12 +88,12 @@
       ],
       "observations_processed": 2,
       "is_synthetic": true,
-      "run_id": "9c8950a2-273f-4b0f-a831-c57794d247a0",
+      "run_id": "599927b3-50d8-420a-80eb-2c031d4ae4e6",
       "status": "blocked_ollama_unavailable",
       "training_seconds": 0.0,
-      "inference_seconds": 1.352767,
-      "peak_memory_mb": 0.1347,
-      "cpu_utilization_pct": 98.17,
+      "inference_seconds": 1.220687,
+      "peak_memory_mb": 0.1346,
+      "cpu_utilization_pct": 97.27,
       "gpu_memory_mb": null,
       "error": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
       "tp": null,
