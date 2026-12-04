@@ -38,6 +38,7 @@ def import_observations_endpoint(
 
     import_id = str(uuid4())
     accepted = 0
+    accepted_synthetic_flags: set[bool] = set()
     rejected: list[dict[str, Any]] = []
 
     for idx, item in enumerate(body.observations):
@@ -52,6 +53,13 @@ def import_observations_endpoint(
         if contains_unsanitised_secret(obs.sanitised_text):
             rejected.append({"index": idx, "reason": "unsanitised_secret_detected"})
             continue
+
+        if accepted_synthetic_flags and obs.is_synthetic not in accepted_synthetic_flags:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Mixed synthetic and real observations in the same batch are forbidden",
+            )
+        accepted_synthetic_flags.add(obs.is_synthetic)
 
         existing_obs = db.scalar(select(ObservationORM).where(ObservationORM.hash == obs.sha256))
         if existing_obs is not None:

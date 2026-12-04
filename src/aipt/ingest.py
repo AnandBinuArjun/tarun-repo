@@ -105,8 +105,12 @@ def import_observations(
     max_bytes: int = DEFAULT_MAX_IMPORT_BYTES,
     allowed_root: Path | None = None,
     near_dup_threshold: float = 0.92,
+    bloghub_only: bool = False,
 ) -> ObservationImportResult:
     """Load, validate, verify SHA-256, check secrets, and deduplicate observations."""
+    from aipt.safety import LabScopePolicy
+
+    policy = LabScopePolicy() if bloghub_only else None
     raw = _read_bounded_json(source_path, max_bytes=max_bytes, allowed_root=allowed_root)
     items = raw.get("observations") if isinstance(raw, dict) else raw
     if not isinstance(items, list):
@@ -126,6 +130,13 @@ def import_observations(
         except Exception as exc:
             rejected.append({"index": idx, "reason": f"schema_validation_error: {exc}"})
             continue
+
+        if policy is not None:
+            try:
+                policy.check_target_alias(obs.target_alias, allow_synthetic=obs.is_synthetic)
+            except Exception as exc:
+                rejected.append({"index": idx, "observation_id": str(obs.observation_id), "reason": f"scope_violation: {exc}"})
+                continue
 
         if not obs.verify_sha256():
             rejected.append({"index": idx, "observation_id": str(obs.observation_id), "reason": "sha256_mismatch"})
@@ -151,6 +162,9 @@ def import_observations(
         seen_ids.add(obs.observation_id)
         accepted_norm_texts.append((obs.observation_id, norm_text))
         accepted.append(obs)
+
+    if any(o.is_synthetic for o in accepted) and any(not o.is_synthetic for o in accepted):
+        raise IngestionError("Mixed synthetic and real observations in the same batch are forbidden")
 
     batch_sha256 = sha256_hex(canonical_json_bytes([o.model_dump(mode="json") for o in accepted]))
     return ObservationImportResult(

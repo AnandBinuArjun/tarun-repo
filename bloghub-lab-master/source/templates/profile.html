@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.username }}'s Profile - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Profile Header -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <img src="{{ user.avatar_url }}" alt="{{ user.username }}" class="rounded-circle" style="width: 120px; height: 120px;">
+                </div>
+                <div class="col-md-10">
+                    <h2>{{ user.username }}</h2>
+                    <p class="text-muted mb-2">{{ user.email }}</p>
+                    <p>{{ user.bio }}</p>
+                    <div class="d-flex gap-3 mb-3">
+                        <span><i class="bi bi-file-post"></i> {{ user.post_count }} posts</span>
+                        <span><i class="bi bi-people"></i> {{ user.follower_count }} followers</span>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        {% if user.website %}
+                        <a href="/redirect?url={{ user.website }}&ref=profile_{{ user.id }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                            <i class="bi bi-globe"></i> Website
+                        </a>
+                        {% endif %}
+                        {% if user.github_url %}
+                        <a href="/redirect?url={{ user.github_url }}&ref=profile_{{ user.id }}" class="btn btn-sm btn-outline-dark" target="_blank">
+                            <i class="bi bi-github"></i> GitHub
+                        </a>
+                        {% endif %}
+                        {% if user.twitter_handle %}
+                        <a href="/redirect?url={{ user.twitter_handle }}&ref=profile_{{ user.id }}" class="btn btn-sm btn-outline-danger" target="_blank">
+                            <i class="bi bi-instagram"></i> Instagram
+                        </a>
+                        {% endif %}
+                        <a href="/api/user/{{ user.id }}/preferences" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-gear"></i> API Settings
+                        </a>
+                        <a href="/user/{{ user.id }}/drafts" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-file-earmark-lock"></i> View Drafts
+                        </a>
+                    </div>
+                    <!-- Share Profile Links -->
+                    <div class="mt-3 pt-3 border-top">
+                        <span class="text-muted small me-2">Share profile:</span>
+                        <a href="/redirect?url=https://twitter.com/intent/tweet?text=Check out {{ user.username }}'s profile on BlogHub!&ref=share_profile" class="btn btn-sm btn-outline-info" title="Share on Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                        <a href="/redirect?url=https://www.linkedin.com/sharing/share-offsite/?url=http://localhost:5000/profile/{{ user.id }}&ref=share_profile" class="btn btn-sm btn-outline-primary" title="Share on LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="/redirect?url=https://www.facebook.com/sharer/sharer.php?u=http://localhost:5000/profile/{{ user.id }}&ref=share_profile" class="btn btn-sm btn-outline-primary" title="Share on Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Posts -->
+    <h3 class="mb-4">Posts by {{ user.username }}</h3>
+    {% if posts %}
+    <div class="row">
+        {% for post in posts %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a href="/post/{{ post.id }}" class="text-decoration-none text-dark">{{ post.title }}</a>
+                    </h5>
+                    <p class="card-text text-muted small">{{ post.excerpt[:150] }}...</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="badge bg-primary">{{ post.category_name }}</span>
+                        <small class="text-muted">{{ post.published_at }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No posts yet.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

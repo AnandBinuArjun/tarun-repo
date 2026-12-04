@@ -137,7 +137,7 @@ def test_vuln_reason_citation_validation_and_abstention(tmp_path: Path) -> None:
 
 
 def test_external_ollama_url_blocked() -> None:
-    with pytest.raises(ValueError, match="External LLM endpoint blocked"):
+    with pytest.raises(ValueError, match="External"):
         OllamaLocalTransport(base_url="https://api.example.com")
 
 

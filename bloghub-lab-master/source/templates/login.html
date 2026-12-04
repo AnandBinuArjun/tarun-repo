@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Login - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">
+                        <i class="bi bi-box-arrow-in-right text-primary"></i> Login to BlogHub
+                    </h2>
+                    
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form method="POST" action="/login">
+                        <div class="mb-4">
+                            <label for="username" class="form-label">
+                                <i class="bi bi-person"></i> Username
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="username" name="username" required autofocus>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                <i class="bi bi-lock"></i> Password
+                            </label>
+                            <input type="password" class="form-control form-control-lg" id="password" name="password" required>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <hr class="my-4">
+                    
+                    <!-- Social Login Options -->
+                    <div class="text-center mb-4">
+                        <p class="text-muted mb-3">Or continue with</p>
+                        <div class="d-grid gap-2">
+                            <a href="/oauth/callback?redirect_uri=/&code=github_auth_12345&provider=github" class="btn btn-dark btn-lg">
+                                <i class="bi bi-github"></i> Continue with GitHub
+                            </a>
+                            <a href="/oauth/callback?redirect_uri=/&code=google_auth_67890&provider=google" class="btn btn-outline-danger btn-lg">
+                                <i class="bi bi-google"></i> Continue with Google
+                            </a>
+                            <a href="/oauth/callback?redirect_uri=/profile&code=linkedin_auth_54321&provider=linkedin" class="btn btn-outline-primary btn-lg">
+                                <i class="bi bi-linkedin"></i> Continue with LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                     
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="/" class="text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

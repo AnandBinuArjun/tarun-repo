@@ -4,6 +4,7 @@ import {
   DependencyHealth,
   ExperimentItem,
   FindingItem,
+  LabStatus,
   ModelItem,
   ObservationItem,
   RunMetricsSummary,
@@ -26,8 +27,8 @@ type PageKey =
 
 const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: "overview", label: "Overview" },
-  { key: "lab", label: "Lab Inventory" },
-  { key: "dataset", label: "Dataset Explorer" },
+  { key: "lab", label: "Lab Control" },
+  { key: "dataset", label: "Evidence" },
   { key: "models", label: "Model Registry" },
   { key: "manual", label: "Manual Baseline" },
   { key: "experiments", label: "Experiment Builder" },
@@ -47,6 +48,7 @@ export default function App() {
   const [experiments, setExperiments] = useState<ExperimentItem[]>([]);
   const [models, setModels] = useState<ModelItem[]>([]);
   const [deps, setDeps] = useState<DependencyHealth | null>(null);
+  const [labStatus, setLabStatus] = useState<LabStatus | null>(null);
   const [selectedRunId, setSelectedRunId] = useState<string>("");
   const [findings, setFindings] = useState<FindingItem[]>([]);
   const [metricsRuns, setMetricsRuns] = useState<
@@ -93,6 +95,11 @@ export default function App() {
       .listModels()
       .then((d) => setModels(d.items))
       .catch(() => {});
+
+    client
+      .getLabStatus()
+      .then((s) => setLabStatus(s))
+      .catch(() => setLabStatus(null));
 
     client
       .listExperiments()
@@ -498,13 +505,31 @@ export default function App() {
           </section>
         )}
 
-        {(page === "lab" || page === "manual") && (
+        {page === "lab" && (
           <section>
-            <h1>{NAV_ITEMS.find((n) => n.key === page)?.label}</h1>
+            <h1>BlogHub Lab Control</h1>
+            {labStatus ? (
+              <div className="card">
+                <p><strong>Lab ID:</strong> {labStatus.lab_id}</p>
+                <p><strong>Target URL:</strong> {labStatus.target_url} (API reserved: {labStatus.reserved_api_port})</p>
+                <p><strong>Compose Loopback Bound:</strong> {String(labStatus.compose_loopback_bound)}</p>
+                <p><strong>Internal Network Isolated:</strong> {String(labStatus.compose_internal_network)}</p>
+                <p><strong>Containment OK:</strong> {String(labStatus.containment_ok)}</p>
+                <p><strong>Snapshot DB:</strong> {labStatus.snapshot.db_path} ({labStatus.snapshot.sha256 ?? "missing"})</p>
+              </div>
+            ) : (
+              <div className="empty-state">
+                Authenticate with a valid token to inspect BlogHub containment and snapshot state.
+              </div>
+            )}
+          </section>
+        )}
+
+        {page === "manual" && (
+          <section>
+            <h1>Manual Baseline</h1>
             <div className="empty-state">
-              {page === "lab"
-                ? "Lab targets must run on an isolated host-only virtual network (see docs/LAB_PROTOCOL.md). No real lab snapshots imported yet."
-                : "Manual baseline submissions are ingested via `aipt manual-import` per docs/ASSESSOR_PROTOCOL.md."}
+              Manual baseline submissions are ingested via `aipt manual-import` per docs/ASSESSOR_PROTOCOL.md.
             </div>
           </section>
         )}

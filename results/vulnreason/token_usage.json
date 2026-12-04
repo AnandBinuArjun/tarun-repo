@@ -1,0 +1,7 @@
+{
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "invalid_schema_count": 2,
+  "unsupported_evidence_count": 0,
+  "hallucinated_doc_id_count": 0
+}

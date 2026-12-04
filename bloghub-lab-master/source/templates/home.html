@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">Welcome to BlogHub</h1>
+                <p class="lead mb-4">Discover insightful articles from developers worldwide. Share your knowledge, learn new skills, and connect with a vibrant community of tech enthusiasts.</p>
+                <a href="/create" class="btn btn-light btn-lg me-2"><i class="bi bi-pencil-square"></i> Start Writing</a>
+                <a href="/search" class="btn btn-outline-light btn-lg me-2"><i class="bi bi-search"></i> Explore Posts</a>
+                <a href="/feedback" class="btn btn-outline-light btn-lg"><i class="bi bi-chat-heart"></i> Give Feedback</a>
+            </div>
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <i class="bi bi-journal-code" style="font-size: 8rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Featured Posts -->
+            {% if featured_posts %}
+            <h2 class="mb-4"><i class="bi bi-star-fill text-warning"></i> Featured Posts</h2>
+            <div class="row">
+                {% for post in featured_posts %}
+                <div class="col-md-12 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="{{ post.avatar_url }}" alt="{{ post.username }}" class="avatar me-2">
+                                <div>
+                                    <a href="/profile/{{ post.author_id }}" class="text-decoration-none fw-bold text-dark">{{ post.username }}</a>
+                                    <div class="post-meta">
+                                        <small>{{ post.published_at }} · {{ post.reading_time or 5 }} min read</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3 class="card-title h4">
+                                <a href="/post/{{ post.id }}" class="text-decoration-none text-dark">{{ post.title }}</a>
+                            </h3>
+                            <p class="card-text text-muted">{{ post.excerpt if post.excerpt else post.content[:200] + '...' }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-primary">{{ post.category_name or 'General' }}</span>
+                                </div>
+                                <div class="post-meta">
+                                    <span class="me-3"><i class="bi bi-heart stats-icon"></i>{{ post.like_count or 0 }}</span>
+                                    <span class="me-3"><i class="bi bi-chat stats-icon"></i>{{ post.comment_count or 0 }}</span>
+                                    <span><i class="bi bi-eye stats-icon"></i>{{ post.view_count or 0 }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Recent Posts -->
+            <h2 class="mb-4 mt-5"><i class="bi bi-clock-history"></i> Recent Posts</h2>
+            <div class="row">
+                {% for post in recent_posts %}
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <img src="{{ post.avatar_url }}" alt="{{ post.username }}" class="avatar me-2" style="width: 30px; height: 30px;">
+                                <small><a href="/profile/{{ post.author_id }}" class="text-decoration-none">{{ post.username }}</a></small>
+                            </div>
+                            <h5 class="card-title">
+                                <a href="/post/{{ post.id }}" class="text-decoration-none text-dark">{{ post.title }}</a>
+                            </h5>
+                            <p class="card-text text-muted small">{{ post.excerpt[:100] if post.excerpt else '' }}...</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-secondary">{{ post.category_name }}</span>
+                                <small class="text-muted">{{ post.reading_time or 5 }} min read</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="sidebar">
+                <!-- Categories -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-folder"></i> Categories</h5>
+                        <div class="d-flex flex-wrap">
+                            {% for category in categories %}
+                            <a href="/search?category={{ category.slug }}" class="category-badge">
+                                {{ category.name }} ({{ category.post_count }})
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Popular Tags -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-tags"></i> Popular Tags</h5>
+                        <div class="tag-cloud">
+                            {% for tag in popular_tags %}
+                            <a href="/search?tag={{ tag.name }}" class="badge bg-light text-dark">
+                                #{{ tag.name }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-lightning"></i> Quick Actions</h5>
+                        <div class="d-grid gap-2">
+                            <a href="/create" class="btn btn-primary"><i class="bi bi-pencil"></i> Write a Post</a>
+                            <a href="/import" class="btn btn-outline-primary"><i class="bi bi-upload"></i> Import Posts</a>
+                            <a href="/preview" class="btn btn-outline-secondary"><i class="bi bi-eye"></i> Preview Tool</a>
+                            <a href="/feedback" class="btn btn-outline-success"><i class="bi bi-chat-heart"></i> Give Feedback</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Subscribe Card -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-rss"></i> Stay Updated</h5>
+                        <p class="small text-muted">Subscribe to our RSS feed for latest posts</p>
+                        <a href="/rss.xml" class="btn btn-outline-warning w-100">
+                            <i class="bi bi-rss-fill"></i> Subscribe via RSS
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- External Resources Card -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-link-45deg"></i> Useful Resources</h5>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2">
+                                <a href="/redirect?url=https://developer.mozilla.org&ref=home_resources" class="text-decoration-none">
+                                    <i class="bi bi-box-arrow-up-right"></i> MDN Web Docs
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="/redirect?url=https://stackoverflow.com&ref=home_resources" class="text-decoration-none">
+                                    <i class="bi bi-box-arrow-up-right"></i> Stack Overflow
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="/redirect?url=https://github.com/trending&ref=home_resources" class="text-decoration-none">
+                                    <i class="bi bi-box-arrow-up-right"></i> GitHub Trending
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="/redirect?url=https://dev.to&ref=home_resources" class="text-decoration-none">
+                                    <i class="bi bi-box-arrow-up-right"></i> DEV Community
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="/redirect?url=https://hackernews.com&ref=home_resources" class="text-decoration-none">
+                                    <i class="bi bi-box-arrow-up-right"></i> Hacker News
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Sponsor/Partner Card -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-stars"></i> Our Partners</h5>
+                        <p class="small text-muted">Check out our amazing partners</p>
+                        <div class="d-grid gap-2">
+                            <a href="/redirect?url=https://www.digitalocean.com&ref=partner_do" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-cloud"></i> DigitalOcean
+                            </a>
+                            <a href="/redirect?url=https://vercel.com&ref=partner_vercel" class="btn btn-sm btn-outline-dark">
+                                <i class="bi bi-triangle"></i> Vercel
+                            </a>
+                            <a href="/redirect?url=https://www.cloudflare.com&ref=partner_cf" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-shield"></i> Cloudflare
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

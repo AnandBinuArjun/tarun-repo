@@ -78,3 +78,20 @@
   - `pytest -v` -> **`42 passed, 1 warning in 42.07s`** (exit 0).
   - `cd frontend; npm.cmd run build` -> **`✓ built in 830ms`** (exit 0).
 - **Blockers**: `git`, `docker`/PostgreSQL 16, `ollama`, and real lab/human trials remain pending operator environment setup (see `docs/COMPLETION_REPORT.md`).
+
+## BlogHub-Only Architecture Migration (2026-12-04)
+- **Date**: 2026-12-04
+- **Baseline Commit**: `ccc0e0d`
+- **Completed**:
+  - **Phase 0**: Audited `bloghub-lab-master/` (`source/app.py`, `source/docker-compose.yml`, `reports/`, `v01-v10`, `verifier.py`), documented port discrepancy (`5001:5000` vs `8000` in README/start.sh) in `docs/BLOGHUB_MIGRATION_AUDIT.md`, and updated core spec docs (`ARCHITECTURE.md`, `LAB_SETUP.md`, `SECURITY.md`, `PRD.md`, `RESEARCH_METHODOLOGY.md`).
+  - **Phase 1**: Hardened `bloghub-lab-master/source/docker-compose.yml` (`127.0.0.1:5001:5000`, `no-new-privileges:true`, `internal: true` network for `mailhog`/`phpmailer`/`internal_service`), fixed `bloghub-lab-master/start.sh`, locked `LabScopePolicy` to BlogHub, added `validate_loopback_url` (`urlparse` exact host), and implemented `src/aipt/lab_lifecycle.py`.
+  - **Phase 2–3**: Added `lab_id`, `trial_id`, `role_context` to `Observation`, rejected mixed synthetic/real batches in `ingest.py`, enforced `follow_redirects=False` & `trust_env=False` in Ollama clients, blocked `bloghub-lab-master` evaluator scripts/reports in `rag.py`, and verified `chunks.json` SHA-256 & `embed_model` compatibility.
+  - **Phase 4–6**: Added `backend/routes/lab.py` (`/lab/status`, `/lab/snapshots/verify`), mixed-dataset rejection in `POST /observations/import`, `Lab Control` & `Evidence` UI updates in `frontend/src/App.tsx`, and `tests/unit/test_bloghub_migration.py`.
+
+## Controlled Testing, Benchmarking & Reporting Suite (2026-12-04)
+- **Date**: 2026-12-04
+- **Implemented**: `configs/bloghub.yaml`, `src/aipt/{timing,resource_monitor,benchmark,experiment_runner,visualizations,report_generator}.py`, `scripts/{run_bloghub_experiment,run_all_models,generate_final_report}.py`, `tests/research/{test_timing,test_evaluation,test_reproducibility}.py`, `TESTING_COMPLETION_REPORT.md`.
+- **Actual Command Results**:
+  - `pytest -v` -> **`51 passed, 1 warning in 131.10s`** (exit `0`).
+  - `python scripts/run_bloghub_experiment.py` -> **`Workflow completed: runs=15, charts=39, reports=16`** (exit `0`, `SYNTHETIC_SMOKE_ONLY`).
+- **Blockers Recorded**: `docker` unavailable, `ollama` unavailable (`blocked_ollama_unavailable` on 5/5 `VulnReason` runs), `psql` unavailable, manual baseline & human verification pending.

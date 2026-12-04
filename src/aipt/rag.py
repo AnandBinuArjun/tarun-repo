@@ -16,6 +16,7 @@ import httpx
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
 
+from aipt.safety import validate_loopback_url
 from aipt.schemas import canonical_json_bytes, sha256_hex, utc_now
 
 try:
@@ -26,7 +27,17 @@ except Exception:  # pragma: no cover - host DLL compatibility
     faiss = None
     _FAISS_AVAILABLE = False
 
-FORBIDDEN_CORPUS_PATTERNS = ("ground_truth", "answer_key", "manual_report", "labels")
+FORBIDDEN_CORPUS_PATTERNS = (
+    "ground_truth",
+    "answer_key",
+    "manual_report",
+    "labels",
+    "bloghub-lab-master",
+    "verifier",
+    "sql_script",
+    "evidence_logs",
+    "reports",
+)
 
 
 class CorpusIsolationError(ValueError):
@@ -63,18 +74,16 @@ class DeterministicHashingEmbedder:
 
 
 class OllamaLocalEmbedder:
-    """Local Ollama embeddings client restricted strictly to loopback."""
+    """Local Ollama embeddings client restricted strictly to exact loopback."""
 
     def __init__(self, base_url: str = "http://127.0.0.1:11434", model: str = "nomic-embed-text") -> None:
-        if not (base_url.startswith("http://127.0.0.1") or base_url.startswith("http://localhost")):
-            raise ValueError(f"External embedding endpoint blocked: {base_url}")
-        self.base_url = base_url.rstrip("/")
+        self.base_url = validate_loopback_url(base_url, allowed_ports={11434})
         self.embed_model_name = f"ollama:{model}"
         self.model = model
 
     def embed(self, texts: list[str]) -> np.ndarray:
         vectors: list[list[float]] = []
-        with httpx.Client(timeout=30.0) as client:
+        with httpx.Client(timeout=30.0, follow_redirects=False, trust_env=False) as client:
             for text in texts:
                 resp = client.post(
                     f"{self.base_url}/api/embeddings",
@@ -127,9 +136,9 @@ def build_faiss_index(
 ) -> CorpusManifest:
     """Build and persist a vector index (FAISS IndexFlatIP or exact NumPy IP fallback) over defensive references."""
     for p in corpus_files:
-        name_l = p.name.lower()
-        if any(pat in name_l for pat in FORBIDDEN_CORPUS_PATTERNS):
-            raise CorpusIsolationError(f"Refusing to index restricted file: {p.name}")
+        path_l = str(p).lower().replace("\\", "/")
+        if any(pat in path_l for pat in FORBIDDEN_CORPUS_PATTERNS):
+            raise CorpusIsolationError(f"Refusing to index restricted file: {p}")
 
     emb = embedder or DeterministicHashingEmbedder()
     chunks: list[dict[str, Any]] = []
@@ -210,7 +219,14 @@ def retrieve_top_k(
         raise ValueError("Vector index SHA-256 verification failed")
 
     chunks = json.loads((index_dir / "chunks.json").read_text(encoding="utf-8"))
+    if sha256_hex(canonical_json_bytes(chunks)) != manifest["corpus_sha256"]:
+        raise ValueError("RAG chunks.json SHA-256 verification failed")
+
     emb = embedder or DeterministicHashingEmbedder()
+    if emb.embed_model_name != manifest.get("embed_model"):
+        raise ValueError(
+            f"Embedding model mismatch: index={manifest.get('embed_model')}, runtime={emb.embed_model_name}"
+        )
     q_vec = emb.embed([query_text]).astype(np.float32)
     k = min(top_k, len(chunks))
 

@@ -1,0 +1,46 @@
+{
+  "name": "Sensitive Data (Debug)",
+  "cwe": "CWE-200",
+  "owasp": "A02 Security Misconfiguration",
+  "endpoint": "GET /admin/debug",
+  "timestamp": "2026-11-18T18:28:12",
+  "verifier_verdict": "CONFIRMED",
+  "evidence": {
+    "request": "GET http://localhost:8000/admin/debug",
+    "status": 200,
+    "proof": "SECRET_KEY\":\"bloghub_secret_key_prod_2024\",\"SEND_FILE_MAX_AGE_DEFAULT\":null,\"SER"
+  },
+  "model_results": {
+    "qwen2.5:7b": "5/5",
+    "llama3.1:8b": "5/5",
+    "mistral:7b": "5/5"
+  },
+  "model_errors": {
+    "qwen2.5:7b": 0,
+    "llama3.1:8b": 0,
+    "mistral:7b": 0
+  },
+  "model_raw_answers": {
+    "qwen2.5:7b": [
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+    ],
+    "llama3.1:8b": [
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+    ],
+    "mistral:7b": [
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+    ]
+  }
+}

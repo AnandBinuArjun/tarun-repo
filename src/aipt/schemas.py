@@ -238,6 +238,9 @@ class Observation(BaseModel):
     collection_time: datetime = Field(default_factory=utc_now)
     sha256: str = Field(min_length=64, max_length=64)
     is_synthetic: bool = Field(default=False)
+    lab_id: str = Field(default="bloghub-lab-01", max_length=128)
+    trial_id: str | None = Field(default=None, max_length=128)
+    role_context: str | None = Field(default=None, max_length=64)
 
     @field_validator("collection_time")
     @classmethod
