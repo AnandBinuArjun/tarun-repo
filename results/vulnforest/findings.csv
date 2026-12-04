@@ -1,0 +1,5 @@
+finding_id,run_id,canonical_key,cwe,severity,confidence,abstained,model_version,rationale
+d43faaf2-80f8-494a-9fab-5dc79752a0f4,40800035-71f4-42ef-bd05-0a6d98a98210,webgoat_lab_01|snap_wg_vuln_v1|lesson_upload|/pathtraversal/profile-upload|CWE-798,CWE-798,medium,0.55,False,VulnForest-1.0.0,VulnForest predicted CWE-798 with probability 0.5500 >= threshold 0.50.
+29c31ca3-79aa-42b8-aa65-ee1b4fce9f08,40800035-71f4-42ef-bd05-0a6d98a98210,webgoat_lab_01|snap_wg_vuln_v1|lesson_upload|/pathtraversal/profile-upload|CWE-89,CWE-89,medium,0.55,False,VulnForest-1.0.0,VulnForest predicted CWE-89 with probability 0.5500 >= threshold 0.20.
+5dc2c496-5a56-44b5-985b-a774cacdd33c,40800035-71f4-42ef-bd05-0a6d98a98210,webgoat_lab_01|snap_wg_unk_v1|lesson_init|/pathtraversal/init|CWE-798,CWE-798,medium,0.55,False,VulnForest-1.0.0,VulnForest predicted CWE-798 with probability 0.5500 >= threshold 0.50.
+aef1b6d4-8c38-4d0d-b597-262c076e7cae,40800035-71f4-42ef-bd05-0a6d98a98210,webgoat_lab_01|snap_wg_unk_v1|lesson_init|/pathtraversal/init|CWE-89,CWE-89,medium,0.55,False,VulnForest-1.0.0,VulnForest predicted CWE-89 with probability 0.5500 >= threshold 0.20.

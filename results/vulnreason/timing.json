@@ -1,0 +1,13 @@
+{
+  "phases": [
+    {
+      "phase": "inference",
+      "start_utc": "2026-12-04T10:13:06.804746+00:00",
+      "end_utc": "2026-12-04T10:13:08.741395+00:00",
+      "duration_seconds": 1.935509,
+      "duration_ms": 1935.508,
+      "human_duration": "00:00:01.936",
+      "overlaps_with": []
+    }
+  ]
+}

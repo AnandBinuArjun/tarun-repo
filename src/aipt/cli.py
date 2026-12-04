@@ -185,5 +185,31 @@ def diagnose_cmd(findings_path: Path, gt_path: Path) -> None:
     click.echo(json.dumps(rep.__dict__, indent=2))
 
 
+@main.command("run-bloghub")
+@click.option("--observations", type=click.Path(exists=True, path_type=Path), default=Path("data/fixtures/synthetic_observations.json"))
+@click.option("--labels", type=click.Path(exists=True, path_type=Path), default=Path("data/fixtures/synthetic_labels.json"))
+@click.option("--ground-truth", type=click.Path(exists=True, path_type=Path), default=Path("data/fixtures/synthetic_ground_truth.json"))
+@click.option("--corpus", type=click.Path(exists=True, path_type=Path), multiple=True, default=(Path("data/fixtures/synthetic_knowledge/cwe_reference.json"),))
+@click.option("--results-dir", type=click.Path(path_type=Path), default=Path("results"))
+@click.option("--seeds", type=int, multiple=True, default=(42, 101, 202, 303, 404))
+def run_bloghub_cmd(
+    observations: Path,
+    labels: Path,
+    ground_truth: Path,
+    corpus: tuple[Path, ...],
+    results_dir: Path,
+    seeds: tuple[int, ...],
+) -> None:
+    """Execute full BlogHub preflight, repeated seeded benchmark, charts, and reports."""
+    from aipt.experiment_runner import execute_bloghub_workflow
+    from aipt.report_generator import generate_all_reports
+    from aipt.visualizations import generate_all_charts
+
+    res = execute_bloghub_workflow(observations, labels, ground_truth, list(corpus), results_dir, seeds=list(seeds))
+    charts = generate_all_charts(res["benchmark"]["runs"], res["benchmark"]["artifacts"], results_dir / "charts")
+    reports = generate_all_reports(res, results_dir, is_synthetic=("synthetic" in str(observations).lower()))
+    click.echo(f"BlogHub workflow complete: runs={len(res['benchmark']['runs'])}, charts={len(charts)}, reports={len(reports)}")
+
+
 if __name__ == "__main__":
     main()

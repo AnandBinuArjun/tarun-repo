@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-04T10:07:07.670512+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "cpu_count": 8,
+  "disk_free_gb": 16.62,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib_installed": true,
+    "openpyxl_installed": true
+  },
+  "services": {
+    "docker_cli": false,
+    "postgresql_cli": false,
+    "ollama_cli": false,
+    "ollama_daemon_reachable": false,
+    "ollama_models": []
+  },
+  "bloghub_lab": {
+    "lab_id": "bloghub-lab-01",
+    "target_url": "http://127.0.0.1:5001",
+    "reserved_api_port": 8000,
+    "compose_loopback_bound": true,
+    "compose_internal_network": true,
+    "kill_switch_active": false,
+    "snapshot": {
+      "db_path": "bloghub-lab-master\\source\\data\\bloghub.db",
+      "exists": true,
+      "sha256": "f04e6afa150c42bf6237280a80bd8524419063684e9b17f6459be1ffeb1d5e02",
+      "size_bytes": 565248
+    },
+    "containment_ok": true
+  },
+  "blockers": [
+    "Docker CLI unavailable: live BlogHub container execution blocked.",
+    "Ollama daemon unreachable on 127.0.0.1:11434: live VulnReason LLM inference blocked.",
+    "PostgreSQL CLI unavailable: using SQLite fallback locally."
+  ]
+}

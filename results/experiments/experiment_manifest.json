@@ -1,0 +1,76 @@
+{
+  "experiment_id": "55915def-c114-423c-a821-47575b6849da",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "total_runs": 15,
+  "failures": [
+    {
+      "seed": 42,
+      "model": "vuln_reason",
+      "elapsed_s": 1.445596,
+      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    },
+    {
+      "seed": 101,
+      "model": "vuln_reason",
+      "elapsed_s": 1.455775,
+      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    },
+    {
+      "seed": 202,
+      "model": "vuln_reason",
+      "elapsed_s": 1.091276,
+      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    },
+    {
+      "seed": 303,
+      "model": "vuln_reason",
+      "elapsed_s": 1.02871,
+      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    },
+    {
+      "seed": 404,
+      "model": "vuln_reason",
+      "elapsed_s": 1.935509,
+      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    }
+  ],
+  "timing_summary_by_model": {
+    "vuln_forest": {
+      "mean_s": 1.023139,
+      "median_s": 1.131835,
+      "min_s": 0.698992,
+      "max_s": 1.230289,
+      "std_s": 0.223986,
+      "p95_s": 1.230289,
+      "observations_per_second": null,
+      "verified_findings_per_minute": null
+    },
+    "vuln_neural": {
+      "mean_s": 0.065561,
+      "median_s": 0.06642,
+      "min_s": 0.044394,
+      "max_s": 0.093013,
+      "std_s": 0.018546,
+      "p95_s": 0.093013,
+      "observations_per_second": null,
+      "verified_findings_per_minute": null
+    },
+    "vuln_reason": {
+      "mean_s": 1.391373,
+      "median_s": 1.445596,
+      "min_s": 1.02871,
+      "max_s": 1.935509,
+      "std_s": 0.3622,
+      "p95_s": 1.935509,
+      "observations_per_second": null,
+      "verified_findings_per_minute": null
+    }
+  },
+  "note": "Repeated runs measure consistency; they are not independent target samples."
+}
