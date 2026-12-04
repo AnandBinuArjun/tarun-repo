@@ -18,6 +18,7 @@ import httpx
 from pydantic import ValidationError
 
 from aipt.rag import LocalEmbedder, retrieve_top_k
+from aipt.safety import validate_loopback_url
 from aipt.schemas import (
     Finding,
     Observation,
@@ -36,7 +37,7 @@ MODEL_VERSION = "VulnReason-1.0.0"
 
 PRETRAINED_CONTAMINATION_RISK = (
     "Pretrained LLM weights (e.g., Qwen2.5) may contain prior exposure to public benchmarks "
-    "(DVWA, Juice Shop, WebGoat, CWE/NVD). Grounding is enforced via observation_id/doc_id "
+    "(BlogHub, CWE/NVD). Grounding is enforced via observation_id/doc_id "
     "citations and evaluated via retrieval-off ablation, but weight-level contamination cannot be eliminated."
 )
 
@@ -57,9 +58,7 @@ class OllamaLocalTransport:
         temperature: float = 0.0,
         timeout_seconds: float = 120.0,
     ) -> None:
-        if not (base_url.startswith("http://127.0.0.1") or base_url.startswith("http://localhost")):
-            raise ValueError(f"External LLM endpoint blocked: {base_url}")
-        self.base_url = base_url.rstrip("/")
+        self.base_url = validate_loopback_url(base_url, allowed_ports={11434})
         self.model = model
         self.temperature = temperature
         self.timeout_seconds = timeout_seconds
@@ -67,7 +66,7 @@ class OllamaLocalTransport:
     def get_model_digest(self) -> str | None:
         """Query local Ollama /api/show for the pinned model digest if daemon is running."""
         try:
-            with httpx.Client(timeout=5.0) as client:
+            with httpx.Client(timeout=5.0, follow_redirects=False, trust_env=False) as client:
                 resp = client.post(f"{self.base_url}/api/show", json={"name": self.model})
                 if resp.status_code == 200:
                     data = resp.json()
@@ -84,7 +83,7 @@ class OllamaLocalTransport:
             "format": "json",
             "options": {"temperature": self.temperature},
         }
-        with httpx.Client(timeout=self.timeout_seconds) as client:
+        with httpx.Client(timeout=self.timeout_seconds, follow_redirects=False, trust_env=False) as client:
             resp = client.post(f"{self.base_url}/api/generate", json=payload)
             resp.raise_for_status()
             data = resp.json()

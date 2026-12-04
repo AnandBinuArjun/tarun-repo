@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Import Posts - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4"><i class="bi bi-upload"></i> Import Blog Posts</h1>
+            
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> <strong>Import from XML</strong><br>
+                Import multiple blog posts at once using XML format. Perfect for migrating content from other platforms.
+            </div>
+            
+            <form method="POST" action="/import">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">XML Content</label>
+                            <textarea name="xml_content" class="form-control" rows="15" placeholder="Paste your XML content here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-upload"></i> Import Posts
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            {% if result %}
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Import Result</h5>
+                </div>
+                <div class="card-body">
+                    <div class="result-output" style="color: #1e293b;">
+                        {{ result|safe }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">XML Format Example</h5>
+                </div>
+                <div class="card-body">
+                    <pre><code>&lt;posts&gt;
+    &lt;post&gt;
+        &lt;title&gt;My First Imported Post&lt;/title&gt;
+        &lt;content&gt;This is the content of my post.&lt;/content&gt;
+    &lt;/post&gt;
+    &lt;post&gt;
+        &lt;title&gt;Another Great Post&lt;/title&gt;
+        &lt;content&gt;More interesting content here.&lt;/content&gt;
+    &lt;/post&gt;
+&lt;/posts&gt;</code></pre>
+
+                    <h6 class="mt-4">Features</h6>
+                    <ul>
+                        <li>Import multiple posts in one operation</li>
+                        <li>Auto-generates slugs from titles</li>
+                        <li>Posts are published immediately</li>
+                        <li>Supports standard XML format</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

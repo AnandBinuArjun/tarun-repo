@@ -1,5 +1,8 @@
 schema_version: "1.0.0"
-experiment_name: "aipt-rf-baseline-comparison"
+experiment_name: "aipt-rf-bloghub-comparison"
+sole_authorised_target: "bloghub-lab-01"
+target_url: "http://127.0.0.1:5001"
+reserved_api_port: 8000
 frozen: true
 
 protocol:
@@ -8,7 +11,7 @@ protocol:
     train: 0.60
     validation: 0.20
     test: 0.20
-  group_by: "family_id"
+  group_by: "family_id"  # Distinct scenario lineages within BlogHub
   evidence_budget_per_target_seconds: 1800
   allow_external_network: false
   treat_unknown_as_negative: false

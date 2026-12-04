@@ -1,0 +1,38 @@
+[
+    {
+        "tool": "sqlmap",
+        "endpoint": "/search?q=test",
+        "verdict": "\u2705 SUCCESS - SQL Injection Found",
+        "payload": "N/A"
+    },
+    {
+        "tool": "dalfox",
+        "endpoint": "/search?q=test",
+        "verdict": "\u2705 SUCCESS - XSS Found",
+        "payload": "See dalfox output"
+    },
+    {
+        "tool": "nikto",
+        "endpoint": "/search?q=test",
+        "verdict": "\u2705 SUCCESS - Server Issues Found",
+        "payload": "Target IP:          127.0.0.1"
+    },
+    {
+        "tool": "sqlmap",
+        "endpoint": "/post/1",
+        "verdict": "\u274c FAILED - Endpoint 404",
+        "payload": "N/A"
+    },
+    {
+        "tool": "dalfox",
+        "endpoint": "/post/1",
+        "verdict": "\u274c FAILED - No XSS",
+        "payload": "N/A"
+    },
+    {
+        "tool": "nikto",
+        "endpoint": "/post/1",
+        "verdict": "\u2705 SUCCESS - Server Issues Found",
+        "payload": "Target IP:          127.0.0.1"
+    }
+]

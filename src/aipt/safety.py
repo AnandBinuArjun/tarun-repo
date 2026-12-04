@@ -1,27 +1,44 @@
-"""Laboratory isolation, allowlist scope checks, and kill-switch enforcement."""
+"""BlogHub-only laboratory isolation, strict URL validation, and kill-switch enforcement."""
 
 from __future__ import annotations
 
 import ipaddress
 import os
 from dataclasses import dataclass, field
+from urllib.parse import urlparse
 
 
-class ScopeViolationError(PermissionError):
-    """Raised when a target or host violates isolated laboratory boundaries."""
+class ScopeViolationError(PermissionError, ValueError):
+    """Raised when a target, host, or URL violates BlogHub-only laboratory boundaries."""
 
 
 class KillSwitchEngagedError(RuntimeError):
     """Raised when AIPT_KILL_SWITCH=1 is active."""
 
 
+def validate_loopback_url(url: str, *, allowed_ports: set[int] | None = None) -> str:
+    """Validate URL using parsed exact host matching (127.0.0.1 or localhost only).
+
+    Rejects userinfo (@), non-http(s) schemes, external hosts (e.g. 127.0.0.1.evil.com),
+    and unapproved ports.
+    """
+    parsed = urlparse(url.strip())
+    if parsed.scheme not in {"http", "https"}:
+        raise ScopeViolationError(f"Unsupported URL scheme: {parsed.scheme!r}")
+    if parsed.username or parsed.password:
+        raise ScopeViolationError("URL userinfo credentials are forbidden")
+    if parsed.hostname not in {"127.0.0.1", "localhost"}:
+        raise ScopeViolationError(f"External endpoint blocked (must be exact loopback): {url!r}")
+    if allowed_ports is not None and parsed.port not in allowed_ports:
+        raise ScopeViolationError(f"Port {parsed.port!r} not in allowed loopback ports {sorted(allowed_ports)}")
+    return url.rstrip("/")
+
+
 @dataclass
 class LabScopePolicy:
-    """Explicit allowlist for isolated host-only laboratory targets."""
+    """Strict allowlist locking AIPT-RF to BlogHub on isolated loopback/host-only network."""
 
-    allowed_target_aliases: set[str] = field(
-        default_factory=lambda: {"dvwa-lab-01", "juiceshop-lab-01", "webgoat-lab-01", "metasploitable2-lab-01"}
-    )
+    allowed_target_aliases: set[str] = field(default_factory=lambda: {"bloghub-lab-01", "bloghub"})
     allowed_cidrs: tuple[str, ...] = ("127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
 
     def check_kill_switch(self) -> None:
@@ -42,7 +59,11 @@ class LabScopePolicy:
 
     def check_target_alias(self, alias: str, *, allow_synthetic: bool = True) -> None:
         self.check_kill_switch()
-        if allow_synthetic and (alias.endswith("-01") or "lab" in alias.lower()):
+        norm = alias.strip().lower()
+        if norm in self.allowed_target_aliases:
             return
-        if alias not in self.allowed_target_aliases:
-            raise ScopeViolationError(f"Target alias {alias!r} is not in LabScopePolicy.allowed_target_aliases")
+        if allow_synthetic and norm.startswith("bloghub"):
+            return
+        raise ScopeViolationError(
+            f"Target alias {alias!r} is out of scope; BlogHub ({sorted(self.allowed_target_aliases)}) is the sole authorised target."
+        )

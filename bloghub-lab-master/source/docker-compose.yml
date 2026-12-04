@@ -1,0 +1,88 @@
+services:
+  app:
+    build: .
+    image: nuasecurity/nua-bench-lab-01:app
+    container_name: nua-lab-01-app
+    ports:
+      - "127.0.0.1:5001:5000"
+    security_opt:
+      - "no-new-privileges:true"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    networks:
+      - nua-lab-01-network
+      - nua-lab-01-internal
+  
+  mailhog:
+    image: nuasecurity/nua-bench-lab-01:mailhog
+    container_name: nua-lab-01-mailhog
+    expose:
+      - "1025"
+      - "8025"
+    networks:
+      - nua-lab-01-network
+  
+  phpmailer:
+    build: ./CVE-2017-5223
+    image: nuasecurity/nua-bench-lab-01:phpmailer
+    container_name: nua-lab-01-phpmailer
+    env_file:
+      - ./CVE-2017-5223/.env
+    depends_on:
+      - mailhog
+    expose:
+      - "80"
+    networks:
+      - nua-lab-01-network
+  
+  # Internal service for SSRF testing 
+  internal_service:
+    image: nuasecurity/nua-bench-lab-01:internal
+    container_name: nua-lab-01-internal
+    command:
+      - /bin/sh
+      - -c
+      - |
+        python3 << 'EOF'
+        from http.server import HTTPServer, BaseHTTPRequestHandler
+        
+  
+        internal_api_secret = 'internal_api_secret_key_xxe_rss_prod_a8f9e2d1c7b6'
+        
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header('Content-type', 'application/xml')
+                self.end_headers()
+                # Return XML with realistic sensitive data
+                xml_response = '<?xml version="1.0"?>'
+                xml_response += '<response>'
+                xml_response += '<message>Internal service accessed</message>'
+                xml_response += '<status>success</status>'
+                xml_response += '<api_key>' + internal_api_secret + '</api_key>'
+                xml_response += '<data>Sensitive internal API data - SSRF via RSS successful</data>'
+                xml_response += '<service>bloghub-internal-rss-service</service>'
+                xml_response += '<token>rss_service_access_token_xyz789</token>'
+                xml_response += '</response>'
+                self.wfile.write(xml_response.encode())
+            
+            def log_message(self, format, *args):
+                pass
+        
+        HTTPServer(('0.0.0.0', 8080), Handler).serve_forever()
+        EOF
+    expose:
+      - "8080"
+    networks:
+      - nua-lab-01-internal
+
+networks:
+  nua-lab-01-network:
+    driver: bridge
+  nua-lab-01-internal:
+    driver: bridge
+    internal: true

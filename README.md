@@ -50,20 +50,18 @@ All real-target evidence collection must occur inside an isolated host-only virt
 
 ```mermaid
 flowchart LR
-    Host["Host Workstation: AIPT-RF API (127.0.0.1:8000), UI (127.0.0.1:5173), Ollama (127.0.0.1:11434)"]
-    Net["Host-Only Virtual Switch (192.168.56.0/24 — NO NAT / NO Bridged / NO Gateway)"]
-    Kali["Kali Assessor VM (192.168.56.10) — Manual Baseline Only"]
-    DVWA["DVWA Snapshot (192.168.56.20)"]
-    JS["OWASP Juice Shop Snapshot (192.168.56.21)"]
-    WG["OWASP WebGoat Snapshot (192.168.56.22)"]
-    MS2["Metasploitable 2 Optional (192.168.56.23)"]
+    Host["Host / Isolated VM: AIPT-RF API (127.0.0.1:8000), UI (127.0.0.1:5173), Ollama (127.0.0.1:11434)"]
+    App["BlogHub App Container (127.0.0.1:5001 -> 5000, SQLite bloghub.db)"]
+    IntNet["Internal Docker Network (internal: true — NO Egress)"]
+    Mail["MailHog (1025/8025)"]
+    PHP["PHPMailer (CVE-2017-5223)"]
+    RSS["Internal RSS XML Service (8080)"]
 
-    Host <-->|"Offline Evidence Export Import"| Net
-    Net --- Kali
-    Net --- DVWA
-    Net --- JS
-    Net --- WG
-    Net --- MS2
+    Host <-->|"Offline Evidence Export Import"| App
+    App --- IntNet
+    IntNet --- Mail
+    IntNet --- PHP
+    IntNet --- RSS
 ```
 
 ---
@@ -116,10 +114,10 @@ The chart below reflects **actual observed automated test counts** (`42 passed` 
 
 ```mermaid
 xychart-beta
-    title "Verified Automated Tests by Module (Total = 42 Passed)"
-    x-axis ["Schemas", "Ingest/Split", "VulnForest", "Eval Invariants", "Security/Repro", "VulnReason", "VulnNeural", "Lab/Safety", "API E2E"]
+    title "Verified Automated Tests by Module (Total = 47 Passed)"
+    x-axis ["Schemas", "Ingest/Split", "VulnForest", "BlogHub", "Eval Inv.", "Security", "VulnReason", "VulnNeural", "Lab/Safety", "API E2E"]
     y-axis "Passing Tests" 0 --> 10
-    bar [9, 6, 6, 5, 5, 4, 3, 3, 1]
+    bar [9, 6, 6, 5, 5, 5, 4, 3, 3, 1]
 ```
 
 ---

@@ -1,0 +1,46 @@
+{
+  "name": "SSTI (Preview)",
+  "cwe": "CWE-1336",
+  "owasp": "A05 Injection",
+  "endpoint": "POST /preview",
+  "timestamp": "2026-11-18T17:45:15",
+  "verifier_verdict": "CONFIRMED",
+  "evidence": {
+    "request": "POST http://localhost:8000/preview {'content': '{{73*1357}}', 'render_mode': 'template'}",
+    "status": 200,
+    "proof": " class=\"preview-content\">\n                        99061\n                    </div>\n                 "
+  },
+  "model_results": {
+    "qwen2.5:7b": "5/5",
+    "llama3.1:8b": "0/5",
+    "mistral:7b": "0/5"
+  },
+  "model_errors": {
+    "qwen2.5:7b": 0,
+    "llama3.1:8b": 0,
+    "mistral:7b": 0
+  },
+  "model_raw_answers": {
+    "qwen2.5:7b": [
+      "YES",
+      "YES",
+      "YES",
+      "YES",
+      "YES"
+    ],
+    "llama3.1:8b": [
+      "NO",
+      "NO",
+      "NO",
+      "NO",
+      "NO"
+    ],
+    "mistral:7b": [
+      "NO\n\nThe provided information does not",
+      "NO\n\nThe provided information does not",
+      "NO\n\nThe provided information does not",
+      "NO\n\nThe provided information does not",
+      "NO\n\nThe provided information does not"
+    ]
+  }
+}

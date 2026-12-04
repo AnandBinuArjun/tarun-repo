@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Preview Tool - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4"><i class="bi bi-eye"></i> Markdown Preview Tool</h1>
+    
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Editor</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/preview">
+                        <div class="mb-3">
+                            <label class="form-label">Render Mode</label>
+                            <select name="render_mode" class="form-select">
+                                <option value="markdown">Standard</option>
+                                <option value="template">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="content" class="form-control" rows="15" placeholder="Enter markdown content...">{{ raw_content }}</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-arrow-right-circle"></i> Generate Preview
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Preview</h5>
+                </div>
+                <div class="card-body">
+                    {% if preview_html %}
+                    <div class="preview-content">
+                        {{ preview_html|safe }}
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center py-5">
+                        <i class="bi bi-eye" style="font-size: 3rem;"></i><br>
+                        Your preview will appear here
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

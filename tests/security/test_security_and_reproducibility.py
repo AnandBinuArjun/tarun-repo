@@ -81,9 +81,9 @@ def test_prompt_injection_wrapped_as_untrusted_data() -> None:
 
 
 def test_external_network_urls_blocked() -> None:
-    with pytest.raises(ValueError, match="External LLM endpoint blocked"):
+    with pytest.raises(ValueError, match="External"):
         OllamaLocalTransport(base_url="http://192.168.1.50:11434")
-    with pytest.raises(ValueError, match="External embedding endpoint blocked"):
+    with pytest.raises(ValueError, match="External"):
         OllamaLocalEmbedder(base_url="https://remote-embed.example.org")
 
 

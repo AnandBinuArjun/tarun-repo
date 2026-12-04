@@ -69,6 +69,22 @@ export interface DependencyHealth {
   rag_index_present: boolean;
 }
 
+export interface LabStatus {
+  lab_id: string;
+  target_url: string;
+  reserved_api_port: number;
+  compose_loopback_bound: boolean;
+  compose_internal_network: boolean;
+  kill_switch_active: boolean;
+  containment_ok: boolean;
+  snapshot: {
+    db_path: string;
+    exists: boolean;
+    sha256: string | null;
+    size_bytes: number;
+  };
+}
+
 const API_BASE = "http://127.0.0.1:8000";
 
 export class AiptApiClient {
@@ -99,6 +115,10 @@ export class AiptApiClient {
 
   healthDependencies(): Promise<DependencyHealth> {
     return fetch(`${API_BASE}/health/dependencies`).then((r) => r.json());
+  }
+
+  getLabStatus(): Promise<LabStatus> {
+    return this.request("/lab/status");
   }
 
   listObservations(): Promise<{ items: ObservationItem[] }> {

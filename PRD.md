@@ -1,6 +1,6 @@
-# Product requirements
+# Product requirements (BlogHub-Only)
 ## Goal
-Answer RQ1 performance/reliability, RQ2 verified additional vulnerabilities, RQ3 limitations and human verification. Primary scope is evidence-based vulnerability identification, not autonomous exploitation.
+Answer RQ1 performance/reliability, RQ2 verified additional vulnerabilities, RQ3 limitations and human verification using BlogHub (`127.0.0.1:5001`) as the sole authorised target. Primary scope is evidence-based vulnerability identification, not autonomous exploitation.
 ## Requirements
 - FR1 Import and hash sanitised lab observations; reject malformed input.
 - FR2 Train two supervised models and configure one local RAG model; register versions and splits.

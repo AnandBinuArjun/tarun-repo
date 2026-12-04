@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1><i class="bi bi-shield-lock text-primary"></i> Admin Dashboard</h1>
+                <span class="badge bg-danger px-3 py-2">Admin Access</span>
+            </div>
+            <p class="text-muted">Welcome, {{ session.get('username') }}! You have full administrative access.</p>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 opacity-75">Total Users</h6>
+                            <h2 class="mb-0">{{ user_count }}</h2>
+                        </div>
+                        <i class="bi bi-people" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 opacity-75">Total Posts</h6>
+                            <h2 class="mb-0">{{ post_count }}</h2>
+                        </div>
+                        <i class="bi bi-file-text" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 opacity-75">Total Comments</h6>
+                            <h2 class="mb-0">{{ comment_count }}</h2>
+                        </div>
+                        <i class="bi bi-chat-dots" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-gear"></i> Admin Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <a href="/admin/users" class="btn btn-outline-primary w-100 py-3">
+                                <i class="bi bi-people-fill"></i> Manage Users
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="/admin/debug" class="btn btn-outline-info w-100 py-3">
+                                <i class="bi bi-bug"></i> Debug Info
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="/admin/logs" class="btn btn-outline-secondary w-100 py-3">
+                                <i class="bi bi-file-earmark-text"></i> View Logs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Sensitive Data -->
+    {% if admin_prefs %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Sensitive Admin Data</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-shield-exclamation"></i> This section contains sensitive information only visible to authenticated admins.
+                    </div>
+                    <table class="table table-striped">
+                        <tbody>
+                            <tr>
+                                <th width="30%">Private Email</th>
+                                <td>{{ admin_prefs.private_email or 'Not set' }}</td>
+                            </tr>
+                            <tr>
+                                <th>API Key</th>
+                                <td><code>{{ admin_prefs.api_key or 'Not set' }}</code></td>
+                            </tr>
+                            <tr>
+                                <th>Secret Note</th>
+                                <td><pre class="mb-0">{{ admin_prefs.secret_note or 'Not set' }}</pre></td>
+                            </tr>
+                            <tr>
+                                <th>Webhook URL</th>
+                                <td>{{ admin_prefs.webhook_url or 'Not set' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Recent Users -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Users</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Admin</th>
+                                    <th>Posts</th>
+                                    <th>Followers</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in recent_users %}
+                                <tr>
+                                    <td>{{ user.id }}</td>
+                                    <td>
+                                        <img src="{{ user.avatar_url }}" alt="{{ user.username }}" class="avatar me-2">
+                                        <a href="/profile/{{ user.id }}">{{ user.username }}</a>
+                                    </td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        {% if user.is_admin %}
+                                        <span class="badge bg-danger">Admin</span>
+                                        {% else %}
+                                        <span class="badge bg-secondary">User</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ user.post_count }}</td>
+                                    <td>{{ user.follower_count }}</td>
+                                    <td class="text-muted small">{{ user.created_at }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}
+
+
