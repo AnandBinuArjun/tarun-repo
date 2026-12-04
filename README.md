@@ -3,9 +3,9 @@
 An offline, reproducible academic research framework for comparing **manual security evidence assessment** against three AI evidence-analysis models—**VulnForest** (Random Forest), **VulnNeural** (PyTorch MLP), and **VulnReason** (local LLM + RAG)—plus a deterministic rule-based control (**DeterministicRuleBaseline**).
 
 > **Scientific Honesty & Scope Notice**
-> - This repository contains **verified, tested research software** (`42 passed` in `pytest -v`, production frontend build `830ms`).
-> - Synthetic fixtures in `data/fixtures/` and outputs in `results/synthetic_smoke/` / `artifacts/p1_export/` are **software smoke tests only**, **not** real laboratory results or dissertation findings.
-> - Real laboratory VM trials, live Ollama `qwen2.5:7b-instruct` runs, and human assessor/reviewer studies remain **pending operator execution** (see [EXPERIMENT_CHECKLIST.md](docs/EXPERIMENT_CHECKLIST.md)).
+> - This repository contains **verified, tested research software** (`51 passed` in `pytest -v`, production frontend build `987ms`–`1.41s`).
+> - Synthetic fixtures in `data/fixtures/` and outputs in `results/` (`SYNTHETIC_SMOKE_ONLY`) are **software smoke tests only**, **not** real BlogHub laboratory results or dissertation findings.
+> - Live BlogHub Docker execution, live Ollama `qwen2.5:7b-instruct` runs, and human assessor/reviewer studies remain **pending operator execution** (see [TESTING_COMPLETION_REPORT.md](TESTING_COMPLETION_REPORT.md) and [EXPERIMENT_CHECKLIST.md](docs/EXPERIMENT_CHECKLIST.md)).
 
 ---
 
@@ -110,14 +110,25 @@ sequenceDiagram
 
 ## 5. Verified Automated Test Coverage (Software Engineering)
 
-The chart below reflects **actual observed automated test counts** (`42 passed` in `pytest -v`, exit `0` — these are software verification test counts, **not** model accuracy scores).
+The chart below reflects **actual observed automated test counts** (`51 passed` in `pytest -v`, exit `0` — these are software verification test counts, **not** model accuracy scores).
 
 ```mermaid
 xychart-beta
-    title "Verified Automated Tests by Module (Total = 47 Passed)"
-    x-axis ["Schemas", "Ingest/Split", "VulnForest", "BlogHub", "Eval Inv.", "Security", "VulnReason", "VulnNeural", "Lab/Safety", "API E2E"]
+    title "Verified Automated Tests by Module (Total = 51 Passed)"
+    x-axis ["Schemas", "Ingest/Split", "VulnForest", "BlogHub", "Eval Inv.", "Security", "VulnReason", "Research", "VulnNeural", "Lab/Safety", "API E2E"]
     y-axis "Passing Tests" 0 --> 10
-    bar [9, 6, 6, 5, 5, 5, 4, 3, 3, 1]
+    bar [9, 6, 6, 5, 5, 5, 4, 4, 3, 3, 1]
+```
+
+### 5.1 BlogHub Controlled Benchmarking & Reporting Pipeline
+
+```mermaid
+flowchart LR
+    Pre["Preflight Validator (results/preflight/)"] --> Lab["BlogHub Containment & Snapshot Check (results/lab/)"]
+    Lab --> Bench["5-Seed Sequential Benchmark (42, 101, 202, 303, 404 — Randomized Order)"]
+    Bench --> Timer["perf_counter_ns() Timing & Resource Monitor"]
+    Timer --> Charts["PNG / SVG / PDF Charts (results/charts/)"]
+    Timer --> Reports["Markdown / CSV / JSON / XLSX / PDF Reports (results/)"]
 ```
 
 ---
@@ -160,23 +171,16 @@ python scripts/generate_tokens.py
 # Paste the 3 generated AIPT_ANALYST_TOKEN, AIPT_REVIEWER_TOKEN, AIPT_EVALUATOR_TOKEN values into .env
 ```
 
-### 8.2 Verification & Synthetic Smoke Pipeline
+### 8.2 Verification & BlogHub Evaluation Pipeline
 ```powershell
-# Run full test suite (42 tests)
+# Run full test suite (51 tests)
 pytest -v
 
-# End-to-end CLI workflow (synthetic smoke fixtures)
+# Single-command BlogHub evaluation, timing, charts (PNG/SVG/PDF), and reports (MD/CSV/JSON/XLSX/PDF)
 $env:PYTHONPATH = "src;."
-python -m aipt.cli import --observations data/fixtures/synthetic_observations.json --labels data/fixtures/synthetic_labels.json --out data/processed
-python -m aipt.cli split --observations data/processed/observations.json --seed 42 --out data/splits/split_manifest.json
-python -m aipt.cli train --model forest --observations data/processed/observations.json --labels data/processed/labels.json --split data/splits/split_manifest.json --seed 42 --out artifacts/run_forest
-python -m aipt.cli train --model neural --observations data/processed/observations.json --labels data/processed/labels.json --split data/splits/split_manifest.json --seed 42 --out artifacts/run_neural
-python -m aipt.cli build-index --corpus data/fixtures/synthetic_knowledge/cwe_reference.json --out artifacts/rag_index
-python -m aipt.cli predict --model forest --observations data/processed/observations.json --artifact-dir artifacts/run_forest --out artifacts/predictions
-python -m aipt.cli predict --model neural --observations data/processed/observations.json --artifact-dir artifacts/run_neural --out artifacts/predictions
-python -m aipt.cli predict --model rules  --observations data/processed/observations.json --out artifacts/predictions
-python -m aipt.cli predict --model rag    --observations data/processed/observations.json --artifact-dir artifacts/rag_index --out artifacts/predictions
-python scripts/export_results.py --predictions-dir artifacts/predictions --ground-truth data/fixtures/synthetic_ground_truth.json --observations data/processed/observations.json --out artifacts/export
+python scripts/run_bloghub_experiment.py
+# Or via CLI:
+python -m aipt.cli run-bloghub
 ```
 
 ### 8.3 Local API & Dashboard
@@ -195,7 +199,7 @@ npm run dev
 
 ## 9. Documentation Index
 
-- **Academic & Completion Reports**: [ACADEMIC_PROJECT_REPORT.md](docs/ACADEMIC_PROJECT_REPORT.md), [COMPLETION_REPORT.md](docs/COMPLETION_REPORT.md), [IMPLEMENTATION_PROGRESS.md](IMPLEMENTATION_PROGRESS.md)
-- **Audits & RCA**: [REPOSITORY_GAP_AUDIT.md](docs/REPOSITORY_GAP_AUDIT.md), [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md), [PHASE1_RCA.md](docs/PHASE1_RCA.md)
+- **Completion & Research Reports**: [TESTING_COMPLETION_REPORT.md](TESTING_COMPLETION_REPORT.md), [COMPLETION_REPORT.md](COMPLETION_REPORT.md), [FINAL_RESEARCH_REPORT.md](results/FINAL_RESEARCH_REPORT.md), [ACADEMIC_PROJECT_REPORT.md](docs/ACADEMIC_PROJECT_REPORT.md), [IMPLEMENTATION_PROGRESS.md](IMPLEMENTATION_PROGRESS.md)
+- **Audits & RCA**: [BLOGHUB_MIGRATION_AUDIT.md](docs/BLOGHUB_MIGRATION_AUDIT.md), [REPOSITORY_GAP_AUDIT.md](docs/REPOSITORY_GAP_AUDIT.md), [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md), [PHASE1_RCA.md](docs/PHASE1_RCA.md)
 - **Protocols & Checklists**: [LAB_PROTOCOL.md](docs/LAB_PROTOCOL.md), [DATASET_CARD.md](docs/DATASET_CARD.md), [ASSESSOR_PROTOCOL.md](docs/ASSESSOR_PROTOCOL.md), [TEST_MATRIX.md](docs/TEST_MATRIX.md), [EXPERIMENT_CHECKLIST.md](docs/EXPERIMENT_CHECKLIST.md), [DISSERTATION_RESULT_TEMPLATE.md](docs/DISSERTATION_RESULT_TEMPLATE.md)
-- **Core Specifications**: [MASTER_PROMPT.md](MASTER_PROMPT.md), [RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md), [EVALUATION.md](EVALUATION.md), [STATISTICAL_ANALYSIS.md](STATISTICAL_ANALYSIS.md), [SECURITY.md](SECURITY.md)
+- **Core Specifications**: [MASTER_PROMPT.md](MASTER_PROMPT.md), [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md), [EVALUATION.md](EVALUATION.md), [STATISTICAL_ANALYSIS.md](STATISTICAL_ANALYSIS.md), [SECURITY.md](SECURITY.md)

@@ -104,7 +104,8 @@ All automated checks below were executed after the final code edits:
 
 | Check | Command | Actual Outcome |
 | :--- | :--- | :--- |
-| **Full Python Test Suite** | `pytest -v` (with `BypassSandbox: true` for Windows `TestClient` loopback socketpairs) | **42 passed, 1 warning in 42.07s** (exit `0`) |
+| **Full Python Test Suite** | `pytest -v` (with `BypassSandbox: true` for Windows `TestClient` loopback socketpairs) | **51 passed, 1 warning in 131.10s** (exit `0`) |
+| **BlogHub 5-Seed Benchmark & Reporting** | `python scripts/run_bloghub_experiment.py` | **15 runs, 39 charts (PNG/SVG/PDF), 16 reports** (`SYNTHETIC_SMOKE_ONLY`, exit `0`) |
 | **Frontend Typecheck & Build** | `cd frontend && npm.cmd run build` (`tsc -b && vite build`) | **32 modules transformed, built in 830ms** (exit `0`) |
 | **Canonical Mismatch Diagnostic** | `python -m aipt.cli diagnose --findings results/synthetic_smoke/... --ground-truth data/fixtures/synthetic_ground_truth.json` | Confirmed `exact_matches=0`, `component=11`, `location=11` in legacy output |
 | **Repaired Synthetic Smoke Pipeline** | `import -> split -> train --model forest -> predict -> export_results.py` | `vuln_forest`: `tp=2, fp=2, fn=4, pending_review=7, coverage=0.333333`; `rule_baseline`: `tp=6, fp=0, fn=0, coverage=1.0` |
