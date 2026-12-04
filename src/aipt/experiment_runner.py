@@ -137,12 +137,28 @@ def execute_bloghub_workflow(
     results_dir: Path = Path("results"),
     *,
     seeds: list[int] | None = None,
+    mode: str = "synthetic_smoke",
 ) -> dict[str, Any]:
-    """Run preflight, lab manifests, import, split, and repeated model benchmark."""
+    """Run preflight, lab manifests, import, split, and repeated model benchmark.
+
+    Modes:
+      - 'synthetic_smoke': Software/CI smoke verification (watermarked SYNTHETIC_SMOKE_ONLY).
+      - 'real_bloghub': Real BlogHub evaluation (fails closed if any observation is synthetic or containment fails).
+    """
+    if mode not in {"synthetic_smoke", "real_bloghub"}:
+        raise ValueError(f"Unsupported execution mode: {mode!r}")
+
     env_info = run_preflight(results_dir)
     lab_info = prepare_lab_manifests(results_dir)
 
-    obs_res = import_observations(observations_path)
+    obs_res = import_observations(observations_path, bloghub_only=(mode == "real_bloghub"))
+    if not obs_res.accepted:
+        raise ValueError(f"No valid observations accepted for mode={mode!r} (rejected={len(obs_res.rejected)})")
+    has_synthetic = any(o.is_synthetic for o in obs_res.accepted)
+    if mode == "real_bloghub" and has_synthetic:
+        raise ValueError("Mode 'real_bloghub' refuses synthetic observations")
+    if mode == "real_bloghub" and not lab_info["lab_manifest"]["containment_ok"]:
+        raise RuntimeError("Mode 'real_bloghub' blocked: BlogHub containment check failed")
     valid_ids = {o.observation_id for o in obs_res.accepted}
     labels, _ = import_labels(labels_path, valid_ids)
     gt = import_ground_truth(ground_truth_path)

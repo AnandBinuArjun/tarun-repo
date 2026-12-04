@@ -103,7 +103,7 @@ def parse_zap_json(
                 sf: dict[str, Any] = {
                     "method": method,
                     "has_user_input": bool(param),
-                    "component": str(alert.get("name", "http_endpoint"))[:64],
+                    "component": "http_endpoint",
                     "location": uri,
                     "status_code": 200,
                 }

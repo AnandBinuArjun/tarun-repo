@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-12-04T10:07:07.670512+00:00",
+  "timestamp_utc": "2026-12-04T10:37:52.307006+00:00",
   "os": "Windows-11-10.0.26300-SP0",
   "python_version": "3.12.10",
   "cpu_count": 8,
-  "disk_free_gb": 16.62,
+  "disk_free_gb": 16.74,
   "packages": {
     "torch": "2.15.0+cpu",
     "cuda_available": false,
@@ -26,6 +26,8 @@
     "reserved_api_port": 8000,
     "compose_loopback_bound": true,
     "compose_internal_network": true,
+    "docker_available": false,
+    "runtime_containment_verified": false,
     "kill_switch_active": false,
     "snapshot": {
       "db_path": "bloghub-lab-master\\source\\data\\bloghub.db",

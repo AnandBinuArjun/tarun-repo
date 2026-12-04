@@ -1,6 +1,6 @@
 {
   "model_version": "VulnNeural-1.0.0",
-  "seed": 404,
+  "seed": 42,
   "device": "cpu",
   "split_manifest_hash": "69340913c084e5331a92aa6ea8bcafcb00e043439b01c70e19c6c4ebf3f43fcf",
   "input_dim": 170,
@@ -189,38 +189,38 @@
     "CWE-89": 0.2
   },
   "epochs_ran": 11,
-  "best_val_loss": 0.709557,
+  "best_val_loss": 0.694103,
   "learning_curves": {
     "train_loss": [
-      0.586731,
-      0.587057,
-      0.580828,
-      0.583052,
-      0.575405,
-      0.562523,
-      0.575389,
-      0.56698,
-      0.557155,
-      0.559749,
-      0.55393
+      0.598049,
+      0.586076,
+      0.588569,
+      0.594042,
+      0.583987,
+      0.583895,
+      0.581006,
+      0.577256,
+      0.5822,
+      0.572702,
+      0.568789
     ],
     "val_loss": [
-      0.709557,
-      0.712523,
-      0.715632,
-      0.718375,
-      0.7213,
-      0.724477,
-      0.727656,
-      0.730492,
-      0.733452,
-      0.736462,
-      0.739633
+      0.694103,
+      0.695377,
+      0.696861,
+      0.698584,
+      0.700302,
+      0.701847,
+      0.703365,
+      0.704991,
+      0.706735,
+      0.708531,
+      0.710597
     ]
   },
   "resource_usage": {
-    "wall_seconds": 0.4697,
-    "peak_cpu_memory_mb": 0.4404
+    "wall_seconds": 19.8317,
+    "peak_cpu_memory_mb": 68.1182
   },
   "versions": {
     "python": "3.12.10",
@@ -228,8 +228,8 @@
     "scikit_learn": "1.9.1",
     "numpy": "2.5.5"
   },
-  "state_dict_sha256": "b627f9a858b1ff44536930734ade90c66a9e32b19494f5ab79792d862396e4f9",
+  "state_dict_sha256": "f1e25419159c0e52dd1bbe48baab2b8d0f2a285f6f07fb8b3917a35bed78a0ed",
   "preprocessor_sha256": "2970af9b1c86e11a30d40e3c2af143a97b9ab74d5d5a781f63de6119dd1f9134",
-  "joblib_bundle_sha256": "e64a274b8d3b755b10b4d4455ff191867dc35abcdf0256ad30dcae570c39c869",
-  "created_at_utc": "2026-12-04T10:13:09.226002+00:00"
+  "joblib_bundle_sha256": "d141252fd0c383f581d4e57ecf6b7c4b7ff73520a732b15984003593aaa8b942",
+  "created_at_utc": "2026-12-04T10:38:12.822301+00:00"
 }
