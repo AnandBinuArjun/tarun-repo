@@ -1,6 +1,6 @@
 {
   "model_version": "VulnForest-1.0.0",
-  "seed": 404,
+  "seed": 42,
   "split_manifest_hash": "69340913c084e5331a92aa6ea8bcafcb00e043439b01c70e19c6c4ebf3f43fcf",
   "cwe_classes": [
     "CWE-22",
@@ -18,7 +18,7 @@
     "CWE-89": 0.2
   },
   "calibrated_classes": [],
-  "pipeline_sha256": "3d7716da73f2b2544071699cce721845df498f23c1ad3b75d0fc7e1625ed2be8",
+  "pipeline_sha256": "f62142c4c37cceafc42e9219ce8255affed6576c0452df55a3cc4698847e0c47",
   "feature_count": 170,
   "importance_method": "permutation_importance_validation",
   "top_features": [
@@ -89,5 +89,5 @@
     "numpy": "2.5.5",
     "joblib": "1.6.0"
   },
-  "created_at_utc": "2026-12-04T10:14:48.540141+00:00"
+  "created_at_utc": "2026-12-04T10:39:44.664243+00:00"
 }

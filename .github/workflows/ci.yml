@@ -12,7 +12,21 @@ permissions:
 jobs:
   python-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: aipt
+          POSTGRES_PASSWORD: aipt_ci_password
+          POSTGRES_DB: aipt_rf
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U aipt -d aipt_rf"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,19 +35,22 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[ml,dev]"
-      - name: Run Alembic migration check (SQLite)
+          pip install -e ".[ml,dev]" "psycopg[binary]" matplotlib openpyxl
+      - name: Verify SQLite Alembic migrations
         run: alembic upgrade head
-      - name: Run pytest (unit, integration, security)
+      - name: Verify PostgreSQL 16 Alembic migrations
+        env:
+          SYNC_DATABASE_URL: postgresql://aipt:aipt_ci_password@127.0.0.1:5432/aipt_rf
+        run: |
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
+      - name: Run full pytest suite (unit, integration, security, research)
         run: pytest -v
-      - name: Run synthetic CLI smoke pipeline
+      - name: Run synthetic smoke pipeline
         run: |
           export PYTHONPATH="src:."
-          python -m aipt.cli import --observations data/fixtures/synthetic_observations.json --labels data/fixtures/synthetic_labels.json --out data/processed
-          python -m aipt.cli split --observations data/processed/observations.json --seed 42 --out data/splits/split_manifest.json
-          python -m aipt.cli train --model forest --observations data/processed/observations.json --labels data/processed/labels.json --split data/splits/split_manifest.json --seed 42 --out artifacts/ci_forest
-          python -m aipt.cli predict --model forest --observations data/processed/observations.json --artifact-dir artifacts/ci_forest --out artifacts/ci_preds
-          python scripts/export_results.py --predictions-dir artifacts/ci_preds --ground-truth data/fixtures/synthetic_ground_truth.json --out artifacts/ci_export
+          python scripts/run_bloghub_experiment.py --seeds 42
 
   frontend-build:
     runs-on: ubuntu-latest
@@ -49,4 +66,5 @@ jobs:
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npx tsc --noEmit
       - run: npm run build

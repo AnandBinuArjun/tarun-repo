@@ -33,6 +33,7 @@ FORBIDDEN_CORPUS_PATTERNS = (
     "manual_report",
     "labels",
     "bloghub-lab-master",
+    "evaluator_private",
     "verifier",
     "sql_script",
     "evidence_logs",

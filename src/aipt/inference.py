@@ -135,6 +135,7 @@ class VulnReasonMetrics:
     hallucinated_doc_id_count: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    error_taxonomy: dict[str, int] | None = None
     runtime_settings: dict[str, Any] | None = None
 
 
@@ -173,7 +174,16 @@ def predict_vuln_reason(
 
     raw_preds: list[RawPrediction] = []
     findings: list[Finding] = []
-    stats = VulnReasonMetrics(runtime_settings=runtime_settings)
+    taxonomy: dict[str, int] = {
+        "service_unavailable": 0,
+        "connection_failure": 0,
+        "timeout": 0,
+        "invalid_json": 0,
+        "schema_validation_failure": 0,
+        "unsupported_evidence": 0,
+        "successful_inference": 0,
+    }
+    stats = VulnReasonMetrics(error_taxonomy=taxonomy, runtime_settings=runtime_settings)
 
     for obs in observations:
         retrieved: list[dict[str, Any]] = []
@@ -187,6 +197,7 @@ def predict_vuln_reason(
         raw_text = ""
         parsed_ok = False
         failure_reason: str | None = None
+        error_class: str | None = None
         prompt_toks = 0
         comp_toks = 0
 
@@ -201,8 +212,41 @@ def predict_vuln_reason(
             data = json.loads(raw_text)
             rag_resp = RAGResponseSchema.model_validate(data)
             parsed_ok = True
-        except (json.JSONDecodeError, ValidationError, Exception) as exc:
+            taxonomy["successful_inference"] += 1
+        except httpx.TimeoutException as exc:
             stats.invalid_schema_count += 1
+            error_class = "timeout"
+            taxonomy["timeout"] += 1
+            failure_reason = f"timeout: {exc}"
+            rag_resp = None
+        except (httpx.ConnectError, OSError) as exc:
+            stats.invalid_schema_count += 1
+            error_class = "service_unavailable"
+            taxonomy["service_unavailable"] += 1
+            failure_reason = f"service_unavailable: {exc}"
+            rag_resp = None
+        except httpx.HTTPError as exc:
+            stats.invalid_schema_count += 1
+            error_class = "connection_failure"
+            taxonomy["connection_failure"] += 1
+            failure_reason = f"connection_failure: {exc}"
+            rag_resp = None
+        except json.JSONDecodeError as exc:
+            stats.invalid_schema_count += 1
+            error_class = "invalid_json"
+            taxonomy["invalid_json"] += 1
+            failure_reason = f"invalid_json: {exc}"
+            rag_resp = None
+        except ValidationError as exc:
+            stats.invalid_schema_count += 1
+            error_class = "schema_validation_failure"
+            taxonomy["schema_validation_failure"] += 1
+            failure_reason = f"schema_validation_failure: {exc}"
+            rag_resp = None
+        except Exception as exc:
+            stats.invalid_schema_count += 1
+            error_class = "connection_failure"
+            taxonomy["connection_failure"] += 1
             failure_reason = f"invalid_output: {exc}"
             rag_resp = None
 
@@ -215,6 +259,7 @@ def predict_vuln_reason(
                     "retrieved_doc_ids": sorted(allowed_doc_ids),
                     "retrieval_off": retrieval_off,
                     "parsed_ok": parsed_ok,
+                    "error_class": error_class,
                     "failure_reason": failure_reason,
                     "prompt_tokens": prompt_toks,
                     "completion_tokens": comp_toks,

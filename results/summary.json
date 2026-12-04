@@ -1,12 +1,12 @@
 {
   "watermark": "SYNTHETIC_SMOKE_ONLY",
-  "experiment_id": "55915def-c114-423c-a821-47575b6849da",
+  "experiment_id": "44138a72-744e-49c6-830e-d156d8364f55",
   "environment": {
-    "timestamp_utc": "2026-12-04T10:07:07.670512+00:00",
+    "timestamp_utc": "2026-12-04T10:37:52.307006+00:00",
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.12.10",
     "cpu_count": 8,
-    "disk_free_gb": 16.62,
+    "disk_free_gb": 16.74,
     "packages": {
       "torch": "2.15.0+cpu",
       "cuda_available": false,
@@ -29,6 +29,8 @@
       "reserved_api_port": 8000,
       "compose_loopback_bound": true,
       "compose_internal_network": true,
+      "docker_available": false,
+      "runtime_containment_verified": false,
       "kill_switch_active": false,
       "snapshot": {
         "db_path": "bloghub-lab-master\\source\\data\\bloghub.db",
@@ -52,82 +54,58 @@
     "containment_ok": true,
     "docker_runtime_started": false,
     "blocker": "Docker unavailable on host",
-    "timestamp_utc": "2026-12-04T10:07:08.148249+00:00"
+    "timestamp_utc": "2026-12-04T10:37:52.880092+00:00"
   },
   "models": {
     "manual": {
       "status": "pending (no human manual assessment submitted)"
     },
     "vuln_forest": {
-      "status": "completed (5/5 runs)",
-      "training_seconds": 85.828,
-      "inference_seconds": 1.0231,
-      "total_candidates": 4.0,
+      "status": "completed (1/1 runs)",
+      "training_seconds": 91.7678,
+      "inference_seconds": 1.3078,
+      "total_candidates": 2.0,
       "tp": 0.0,
       "fp": 0.0,
       "fn": 6.0,
-      "pending_review": 4.0,
+      "pending_review": 2.0,
       "precision": null,
       "recall": 0.0,
       "f1": 0.0,
       "coverage": 0.0,
-      "peak_memory_mb": 3.6404,
-      "cpu_utilization_pct": 95.726,
+      "peak_memory_mb": 3.6412,
+      "cpu_utilization_pct": 84.81,
       "gpu_memory_mb": null
     },
     "vuln_neural": {
-      "status": "completed (5/5 runs)",
-      "training_seconds": 3.9761,
-      "inference_seconds": 0.0656,
-      "total_candidates": 5.0,
-      "tp": 0.4,
+      "status": "completed (1/1 runs)",
+      "training_seconds": 19.8597,
+      "inference_seconds": 0.0879,
+      "total_candidates": 6.0,
+      "tp": 0.0,
       "fp": 0.0,
-      "fn": 5.6,
-      "pending_review": 4.4,
-      "precision": 1.0,
-      "recall": 0.0667,
-      "f1": 0.1143,
-      "coverage": 0.0667,
-      "peak_memory_mb": 0.1496,
-      "cpu_utilization_pct": 69.828,
+      "fn": 6.0,
+      "pending_review": 6.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "peak_memory_mb": 0.1774,
+      "cpu_utilization_pct": 53.24,
       "gpu_memory_mb": null
     },
     "vuln_reason": {
       "status": "blocked_ollama_unavailable",
-      "error": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
-      "inference_seconds": 1.445596
+      "error": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+      "inference_seconds": 1.352767
     }
   },
   "failures": [
     {
       "seed": 42,
       "model": "vuln_reason",
-      "elapsed_s": 1.445596,
-      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
-    },
-    {
-      "seed": 101,
-      "model": "vuln_reason",
-      "elapsed_s": 1.455775,
-      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
-    },
-    {
-      "seed": 202,
-      "model": "vuln_reason",
-      "elapsed_s": 1.091276,
-      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
-    },
-    {
-      "seed": 303,
-      "model": "vuln_reason",
-      "elapsed_s": 1.02871,
-      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
-    },
-    {
-      "seed": 404,
-      "model": "vuln_reason",
-      "elapsed_s": 1.935509,
-      "reason": "invalid_output: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+      "elapsed_s": 1.352767,
+      "reason": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
     }
   ]
 }

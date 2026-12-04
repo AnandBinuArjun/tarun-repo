@@ -95,3 +95,18 @@
   - `pytest -v` -> **`51 passed, 1 warning in 131.10s`** (exit `0`).
   - `python scripts/run_bloghub_experiment.py` -> **`Workflow completed: runs=15, charts=39, reports=16`** (exit `0`, `SYNTHETIC_SMOKE_ONLY`).
 - **Blockers Recorded**: `docker` unavailable, `ollama` unavailable (`blocked_ollama_unavailable` on 5/5 `VulnReason` runs), `psql` unavailable, manual baseline & human verification pending.
+
+
+## Master Completion — Portable CI, Zero-Leakage Audit, Error Taxonomy & OS RSS
+- **Date**: 2026-12-04
+- **Branch**: `feat/aipt-rf-master-completion`
+- **Status**: Software & automated test suite `VERIFIED`; live Docker/Ollama/PostgreSQL/human trials `BLOCKED` / `HUMAN_ACTION_REQUIRED`
+- **Completed tasks**:
+  - Updated `src/aipt/lab_lifecycle.py` with `AIPT_LAB_ROOT` override and separate static compose checks vs `runtime_containment_verified`.
+  - Rewrote `tests/unit/test_bloghub_migration.py` with portable `tmp_path` fixtures and updated `.github/workflows/ci.yml` with `postgres:16-alpine` Alembic validation.
+  - Eliminated leakage vectors in `src/aipt/benchmark.py` (no fallback on empty test partition), `src/aipt/adapters.py` (`"http_endpoint"` instead of scanner alert name), `src/aipt/rag.py` (`"evaluator_private"` forbidden pattern), and `src/aipt/experiment_runner.py` (`mode="real_bloghub"` strict enforcement).
+  - Added `VulnReasonMetrics.error_taxonomy` in `src/aipt/inference.py`, OS process RSS tracking (`_get_process_rss_mb`) in `src/aipt/resource_monitor.py`, and 5 regression tests in `tests/research/test_leakage_regression.py`.
+  - Generated `docs/{FINAL_GAP_AUDIT,RESEARCH_REQUIREMENTS_MATRIX,COMPLETION_TRACKER,KNOWN_BLOCKERS,CI_VALIDATION_REPORT,DATA_LEAKAGE_AUDIT,FINAL_TEST_REPORT,FINAL_COMPLETION_REPORT}.md` and `results/testing/{test_summary,test_failures}.json`.
+- **Commands & actual test outputs**:
+  - `pytest -v` (outside sandbox for `TestClient` loopback socketpairs) -> `56 passed, 1 warning in 134.81s` (exit `0`).
+  - `npm.cmd run build` (`frontend/`) -> `32 modules transformed`, `built in 963ms` (exit `0`).

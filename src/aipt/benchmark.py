@@ -54,7 +54,9 @@ def run_repeated_benchmark(
     model_list = models or ["vuln_forest", "vuln_neural", "vuln_reason"]
     test_obs = [
         o for o in observations if split_manifest.observation_splits.get(str(o.observation_id)) == SplitName.TEST
-    ] or observations
+    ]
+    if not test_obs:
+        raise ValueError("Held-out test partition is empty; refusing to fall back to train/validation observations")
 
     exp_id = uuid4()
     all_runs: list[dict[str, Any]] = []
