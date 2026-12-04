@@ -222,9 +222,30 @@ def execute_bloghub_workflow(
         results_dir,
         seeds=seeds,
     )
+    provenance = MODE_PROVENANCE[mode]
+    exp_manifest_path = results_dir / "experiments" / "experiment_manifest.json"
+    exp_manifest = json.loads(exp_manifest_path.read_text(encoding="utf-8")) if exp_manifest_path.exists() else {}
+    exp_manifest.update(
+        {
+            "mode": mode,
+            "provenance": provenance,
+            "experiment_id": bench["experiment_id"],
+            "is_synthetic": not is_real_mode,
+            "preflight": env_info,
+            "lab_manifest": lab_info["lab_manifest"],
+            "snapshot_manifest": lab_info["snapshot_manifest"],
+            "split_manifest": split.model_dump(mode="json"),
+            "manual_baseline": manual_baseline_data,
+            "reviews": reviews_data,
+            "failures": bench["failures"],
+        }
+    )
+    exp_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    exp_manifest_path.write_text(json.dumps(exp_manifest, indent=2), encoding="utf-8")
+
     return {
         "mode": mode,
-        "provenance": MODE_PROVENANCE[mode],
+        "provenance": provenance,
         "preflight": env_info,
         "lab": lab_info,
         "split_manifest": split.model_dump(mode="json"),

@@ -8,5 +8,5 @@
   "containment_status": "RUNTIME_NOT_AVAILABLE",
   "docker_runtime_started": false,
   "blocker": "Docker unavailable on host",
-  "timestamp_utc": "2026-12-04T12:32:50.210100+00:00"
+  "timestamp_utc": "2026-12-04T12:39:46.778290+00:00"
 }

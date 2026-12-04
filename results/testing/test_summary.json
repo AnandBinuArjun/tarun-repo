@@ -3,16 +3,16 @@
   "branch": "feat/aipt-rf-master-completion",
   "command": "pytest -v",
   "exit_code": 0,
-  "collected": 65,
-  "passed": 65,
+  "collected": 70,
+  "passed": 70,
   "failed": 0,
   "skipped": 0,
   "warnings": 1,
-  "duration_seconds": 110.0,
+  "duration_seconds": 259.34,
   "frontend_build": {
     "command": "npm.cmd run build",
     "exit_code": 0,
     "modules_transformed": 32,
-    "duration_ms": 734
+    "duration_ms": 813
   }
 }

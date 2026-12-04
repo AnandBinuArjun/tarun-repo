@@ -71,7 +71,13 @@ def generate_all_reports(
     env = workflow_result["preflight"]
     lab = workflow_result["lab"]["lab_manifest"]
 
-    watermark = workflow_result.get("provenance") or ("SYNTHETIC_SMOKE_ONLY" if is_synthetic else "REAL_BLOGHUB_EXPERIMENT")
+    mode = workflow_result.get("mode")
+    explicit_prov = workflow_result.get("provenance")
+    if mode in {"synthetic_smoke", "synthetic_demo"} and is_synthetic is False:
+        raise ValueError(f"Cannot override synthetic mode {mode!r} with is_synthetic=False")
+    if mode in {"real_bloghub", "final_comparison"} and is_synthetic is True:
+        raise ValueError(f"Cannot override real mode {mode!r} with is_synthetic=True")
+    watermark = explicit_prov or ("SYNTHETIC_SMOKE_ONLY" if is_synthetic else "REAL_BLOGHUB_EXPERIMENT")
     vf = _agg_model_metrics(runs, "vuln_forest")
     vn = _agg_model_metrics(runs, "vuln_neural")
     vr = _agg_model_metrics(runs, "vuln_reason")

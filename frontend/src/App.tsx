@@ -241,6 +241,15 @@ export default function App() {
           </div>
         )}
 
+        {(executionMode === "real_bloghub" || executionMode === "final_comparison") && (
+          <div className="card" role="status" style={{ borderColor: "var(--accent)" }}>
+            <span className="badge">PROVENANCE: REAL_BLOGHUB_EXPERIMENT</span>{" "}
+            <span>
+              Real BlogHub experiment not yet completed. No empirically validated final research results are available.
+            </span>
+          </div>
+        )}
+
         {(executionMode === "synthetic_demo" || page === "demo") && (
           <div className="card" role="status" style={{ borderColor: "var(--warn)", backgroundColor: "rgba(245, 158, 11, 0.12)" }}>
             <span className="badge badge-synthetic">SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE</span>{" "}

@@ -420,9 +420,29 @@ def generate_all_deliverables(demo_dir: Path = Path("results/demo_study")) -> li
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate academic reports, 4 pentest PDFs, 25-slide PPTX, and viva Q&A.")
     parser.add_argument("--demo-dir", type=Path, default=Path("results/demo_study"))
+    parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--manifest", type=Path, default=None)
+    parser.add_argument("--experiment-id", type=str, default=None)
+    parser.add_argument("--format", choices=["all", "md", "pdf", "docx", "pptx"], default="all")
+    parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
-    files = generate_all_deliverables(args.demo_dir)
-    print(f"Generated {len(files)} academic & presentation deliverables in {args.demo_dir}")
+
+    source_dir = args.output_dir or args.demo_dir
+    manifest_p = args.manifest or (source_dir / "manifest.json")
+    if not manifest_p.exists():
+        raise SystemExit(f"Missing manifest: {manifest_p}")
+    manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
+    summary = json.loads((source_dir / "summary.json").read_text(encoding="utf-8"))
+    if args.experiment_id and summary.get("experiment_id") != args.experiment_id:
+        raise SystemExit(f"Experiment ID mismatch: {summary.get('experiment_id')} != {args.experiment_id}")
+    if not summary.get("provenance"):
+        raise SystemExit("Manifest/summary missing authoritative provenance")
+    if args.validate_only:
+        print(f"Validated academic source: experiment_id={summary.get('experiment_id')}, provenance={summary.get('provenance')}, artifacts={len(manifest.get('artifact_hashes', {}))}")
+        return 0
+
+    files = generate_all_deliverables(source_dir)
+    print(f"Generated {len(files)} academic & presentation deliverables in {source_dir} (format={args.format}, provenance={summary.get('provenance')})")
     return 0
 
 
