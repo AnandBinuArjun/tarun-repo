@@ -1,0 +1,6 @@
+{
+  "ci_alembic_postgres16_run_id": 47319933584,
+  "ci_alembic_postgres16_status": "success",
+  "local_postgres_status": "BLOCKED_NOT_INSTALLED",
+  "integration_suite_ci_configured": true
+}

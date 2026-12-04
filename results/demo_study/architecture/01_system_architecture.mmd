@@ -1,0 +1,10 @@
+flowchart TD
+  BH[BlogHub Lab 127.0.0.1:5001] --> SAN[Evidence & Sanitisation]
+  SAN --> DS[Dataset & Grouped Split]
+  DS --> VF[VulnForest]
+  DS --> VN[VulnNeural]
+  DS --> VR[VulnReason + FAISS + Ollama]
+  VF & VN & VR --> API[FastAPI 127.0.0.1:8000]
+  HUM[Human Assessor] --> API
+  API --> DB[(PostgreSQL / SQLite)]
+  API --> UI[React Dashboard 127.0.0.1:5173]

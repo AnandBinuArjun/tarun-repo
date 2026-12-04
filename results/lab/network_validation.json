@@ -1,0 +1,6 @@
+{
+  "status": "RUNTIME_NOT_AVAILABLE",
+  "compose_loopback_bound": true,
+  "compose_internal_network": true,
+  "runtime_containment_verified": false
+}

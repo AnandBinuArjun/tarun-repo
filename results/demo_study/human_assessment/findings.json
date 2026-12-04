@@ -1,0 +1,185 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "findings": [
+    {
+      "finding_id": "HUM-V-01",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/login|CWE-89",
+      "cwe": "CWE-89",
+      "severity": "critical",
+      "evidence_ids": [
+        "demo-obs-01"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-02",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|search|/search|CWE-89",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "evidence_ids": [
+        "demo-obs-02"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-03",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|posts|/post/create|CWE-79",
+      "cwe": "CWE-79",
+      "severity": "high",
+      "evidence_ids": [
+        "demo-obs-03"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-04",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|comments|/comment/preview|CWE-79",
+      "cwe": "CWE-79",
+      "severity": "medium",
+      "evidence_ids": [
+        "demo-obs-04"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-06",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|posts|/post/edit|CWE-639",
+      "cwe": "CWE-639",
+      "severity": "high",
+      "evidence_ids": [
+        "demo-obs-06"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-07",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|admin|/admin/export|CWE-284",
+      "cwe": "CWE-284",
+      "severity": "critical",
+      "evidence_ids": [
+        "demo-obs-07"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-08",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/register|CWE-328",
+      "cwe": "CWE-328",
+      "severity": "medium",
+      "evidence_ids": [
+        "demo-obs-08"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-10",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/download|CWE-22",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "evidence_ids": [
+        "demo-obs-10"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-13",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/logout|CWE-601",
+      "cwe": "CWE-601",
+      "severity": "low",
+      "evidence_ids": [
+        "demo-obs-13"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-14",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|static|/.git/HEAD|CWE-538",
+      "cwe": "CWE-538",
+      "severity": "medium",
+      "evidence_ids": [
+        "demo-obs-14"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-15",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|core|/debug|CWE-215",
+      "cwe": "CWE-215",
+      "severity": "medium",
+      "evidence_ids": [
+        "demo-obs-15"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-16",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|headers|/|CWE-693",
+      "cwe": "CWE-693",
+      "severity": "low",
+      "evidence_ids": [
+        "demo-obs-16"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-17",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|profile|/profile/email|CWE-352",
+      "cwe": "CWE-352",
+      "severity": "medium",
+      "evidence_ids": [
+        "demo-obs-17"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-V-18",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/upload|CWE-434",
+      "cwe": "CWE-434",
+      "severity": "high",
+      "evidence_ids": [
+        "demo-obs-18"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    },
+    {
+      "finding_id": "HUM-FP-01",
+      "actor": "simulated-assessor-01",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-1|/health/ctrl-01|CWE-000",
+      "cwe": "CWE-200",
+      "severity": "low",
+      "evidence_ids": [
+        "demo-ctrl-01"
+      ],
+      "abstained": false,
+      "is_synthetic": true
+    }
+  ]
+}

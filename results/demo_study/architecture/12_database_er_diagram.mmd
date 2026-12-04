@@ -1,0 +1,7 @@
+erDiagram
+  TARGETS ||--o{ SNAPSHOTS : has
+  SNAPSHOTS ||--o{ OBSERVATIONS : contains
+  DATASET_VERSIONS ||--o{ EXPERIMENTS : defines
+  EXPERIMENTS ||--o{ RUNS : executes
+  RUNS ||--o{ FINDINGS : produces
+  FINDINGS ||--o{ REVIEWS : receives

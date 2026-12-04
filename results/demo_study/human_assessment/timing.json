@@ -1,0 +1,13 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "assessor_pseudonym": "simulated-assessor-01",
+  "simulated_phase_seconds": {
+    "scope_and_recon": 240.0,
+    "application_mapping": 320.0,
+    "evidence_collection": 380.0,
+    "vulnerability_identification": 720.0,
+    "manual_validation": 310.0,
+    "reporting": 170.0
+  },
+  "total_active_seconds": 2140.0
+}

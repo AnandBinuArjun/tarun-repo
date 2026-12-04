@@ -45,6 +45,10 @@ jobs:
           alembic upgrade head
           alembic downgrade base
           alembic upgrade head
+      - name: Run PostgreSQL 16 integration tests
+        env:
+          SYNC_DATABASE_URL: postgresql://aipt:aipt_ci_password@127.0.0.1:5432/aipt_rf
+        run: pytest tests/integration -v
       - name: Run full pytest suite (unit, integration, security, research)
         run: pytest -v
       - name: Run synthetic smoke pipeline

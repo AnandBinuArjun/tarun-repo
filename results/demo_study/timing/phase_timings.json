@@ -1,0 +1,31 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "human_total_seconds": 2140.0,
+  "shared_evidence_acquisition_seconds": 12.5,
+  "models": {
+    "VulnForest": {
+      "training_seconds": 0.3531,
+      "inference_only_seconds": 0.1276,
+      "verification_seconds": 936.96,
+      "ai_assisted_total_seconds": 949.94,
+      "time_saved_seconds": 1190.06,
+      "time_saving_pct": 55.61
+    },
+    "VulnNeural": {
+      "training_seconds": 3.391,
+      "inference_only_seconds": 0.299,
+      "verification_seconds": 1148.16,
+      "ai_assisted_total_seconds": 1164.35,
+      "time_saved_seconds": 975.65,
+      "time_saving_pct": 45.59
+    },
+    "VulnReason": {
+      "training_seconds": 0.0,
+      "inference_only_seconds": 25.5986,
+      "verification_seconds": 811.0,
+      "ai_assisted_total_seconds": 849.1,
+      "time_saved_seconds": 1290.9,
+      "time_saving_pct": 60.32
+    }
+  }
+}

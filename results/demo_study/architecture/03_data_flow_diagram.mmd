@@ -1,0 +1,7 @@
+flowchart LR
+  RAW[Raw Observations] --> RED[Secret Redaction & SHA256]
+  RED --> SPL[60/20/20 Grouped Split]
+  SPL --> MOD[Models - No Held-out Labels]
+  MOD --> REV[Blinded Human Review]
+  GT[(Evaluator Ground Truth)] --> EVAL[Canonical Evaluation]
+  REV --> EVAL

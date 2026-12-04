@@ -1,0 +1,5 @@
+flowchart LR
+  PRED[Predictions] --> CAN[Canonical Identity v2]
+  CAN --> MAT[Match vs Ground Truth]
+  MAT --> UNM[Unmatched -> Pending Review]
+  MAT --> MET[Precision / Recall / F1]

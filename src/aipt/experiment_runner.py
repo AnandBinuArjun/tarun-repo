@@ -107,13 +107,20 @@ def prepare_lab_manifests(results_dir: Path = Path("results")) -> dict[str, Any]
     compose_path = Path("bloghub-lab-master/source/docker-compose.yml")
     compose_sha = sha256_hex(compose_path.read_bytes()) if compose_path.exists() else None
 
+    containment_status = (
+        "RUNTIME_CONTAINMENT_VERIFIED"
+        if status.runtime_containment_verified
+        else ("RUNTIME_NOT_AVAILABLE" if shutil.which("docker") is None else "CONTAINMENT_FAILED")
+    )
     lab_manifest = {
         "lab_id": status.lab_id,
         "target_url": status.target_url,
         "reserved_api_port": status.reserved_api_port,
         "compose_sha256": compose_sha,
         "containment_ok": status.containment_ok,
-        "docker_runtime_started": False,
+        "runtime_containment_verified": status.runtime_containment_verified,
+        "containment_status": containment_status,
+        "docker_runtime_started": status.runtime_containment_verified,
         "blocker": "Docker unavailable on host" if shutil.which("docker") is None else None,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
     }
@@ -129,6 +136,16 @@ def prepare_lab_manifests(results_dir: Path = Path("results")) -> dict[str, Any]
     return {"lab_manifest": lab_manifest, "snapshot_manifest": snap_manifest}
 
 
+VALID_EXECUTION_MODES = {"synthetic_smoke", "synthetic_demo", "real_bloghub", "final_comparison"}
+
+MODE_PROVENANCE = {
+    "synthetic_smoke": "SYNTHETIC_SMOKE_ONLY",
+    "synthetic_demo": "SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE",
+    "real_bloghub": "REAL_BLOGHUB_EXPERIMENT",
+    "final_comparison": "REAL_BLOGHUB_EXPERIMENT",
+}
+
+
 def execute_bloghub_workflow(
     observations_path: Path,
     labels_path: Path,
@@ -138,31 +155,63 @@ def execute_bloghub_workflow(
     *,
     seeds: list[int] | None = None,
     mode: str = "synthetic_smoke",
+    manual_baseline_path: Path | None = None,
+    reviews_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run preflight, lab manifests, import, split, and repeated model benchmark.
 
     Modes:
       - 'synthetic_smoke': Software/CI smoke verification (watermarked SYNTHETIC_SMOKE_ONLY).
-      - 'real_bloghub': Real BlogHub evaluation (fails closed if any observation is synthetic or containment fails).
+      - 'synthetic_demo': Isolated synthetic demonstration (watermarked SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE).
+      - 'real_bloghub': Real BlogHub evaluation (fails closed if any observation is synthetic or runtime containment fails).
+      - 'final_comparison': Real BlogHub + locked manual baseline + verified human reviews.
     """
-    if mode not in {"synthetic_smoke", "real_bloghub"}:
+    if mode not in VALID_EXECUTION_MODES:
         raise ValueError(f"Unsupported execution mode: {mode!r}")
 
     env_info = run_preflight(results_dir)
     lab_info = prepare_lab_manifests(results_dir)
+    is_real_mode = mode in {"real_bloghub", "final_comparison"}
 
-    obs_res = import_observations(observations_path, bloghub_only=(mode == "real_bloghub"))
+    if is_real_mode and not lab_info["lab_manifest"].get("runtime_containment_verified", False):
+        raise RuntimeError(
+            f"Mode {mode!r} blocked: BlogHub runtime containment not verified "
+            f"(status={lab_info['lab_manifest'].get('containment_status')})"
+        )
+
+    obs_res = import_observations(observations_path, bloghub_only=is_real_mode)
     if not obs_res.accepted:
         raise ValueError(f"No valid observations accepted for mode={mode!r} (rejected={len(obs_res.rejected)})")
     has_synthetic = any(o.is_synthetic for o in obs_res.accepted)
-    if mode == "real_bloghub" and has_synthetic:
-        raise ValueError("Mode 'real_bloghub' refuses synthetic observations")
-    if mode == "real_bloghub" and not lab_info["lab_manifest"]["containment_ok"]:
-        raise RuntimeError("Mode 'real_bloghub' blocked: BlogHub containment check failed")
+    if is_real_mode and has_synthetic:
+        raise ValueError(f"Mode {mode!r} refuses synthetic observations")
+
+    manual_baseline_data: dict[str, Any] | None = None
+    reviews_data: list[dict[str, Any]] | None = None
+    if mode == "final_comparison":
+        if manual_baseline_path is None or not manual_baseline_path.exists():
+            raise ValueError("Mode 'final_comparison' requires an existing locked --manual-baseline JSON file")
+        manual_baseline_data = json.loads(manual_baseline_path.read_text(encoding="utf-8"))
+        if not manual_baseline_data.get("locked", False):
+            raise ValueError("Mode 'final_comparison' requires a locked manual baseline (locked=true)")
+        if reviews_path is None or not reviews_path.exists():
+            raise ValueError("Mode 'final_comparison' requires an existing verified --reviews JSON file")
+        raw_reviews = json.loads(reviews_path.read_text(encoding="utf-8"))
+        reviews_data = raw_reviews.get("reviews", raw_reviews) if isinstance(raw_reviews, dict) else raw_reviews
+        if not reviews_data:
+            raise ValueError("Mode 'final_comparison' requires non-empty verified review records")
+    elif manual_baseline_path is not None and manual_baseline_path.exists():
+        manual_baseline_data = json.loads(manual_baseline_path.read_text(encoding="utf-8"))
+    if mode != "final_comparison" and reviews_path is not None and reviews_path.exists():
+        raw_reviews = json.loads(reviews_path.read_text(encoding="utf-8"))
+        reviews_data = raw_reviews.get("reviews", raw_reviews) if isinstance(raw_reviews, dict) else raw_reviews
+
     valid_ids = {o.observation_id for o in obs_res.accepted}
     labels, _ = import_labels(labels_path, valid_ids)
     gt = import_ground_truth(ground_truth_path)
     split = create_grouped_split(obs_res.accepted, seed=42)
+    if is_real_mode and not split.test_groups:
+        raise ValueError(f"Mode {mode!r} requires a non-empty held-out test partition")
 
     bench = run_repeated_benchmark(
         obs_res.accepted,
@@ -173,4 +222,13 @@ def execute_bloghub_workflow(
         results_dir,
         seeds=seeds,
     )
-    return {"preflight": env_info, "lab": lab_info, "benchmark": bench}
+    return {
+        "mode": mode,
+        "provenance": MODE_PROVENANCE[mode],
+        "preflight": env_info,
+        "lab": lab_info,
+        "split_manifest": split.model_dump(mode="json"),
+        "manual_baseline": manual_baseline_data,
+        "reviews": reviews_data,
+        "benchmark": bench,
+    }

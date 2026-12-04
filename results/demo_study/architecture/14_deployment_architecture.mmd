@@ -1,0 +1,5 @@
+flowchart TD
+  FW[Default-Deny Egress Host] --> DC[Docker BlogHub 127.0.0.1:5001]
+  FW --> PY[Python ML + Ollama 127.0.0.1:11434]
+  PY --> PG[(PostgreSQL 16)]
+  PY --> FE[React UI 127.0.0.1:5173]

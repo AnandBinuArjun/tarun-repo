@@ -1,0 +1,5 @@
+flowchart LR
+  IN[Sanitised Observation] --> TF[TF-IDF + Categorical Features]
+  TF --> RF[Random Forest Ensemble]
+  RF --> TH[Validation Threshold + Abstain]
+  TH --> OUT[Canonical Findings]

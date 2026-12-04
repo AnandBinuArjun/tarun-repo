@@ -1,0 +1,8 @@
+flowchart LR
+  Host[127.0.0.1:5001] --> BH[BlogHub Flask + SQLite]
+  subgraph InternalNet[Docker Internal Network - No Egress]
+    BH --> MH[MailHog]
+    BH --> PHP[PHPMailer]
+    BH --> INT[Internal HTTP]
+  end
+  API[FastAPI 127.0.0.1:8000] --> OLL[Ollama 127.0.0.1:11434]

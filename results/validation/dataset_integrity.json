@@ -1,0 +1,7 @@
+{
+  "status": "VERIFIED",
+  "filename_provenance_removed": true,
+  "empty_test_partition_fallback_removed": true,
+  "zap_alert_name_leakage_stripped": true,
+  "runtime_containment_gate_enforced": true
+}

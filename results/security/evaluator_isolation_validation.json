@@ -1,0 +1,7 @@
+{
+  "status": "VERIFIED",
+  "forbidden_corpus_patterns_enforced": true,
+  "rbac_evaluator_isolation_enforced": true,
+  "zap_alert_name_leakage_stripped": true,
+  "empty_test_partition_fallback_removed": true
+}

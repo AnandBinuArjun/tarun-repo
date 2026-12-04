@@ -1,0 +1,41 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "generator_version": "2.0.0",
+  "random_seed": 42,
+  "trial_seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "created_utc": "2026-12-04T11:54:41.072075+00:00",
+  "synthetic_scenario_count": 20,
+  "control_scenario_count": 12,
+  "artifact_hashes": {
+    "charts/demo_f1_comparison.png": "1c2fc8b443cd5b426c9ad7709a0167d48e0880d149603e5ca9df725e3e2cdc4d",
+    "comparisons/EXPERIMENT_RESULTS.xlsx": "772ce743b0a849cdf5107df9a027494684ea1759a750961b92a42e988eb4698c",
+    "comparisons/VULNERABILITY_COMPARISON.xlsx": "5a526a90fa36470191ca66f0262b4b9648b12375da326724dc32a9bcca7b38a3",
+    "comparisons/vulnerability_matrix.json": "2f53d414161fd9708e189f6c023b7a4ff2ce78e79b9ec47ed0aff7606b75e9db",
+    "dataset.json": "d05509fb8e58674e8f2a964953bd39f003495fc3382d90add1470767e59365f5",
+    "demo_results.xlsx": "a3c039f5fc83200fe05aaee999d20a3cdc72a8551fd7d8238dc584dd42e96adf",
+    "DEMO_STUDY_REPORT.md": "37bc208aa30e54719240d841b05751bcfd366efcb1390a63198ee9e8070beade",
+    "DEMO_STUDY_REPORT.pdf": "7f3529802893cca6596808ed95fd948bace7232e856dc70e3e4e68fa68101276",
+    "findings.json": "0d59dbc923eb06b90984b8bdb2f7132b74aaf45180285664892996eaa8a0628a",
+    "ground_truth.json": "d6a4c85b2d674fabdb7137ed5740afa452616e0f3963718bbd88f288b2e1e61a",
+    "human_assessment/findings.json": "456a5098cb58f058b5b12e95ceb36cb1421c1454631202ed5819b3b368b33ac7",
+    "human_assessment/metrics.json": "6b0b1d1c91ad0b6d9e456cbb65fc0737399f1ce0bffac26c994bf81a314456a4",
+    "human_assessment/timing.json": "cda215e9072881b54465a55a4efbf13e8a1ea79c896ecdca4cec5ba54ae67971",
+    "reviews.json": "698d9c2c8155f8e076d1b429a5d0cbb4ad1246d40e06d7eef6467d2e59cb23e5",
+    "summary.csv": "4571092f55635dc7fa065d85e2f1ab20e2f334c7418b62f3af4ecf1a375ed7d7",
+    "summary.json": "5ce901e8108d3b27b23bb7b2e9dce6bc2a8154f4f88cba81988deebbc0d8e223",
+    "timing/phase_timings.json": "02d61ce75f066051de2a6ffc231130120abe25310e79bbd10ef5f641f7026f10",
+    "verification/reviews.json": "7b483949da58a1cd80874455f9a29c07bd46287e3c751579b3b7b3fbccb4184b",
+    "vulnforest/findings.json": "ac2035ba6bd8c75963d42f6fc1f56e0b181a459f41df40a10fa2104b553a0825",
+    "vulnforest/runs.json": "868bfa25f2e0e5bd7f54233ec60d6305b1a59e9b94e1de726b39aab10d17ab5d",
+    "vulnneural/findings.json": "0d0d42264f9710dbf383ea052cc689df0a6d9ffa963145b5d4b1e63539b71b49",
+    "vulnneural/runs.json": "f90e2f4b48cff564c7d0f983cec68dff9d6ab0cfba719aa06743616623da2cfa",
+    "vulnreason/findings.json": "1b5b5798f98d98717bf355402e1b75e2391875c1f345bc5030de6a03ec9a7c2d",
+    "vulnreason/runs.json": "8bebbd9b11ce74528c63ac93288b080985b877162832f211d946c52d3c487c70"
+  }
+}

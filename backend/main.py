@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from backend.db import get_engine, init_db
-from backend.routes import experiments, ground_truth, lab, models, observations, reviews, runs
+from backend.routes import experiments, ground_truth, lab, manual, models, observations, reviews, runs
 
 
 @asynccontextmanager
@@ -44,6 +44,7 @@ app.include_router(runs.router)
 app.include_router(reviews.router)
 app.include_router(ground_truth.router)
 app.include_router(lab.router)
+app.include_router(manual.router)
 
 
 @app.get("/health")
