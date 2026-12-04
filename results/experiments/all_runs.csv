@@ -1,4 +1,0 @@
-run_id,model,seed,status,training_seconds,inference_seconds,peak_memory_mb,cpu_utilization_pct,total_candidates,tp,fp,fn,precision,recall,f1,coverage
-792c05bc-45dd-410a-9335-8414389e7d04,vuln_neural,42,completed,15.625554,0.067183,0.1784,92.78,6,0,0,6,,0.0,0.0,0.0
-2faf3597-0946-4131-a4a1-170a26cb49a9,vuln_forest,42,completed,71.094486,0.912693,3.6413,95.86,2,0,0,6,,0.0,0.0,0.0
-599927b3-50d8-420a-80eb-2c031d4ae4e6,vuln_reason,42,blocked_ollama_unavailable,0.0,1.220687,0.1346,97.27,0,,,,,,,

@@ -1,0 +1,140 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "9bb978aa-ccd6-49c9-b27d-ca51d84d6748",
+    "run_id": "59cef9f6-afc8-4c7e-988d-ac3da4db63b5",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-vuln-v1",
+    "component": "lesson_upload",
+    "location": "/PathTraversal/profile-upload",
+    "cwe": "CWE-79",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.5089,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000005"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnNeural predicted CWE-79 with sigmoid probability 0.5089 >= threshold 0.50.",
+    "abstained": false,
+    "model_version": "VulnNeural-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_vuln_v1|lesson_upload|/pathtraversal/profile-upload|CWE-79"
+  },
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "9c3b53c0-2637-4203-92b6-ecfd4c631d68",
+    "run_id": "59cef9f6-afc8-4c7e-988d-ac3da4db63b5",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-vuln-v1",
+    "component": "lesson_upload",
+    "location": "/PathTraversal/profile-upload",
+    "cwe": "CWE-798",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.5067,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000005"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnNeural predicted CWE-798 with sigmoid probability 0.5067 >= threshold 0.50.",
+    "abstained": false,
+    "model_version": "VulnNeural-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_vuln_v1|lesson_upload|/pathtraversal/profile-upload|CWE-798"
+  },
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "ba0cbd28-b7b0-4403-bc57-38ed2f9a518e",
+    "run_id": "59cef9f6-afc8-4c7e-988d-ac3da4db63b5",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-vuln-v1",
+    "component": "lesson_upload",
+    "location": "/PathTraversal/profile-upload",
+    "cwe": "CWE-89",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.4967,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000005"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnNeural predicted CWE-89 with sigmoid probability 0.4967 >= threshold 0.20.",
+    "abstained": false,
+    "model_version": "VulnNeural-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_vuln_v1|lesson_upload|/pathtraversal/profile-upload|CWE-89"
+  },
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "282269eb-0ba7-421a-a1bc-2c04260ad0db",
+    "run_id": "59cef9f6-afc8-4c7e-988d-ac3da4db63b5",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-unk-v1",
+    "component": "lesson_init",
+    "location": "/PathTraversal/init",
+    "cwe": "CWE-79",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.5206,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000006"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnNeural predicted CWE-79 with sigmoid probability 0.5206 >= threshold 0.50.",
+    "abstained": false,
+    "model_version": "VulnNeural-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_unk_v1|lesson_init|/pathtraversal/init|CWE-79"
+  },
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "0791de7f-7a48-4eb9-9372-c0b9ef57832a",
+    "run_id": "59cef9f6-afc8-4c7e-988d-ac3da4db63b5",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-unk-v1",
+    "component": "lesson_init",
+    "location": "/PathTraversal/init",
+    "cwe": "CWE-798",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.5077,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000006"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnNeural predicted CWE-798 with sigmoid probability 0.5077 >= threshold 0.50.",
+    "abstained": false,
+    "model_version": "VulnNeural-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_unk_v1|lesson_init|/pathtraversal/init|CWE-798"
+  },
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "69c44e2d-03ce-496a-ba2e-2b8b4b7f6fd1",
+    "run_id": "59cef9f6-afc8-4c7e-988d-ac3da4db63b5",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-unk-v1",
+    "component": "lesson_init",
+    "location": "/PathTraversal/init",
+    "cwe": "CWE-89",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.4862,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000006"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnNeural predicted CWE-89 with sigmoid probability 0.4862 >= threshold 0.20.",
+    "abstained": false,
+    "model_version": "VulnNeural-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_unk_v1|lesson_init|/pathtraversal/init|CWE-89"
+  }
+]

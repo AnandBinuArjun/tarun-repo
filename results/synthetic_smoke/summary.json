@@ -1,0 +1,114 @@
+{
+  "watermark": "SYNTHETIC_SMOKE_ONLY",
+  "experiment_id": "53cabaca-feb9-4861-9661-0d4ec9f41128",
+  "environment": {
+    "timestamp_utc": "2026-12-04T22:14:20.146649+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "cpu_count": 8,
+    "disk_free_gb": 17.36,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "cuda_available": false,
+      "scikit_learn": "1.9.1",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "matplotlib_installed": true,
+      "openpyxl_installed": true
+    },
+    "services": {
+      "docker_cli": false,
+      "postgresql_cli": false,
+      "ollama_cli": false,
+      "ollama_daemon_reachable": false,
+      "ollama_models": []
+    },
+    "bloghub_lab": {
+      "lab_id": "bloghub-lab-01",
+      "target_url": "http://127.0.0.1:5001",
+      "reserved_api_port": 8000,
+      "compose_loopback_bound": true,
+      "compose_internal_network": true,
+      "docker_available": false,
+      "runtime_containment_verified": false,
+      "kill_switch_active": false,
+      "snapshot": {
+        "db_path": "bloghub-lab-master\\source\\data\\bloghub.db",
+        "exists": true,
+        "sha256": "f04e6afa150c42bf6237280a80bd8524419063684e9b17f6459be1ffeb1d5e02",
+        "size_bytes": 565248
+      },
+      "containment_ok": true
+    },
+    "blockers": [
+      "Docker CLI unavailable: live BlogHub container execution blocked.",
+      "Ollama daemon unreachable on 127.0.0.1:11434: live VulnReason LLM inference blocked.",
+      "PostgreSQL CLI unavailable: using SQLite fallback locally."
+    ]
+  },
+  "lab": {
+    "lab_id": "bloghub-lab-01",
+    "target_url": "http://127.0.0.1:5001",
+    "reserved_api_port": 8000,
+    "compose_sha256": "0c8d15b5c804a494a35c8027f0a0d86e676f960b8ee62b8d3ff97ae884a96b61",
+    "containment_ok": true,
+    "runtime_containment_verified": false,
+    "containment_status": "RUNTIME_NOT_AVAILABLE",
+    "docker_runtime_started": false,
+    "blocker": "Docker unavailable on host",
+    "timestamp_utc": "2026-12-04T22:14:20.746476+00:00"
+  },
+  "models": {
+    "manual": {
+      "status": "pending (no human manual assessment submitted)"
+    },
+    "vuln_forest": {
+      "status": "completed (1/1 runs)",
+      "training_seconds": 102.56,
+      "inference_seconds": 2.1441,
+      "total_candidates": 2.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 6.0,
+      "pending_review": 2.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "peak_memory_mb": 3.6413,
+      "cpu_utilization_pct": 69.84,
+      "gpu_memory_mb": null
+    },
+    "vuln_neural": {
+      "status": "completed (1/1 runs)",
+      "training_seconds": 34.2385,
+      "inference_seconds": 0.0881,
+      "total_candidates": 6.0,
+      "tp": 0.0,
+      "fp": 0.0,
+      "fn": 6.0,
+      "pending_review": 6.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0,
+      "peak_memory_mb": 0.1774,
+      "cpu_utilization_pct": 70.82,
+      "gpu_memory_mb": null
+    },
+    "vuln_reason": {
+      "status": "blocked_ollama_unavailable",
+      "error": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+      "inference_seconds": null,
+      "failure_duration_seconds": 1.673952
+    }
+  },
+  "failures": [
+    {
+      "seed": 42,
+      "model": "vuln_reason",
+      "elapsed_s": 1.673952,
+      "reason": "service_unavailable: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    }
+  ]
+}

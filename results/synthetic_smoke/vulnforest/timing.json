@@ -1,0 +1,22 @@
+{
+  "phases": [
+    {
+      "phase": "training",
+      "start_utc": "2026-12-04T22:14:55.243832+00:00",
+      "end_utc": "2026-12-04T22:16:37.816437+00:00",
+      "duration_seconds": 102.559974,
+      "duration_ms": 102559.974,
+      "human_duration": "00:01:42.560",
+      "overlaps_with": []
+    },
+    {
+      "phase": "inference",
+      "start_utc": "2026-12-04T22:16:37.867373+00:00",
+      "end_utc": "2026-12-04T22:16:40.010812+00:00",
+      "duration_seconds": 2.144077,
+      "duration_ms": 2144.077,
+      "human_duration": "00:00:02.144",
+      "overlaps_with": []
+    }
+  ]
+}

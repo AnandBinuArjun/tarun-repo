@@ -1,6 +1,0 @@
-{
-  "status": "BLOCKED",
-  "reason": "ollama_unavailable_on_127_0_0_1_11434",
-  "seeds_attempted": [42, 101, 202, 303, 404],
-  "completed_runs": 0
-}

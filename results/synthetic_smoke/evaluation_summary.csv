@@ -1,5 +1,0 @@
-run_id,method,model_version,seed,wall_seconds,tp,fp,fn,unknown_matched,abstentions,total_candidates,precision,recall,f1,false_discovery_rate,coverage,abstention_rate
-4086ac51-9e6b-48fd-9da1-906e29450b14,vuln_forest,VulnForest-1.0.0,42,0.5082,0,11,6,0,0,11,0.0,0.0,0.0,1.0,1.1,0.0
-b1f5fcd9-ae5d-464c-a056-aff18000ea63,rule_baseline,DeterministicRuleBaseline-1.0.0,,0.0,0,6,6,0,0,6,0.0,0.0,0.0,1.0,0.6,0.0
-b2c759ec-cbcb-44e2-a7d0-ed29d92ce4ab,vuln_reason,VulnReason-1.0.0,0,3.7598,0,0,6,0,0,0,,0.0,,,0.0,
-fb5cb5be-d051-4e0e-88cc-9f8d96ab163e,vuln_neural,VulnNeural-1.0.0,42,0.0635,0,30,6,0,0,30,0.0,0.0,0.0,1.0,3.0,0.0

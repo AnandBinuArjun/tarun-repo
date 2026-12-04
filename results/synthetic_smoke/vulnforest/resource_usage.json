@@ -1,0 +1,9 @@
+{
+  "wall_seconds": 2.147715,
+  "cpu_time_seconds": 1.5,
+  "cpu_utilization_pct": 69.84,
+  "peak_traced_memory_mb": 3.6413,
+  "process_rss_mb": 73.7188,
+  "peak_process_rss_mb": 412.9844,
+  "peak_gpu_memory_mb": null
+}

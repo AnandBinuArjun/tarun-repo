@@ -1,0 +1,3 @@
+finding_id,run_id,canonical_key,cwe,severity,confidence,abstained,model_version,rationale
+5026bb9e-92cb-49a9-8722-46d61ebbe578,e9c0d523-57d7-4278-aebc-ce3389bb2656,webgoat_lab_01|snap_wg_vuln_v1|lesson_upload|/pathtraversal/profile-upload|CWE-89,CWE-89,medium,0.4775,False,VulnForest-1.0.0,VulnForest predicted CWE-89 with probability 0.4775 >= threshold 0.20.
+f5dc7ba2-31d6-42d1-8049-55c0282fa36d,e9c0d523-57d7-4278-aebc-ce3389bb2656,webgoat_lab_01|snap_wg_unk_v1|lesson_init|/pathtraversal/init|CWE-89,CWE-89,medium,0.4775,False,VulnForest-1.0.0,VulnForest predicted CWE-89 with probability 0.4775 >= threshold 0.20.

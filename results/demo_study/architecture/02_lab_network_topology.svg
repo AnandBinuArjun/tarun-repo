@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-04T11:55:35.847009</dc:date>
+    <dc:date>2026-12-04T22:14:16.620381</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 25.056 80.3808 25.056 87.0336
 L 25.056 162.9864 
 Q 25.056 169.6392 31.752 169.6392 
 z
-" clip-path="url(#p023c27afe9)" style="fill: #1e3a8a; stroke: #38bdf8; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#paa89ab6ea0)" style="fill: #1e3a8a; stroke: #38bdf8; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 137.0745 169.6392 
@@ -53,7 +53,7 @@ Q 130.3785 80.3808 130.3785 87.0336
 L 130.3785 162.9864 
 Q 130.3785 169.6392 137.0745 169.6392 
 z
-" clip-path="url(#p023c27afe9)" style="fill: #312e81; stroke: #8b5cf6; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#paa89ab6ea0)" style="fill: #312e81; stroke: #8b5cf6; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 242.397 169.6392 
@@ -66,7 +66,7 @@ Q 235.701 80.3808 235.701 87.0336
 L 235.701 162.9864 
 Q 235.701 169.6392 242.397 169.6392 
 z
-" clip-path="url(#p023c27afe9)" style="fill: #4c1d95; stroke: #38bdf8; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#paa89ab6ea0)" style="fill: #4c1d95; stroke: #38bdf8; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 347.7195 169.6392 
@@ -79,7 +79,7 @@ Q 341.0235 80.3808 341.0235 87.0336
 L 341.0235 162.9864 
 Q 341.0235 169.6392 347.7195 169.6392 
 z
-" clip-path="url(#p023c27afe9)" style="fill: #1e293b; stroke: #8b5cf6; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#paa89ab6ea0)" style="fill: #1e293b; stroke: #8b5cf6; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 453.042 169.6392 
@@ -92,7 +92,7 @@ Q 446.346 80.3808 446.346 87.0336
 L 446.346 162.9864 
 Q 446.346 169.6392 453.042 169.6392 
 z
-" clip-path="url(#p023c27afe9)" style="fill: #0f172a; stroke: #38bdf8; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#paa89ab6ea0)" style="fill: #0f172a; stroke: #38bdf8; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- BlogHub Laboratory Network Topology -->
@@ -1973,7 +1973,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p023c27afe9">
+  <clipPath id="paa89ab6ea0">
    <rect x="7.2" y="7.2" width="558" height="232.848"/>
   </clipPath>
  </defs>

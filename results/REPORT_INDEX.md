@@ -9,7 +9,7 @@
 | **Latest Real Experiment** | `results/real_bloghub/` | `REAL_BLOGHUB_EXPERIMENT` | `BLOCKED_DOCKER_OLLAMA_HUMAN_PENDING` |
 | **Final Comparative Experiment** | `results/final_comparison/` | `REAL_BLOGHUB_EXPERIMENT` | `PENDING_REAL_TRIALS_AND_HUMAN_BASELINE` |
 | **Synthetic Demonstration** | `results/demo_study/` | `SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE` | `AVAILABLE` |
-| **Historical Smoke Tests** | `results/synthetic_smoke/` (and `results/experiments/`) | `SYNTHETIC_SMOKE_ONLY` | `AVAILABLE` |
+| **Historical Smoke Tests** | `results/synthetic_smoke/` (and `results/experiments/`) | `SYNTHETIC_SMOKE_ONLY` | `NOT_RUN` |
 
 ## Pending Prerequisites for Real Research
 - Docker Desktop / Compose running isolated BlogHub (`127.0.0.1:5001`) with `runtime_containment_verified == true`.

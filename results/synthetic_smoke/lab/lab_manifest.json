@@ -1,0 +1,12 @@
+{
+  "lab_id": "bloghub-lab-01",
+  "target_url": "http://127.0.0.1:5001",
+  "reserved_api_port": 8000,
+  "compose_sha256": "0c8d15b5c804a494a35c8027f0a0d86e676f960b8ee62b8d3ff97ae884a96b61",
+  "containment_ok": true,
+  "runtime_containment_verified": false,
+  "containment_status": "RUNTIME_NOT_AVAILABLE",
+  "docker_runtime_started": false,
+  "blocker": "Docker unavailable on host",
+  "timestamp_utc": "2026-12-04T22:14:20.746476+00:00"
+}

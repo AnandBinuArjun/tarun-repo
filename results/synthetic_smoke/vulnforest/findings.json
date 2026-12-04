@@ -1,0 +1,48 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "5026bb9e-92cb-49a9-8722-46d61ebbe578",
+    "run_id": "e9c0d523-57d7-4278-aebc-ce3389bb2656",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-vuln-v1",
+    "component": "lesson_upload",
+    "location": "/PathTraversal/profile-upload",
+    "cwe": "CWE-89",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.4775,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000005"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnForest predicted CWE-89 with probability 0.4775 >= threshold 0.20.",
+    "abstained": false,
+    "model_version": "VulnForest-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_vuln_v1|lesson_upload|/pathtraversal/profile-upload|CWE-89"
+  },
+  {
+    "schema_version": "1.0.0",
+    "finding_id": "f5dc7ba2-31d6-42d1-8049-55c0282fa36d",
+    "run_id": "e9c0d523-57d7-4278-aebc-ce3389bb2656",
+    "target_alias": "webgoat-lab-01",
+    "snapshot_id": "snap-wg-unk-v1",
+    "component": "lesson_init",
+    "location": "/PathTraversal/init",
+    "cwe": "CWE-89",
+    "cve": null,
+    "severity": "medium",
+    "confidence": 0.4775,
+    "evidence_ids": [
+      "00000000-0000-4000-8000-000000000006"
+    ],
+    "retrieved_doc_ids": [],
+    "rationale": "VulnForest predicted CWE-89 with probability 0.4775 >= threshold 0.20.",
+    "abstained": false,
+    "model_version": "VulnForest-1.0.0",
+    "identity_version": "2.0.0",
+    "location_aliases": [],
+    "canonical_key": "webgoat_lab_01|snap_wg_unk_v1|lesson_init|/pathtraversal/init|CWE-89"
+  }
+]
