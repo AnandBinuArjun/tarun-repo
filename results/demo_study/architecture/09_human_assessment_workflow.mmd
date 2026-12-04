@@ -1,0 +1,5 @@
+flowchart LR
+  REG[Register Session] --> TMR[Start/Pause/Resume Timer]
+  TMR --> SUB[Submit Findings + Evidence]
+  SUB --> FIN[Finish & Record Phase Times]
+  FIN --> LCK[Immutable Lock + SHA-256]

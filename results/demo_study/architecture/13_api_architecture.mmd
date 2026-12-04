@@ -1,0 +1,6 @@
+flowchart TD
+  REQ[HTTP Request + Bearer Token] --> RBAC[Role Check]
+  RBAC --> R1[/observations /lab /models]
+  RBAC --> R2[/experiments /runs /manual]
+  RBAC --> R3[/reviews /ground-truth]
+  R1 & R2 & R3 --> ORM[SQLAlchemy + Alembic]

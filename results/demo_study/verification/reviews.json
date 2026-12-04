@@ -1,0 +1,575 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "reviews": [
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-02",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|search|/search|CWE-89",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 57.38,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-03",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|posts|/post/create|CWE-79",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 35.88,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-04",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|comments|/comment/preview|CWE-79",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 44.63,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-05",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|templates|/render|CWE-1336",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 42.81,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-06",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|posts|/post/edit|CWE-639",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 60.78,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-07",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|admin|/admin/export|CWE-284",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 58.68,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-08",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/register|CWE-328",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 66.23,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-10",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/download|CWE-22",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 38.04,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-12",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|preview|/fetch|CWE-918",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 49.77,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-13",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/logout|CWE-601",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 36.04,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-14",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|static|/.git/HEAD|CWE-538",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 42.65,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-15",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|core|/debug|CWE-215",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 52.69,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-16",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|headers|/|CWE-693",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 35.93,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-17",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|profile|/profile/email|CWE-352",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 41.96,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-18",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/upload|CWE-434",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 57.75,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-V-19",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|api|/api/posts|CWE-209",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 54.07,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-FP-1",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-2|/health/ctrl-02|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 42.72,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-FP-2",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-3|/health/ctrl-03|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 55.62,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnForest",
+      "finding_id": "VulnForest-404-FP-3",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-0|/health/ctrl-04|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 63.33,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-02",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|search|/search|CWE-89",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 35.23,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-03",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|posts|/post/create|CWE-79",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 63.2,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-04",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|comments|/comment/preview|CWE-79",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 59.43,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-05",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|templates|/render|CWE-1336",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 46.91,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-06",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|posts|/post/edit|CWE-639",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 40.44,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-07",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|admin|/admin/export|CWE-284",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 68.5,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-08",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/register|CWE-328",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 46.78,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-09",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|session|/session|CWE-330",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 38.25,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-10",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/download|CWE-22",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 38.39,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-12",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|preview|/fetch|CWE-918",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 64.66,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-13",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/logout|CWE-601",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 56.13,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-14",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|static|/.git/HEAD|CWE-538",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 63.25,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-15",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|core|/debug|CWE-215",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 60.54,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-16",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|headers|/|CWE-693",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 53.77,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-17",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|profile|/profile/email|CWE-352",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 69.06,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-18",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/upload|CWE-434",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 48.25,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-V-19",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|api|/api/posts|CWE-209",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 54.32,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-FP-2",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-3|/health/ctrl-03|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 64.03,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-FP-4",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-1|/health/ctrl-05|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 56.65,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-FP-5",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-2|/health/ctrl-06|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 65.16,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnNeural",
+      "finding_id": "VulnNeural-404-FP-6",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-3|/health/ctrl-07|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 55.21,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-02",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|search|/search|CWE-89",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 59.66,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-03",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|posts|/post/create|CWE-79",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 36.6,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-04",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|comments|/comment/preview|CWE-79",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 42.98,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-05",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|templates|/render|CWE-1336",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 45.13,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-07",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|admin|/admin/export|CWE-284",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 37.79,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-08",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/register|CWE-328",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 43.15,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-09",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|session|/session|CWE-330",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 38.54,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-10",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/download|CWE-22",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 44.73,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-12",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|preview|/fetch|CWE-918",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 57.25,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-13",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|auth|/logout|CWE-601",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 47.77,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-14",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|static|/.git/HEAD|CWE-538",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 47.96,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-15",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|core|/debug|CWE-215",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 42.33,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-16",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|headers|/|CWE-693",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 44.34,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-17",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|profile|/profile/email|CWE-352",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 67.78,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-18",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|uploads|/upload|CWE-434",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": false,
+      "simulated_review_seconds": 57.68,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-V-20",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|voting|/post/vote|CWE-362",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "confirmed",
+      "beyond_manual": true,
+      "simulated_review_seconds": 56.32,
+      "is_synthetic": true
+    },
+    {
+      "model": "VulnReason",
+      "finding_id": "VulnReason-404-FP-8",
+      "canonical_key": "bloghub-lab-01|demo-snap-01|ctrl-1|/health/ctrl-09|CWE-000",
+      "reviewer": "simulated-reviewer-01",
+      "decision": "rejected",
+      "beyond_manual": false,
+      "simulated_review_seconds": 40.99,
+      "is_synthetic": true
+    }
+  ]
+}

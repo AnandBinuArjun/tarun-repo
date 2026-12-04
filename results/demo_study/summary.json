@@ -1,62 +1,124 @@
 {
   "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
   "experiment_id": "demo-exp-seed-42",
-  "generator_version": "1.0.0",
+  "generator_version": "2.0.0",
   "random_seed": 42,
+  "trial_seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
   "scenario_count": 20,
-  "simulated_timings_seconds": {
-    "manual_active_seconds": 1392.65,
-    "vuln_forest_inference_seconds": 0.103,
-    "vuln_neural_inference_seconds": 0.3744,
-    "vuln_reason_inference_seconds": 25.74
-  },
+  "control_count": 12,
   "metrics": {
     "manual": {
-      "total_candidates": 17,
-      "tp": 16,
+      "total_candidates": 15,
+      "tp": 14,
       "fp": 1,
-      "fn": 4,
-      "precision": 0.9412,
-      "recall": 0.8,
-      "f1": 0.8649,
-      "coverage": 0.8
+      "fn": 6,
+      "tn": 11,
+      "precision": 0.9333,
+      "recall": 0.7,
+      "f1": 0.8,
+      "accuracy": 0.7812,
+      "specificity": 0.9167,
+      "fpr": 0.0833,
+      "fnr": 0.3,
+      "fdr": 0.0667,
+      "coverage": 0.7,
+      "abstention_count": 0,
+      "abstention_rate": 0.0
     },
     "vuln_forest": {
-      "total_candidates": 19,
-      "tp": 17,
-      "fp": 2,
-      "fn": 3,
-      "precision": 0.8947,
-      "recall": 0.85,
-      "f1": 0.8718,
-      "coverage": 0.85
+      "tp": 15.2,
+      "fp": 2.4,
+      "fn": 4.8,
+      "tn": 9.6,
+      "precision": 0.864,
+      "recall": 0.76,
+      "f1": 0.8074,
+      "accuracy": 0.775,
+      "specificity": 0.8,
+      "coverage": 0.76,
+      "training_seconds": 0.3531,
+      "inference_seconds": 0.1276,
+      "cpu_utilization_pct": 55.9,
+      "peak_memory_mb": 160.092,
+      "abstention_rate": 0.0312
     },
     "vuln_neural": {
-      "total_candidates": 17,
-      "tp": 15,
-      "fp": 2,
-      "fn": 5,
-      "precision": 0.8824,
-      "recall": 0.75,
-      "f1": 0.8108,
-      "coverage": 0.75
+      "tp": 15.8,
+      "fp": 3.2,
+      "fn": 4.2,
+      "tn": 8.8,
+      "precision": 0.8329,
+      "recall": 0.79,
+      "f1": 0.8094,
+      "accuracy": 0.7687,
+      "specificity": 0.7333,
+      "coverage": 0.79,
+      "training_seconds": 3.391,
+      "inference_seconds": 0.299,
+      "cpu_utilization_pct": 80.048,
+      "peak_memory_mb": 359.206,
+      "abstention_rate": 0.0312
     },
     "vuln_reason": {
-      "total_candidates": 16,
-      "tp": 15,
-      "fp": 1,
-      "fn": 5,
-      "precision": 0.9375,
-      "recall": 0.75,
-      "f1": 0.8333,
-      "coverage": 0.75
+      "tp": 16.2,
+      "fp": 1.2,
+      "fn": 3.8,
+      "tn": 10.8,
+      "precision": 0.9344,
+      "recall": 0.81,
+      "f1": 0.8661,
+      "accuracy": 0.8438,
+      "specificity": 0.9,
+      "coverage": 0.81,
+      "training_seconds": 0.0,
+      "inference_seconds": 25.5986,
+      "cpu_utilization_pct": 89.012,
+      "peak_memory_mb": 4601.924,
+      "abstention_rate": 0.0562
+    }
+  },
+  "timing": {
+    "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+    "human_total_seconds": 2140.0,
+    "shared_evidence_acquisition_seconds": 12.5,
+    "models": {
+      "VulnForest": {
+        "training_seconds": 0.3531,
+        "inference_only_seconds": 0.1276,
+        "verification_seconds": 936.96,
+        "ai_assisted_total_seconds": 949.94,
+        "time_saved_seconds": 1190.06,
+        "time_saving_pct": 55.61
+      },
+      "VulnNeural": {
+        "training_seconds": 3.391,
+        "inference_only_seconds": 0.299,
+        "verification_seconds": 1148.16,
+        "ai_assisted_total_seconds": 1164.35,
+        "time_saved_seconds": 975.65,
+        "time_saving_pct": 45.59
+      },
+      "VulnReason": {
+        "training_seconds": 0.0,
+        "inference_only_seconds": 25.5986,
+        "verification_seconds": 811.0,
+        "ai_assisted_total_seconds": 849.1,
+        "time_saved_seconds": 1290.9,
+        "time_saving_pct": 60.32
+      }
     }
   },
   "rq2_additional_confirmed": {
     "VulnForest": 3,
-    "VulnNeural": 2,
-    "VulnReason": 3
+    "VulnNeural": 4,
+    "VulnReason": 4
   },
-  "rq3_simulated_review_seconds": 2563.91,
+  "rq3_total_review_seconds": 2896.12,
   "is_synthetic": true
 }

@@ -1,0 +1,19 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "total_candidates": 15,
+  "tp": 14,
+  "fp": 1,
+  "fn": 6,
+  "tn": 11,
+  "precision": 0.9333,
+  "recall": 0.7,
+  "f1": 0.8,
+  "accuracy": 0.7812,
+  "specificity": 0.9167,
+  "fpr": 0.0833,
+  "fnr": 0.3,
+  "fdr": 0.0667,
+  "coverage": 0.7,
+  "abstention_count": 0,
+  "abstention_rate": 0.0
+}

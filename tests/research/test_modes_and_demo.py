@@ -107,15 +107,15 @@ def test_dynamic_reports_render_manual_and_reviews_and_null_blocked_llm_time(tmp
 
 
 def test_generate_demo_study_coherence_and_watermarks(tmp_path: Path) -> None:
-    out = generate_demo_study(tmp_path / "demo", seed=42, scenario_count=12)
+    out = generate_demo_study(tmp_path / "demo", seed=42)
     summary = out["summary"]
     manifest = out["manifest"]
     assert summary["provenance"] == DEMO_PROVENANCE
     assert manifest["provenance"] == DEMO_PROVENANCE
     assert manifest["random_seed"] == 42
-    assert len(manifest["artifact_hashes"]) >= 7
-    for actor_key in ("manual", "vuln_forest", "vuln_neural", "vuln_reason"):
-        m = summary["metrics"][actor_key]
-        assert m["tp"] + m["fn"] == 12
-        if m["tp"] + m["fp"] > 0:
-            assert m["precision"] == round(m["tp"] / (m["tp"] + m["fp"]), 4)
+    assert summary["scenario_count"] == 20
+    assert summary["control_count"] == 12
+    assert len(manifest["artifact_hashes"]) >= 17
+    m = summary["metrics"]["manual"]
+    assert m["tp"] + m["fn"] == 20
+    assert m["precision"] == round(m["tp"] / (m["tp"] + m["fp"]), 4)

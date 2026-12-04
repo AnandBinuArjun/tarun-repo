@@ -1,0 +1,8 @@
+flowchart TD
+  TR[Train Split] --> FE[Train-only Preprocessor]
+  FE --> FIT[Model Fit]
+  VAL[Validation Split] --> CAL[Threshold Calibration]
+  FIT --> CAL
+  CAL --> ART[SHA-256 Signed Artifact]
+  TEST[Held-out Test Split] --> EV[Final Metrics]
+  ART --> EV

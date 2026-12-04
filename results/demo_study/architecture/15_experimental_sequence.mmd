@@ -1,0 +1,7 @@
+sequenceDiagram
+  Operator->>Lab: Verify Containment & Snapshot
+  Operator->>Dataset: Freeze Observations & Split
+  Assessor->>API: Timed Manual Baseline + Lock
+  API->>Models: Run VulnForest, VulnNeural, VulnReason (5 seeds)
+  Reviewer->>API: Blinded Verification
+  API->>Reports: Generate RQ1, RQ2, RQ3 & Stats

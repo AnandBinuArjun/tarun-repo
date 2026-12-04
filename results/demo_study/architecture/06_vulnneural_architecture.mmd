@@ -1,0 +1,5 @@
+flowchart LR
+  IN[Feature Vector] --> L1[Linear + ReLU + Dropout]
+  L1 --> L2[Hidden Layer + Masked BCE]
+  L2 --> ES[Early Stopping on Val Loss]
+  ES --> OUT[Multi-Label Predictions]

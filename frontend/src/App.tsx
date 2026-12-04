@@ -48,6 +48,7 @@ const NAV_ITEMS: { key: PageKey; label: string }[] = [
 export default function App() {
   const [page, setPage] = useState<PageKey>("overview");
   const [executionMode, setExecutionMode] = useState<ExecutionMode>("synthetic_smoke");
+  const [demoSummary, setDemoSummary] = useState<Record<string, any> | null>(null);
   const [token, setToken] = useState<string>("");
   const [observations, setObservations] = useState<ObservationItem[]>([]);
   const [experiments, setExperiments] = useState<ExperimentItem[]>([]);
@@ -88,6 +89,11 @@ export default function App() {
       .healthDependencies()
       .then((d) => setDeps(d))
       .catch(() => setDeps(null));
+
+    fetch("/demo_study_summary.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setDemoSummary(d))
+      .catch(() => setDemoSummary(null));
 
     if (!token) return;
 
@@ -562,19 +568,50 @@ export default function App() {
 
         {page === "demo" && (
           <section aria-labelledby="demo-heading">
-            <h1 id="demo-heading">Synthetic Demonstration Mode</h1>
+            <h1 id="demo-heading">Synthetic Demonstration Mode & Presentation Summary</h1>
             <div className="card">
               <p>
-                <strong>Provenance:</strong> <code>SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE</code>
+                <strong>Provenance:</strong>{" "}
+                <code>{demoSummary?.provenance ?? "SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE"}</code>
               </p>
               <p>
-                Generate isolated illustrative study artifacts under <code>results/demo_study/</code> using{" "}
-                <code>python scripts/generate_demo_study.py --seed 42 --scenarios 20</code>.
+                Loaded from <code>results/demo_study/summary.json</code> (
+                {demoSummary?.scenario_count ?? 20} planted demo scenarios, {demoSummary?.control_count ?? 12} controls, seeds{" "}
+                {(demoSummary?.trial_seeds ?? [42, 101, 202, 303, 404]).join(", ")}).
               </p>
-              <p>
-                Demo outputs are strictly separated from <code>real_bloghub</code> and <code>final_comparison</code>{" "}
-                experiments and must never be reported as empirical dissertation results.
-              </p>
+              {demoSummary?.metrics && (
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Participant</th>
+                      <th>TP</th>
+                      <th>FP</th>
+                      <th>FN</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["Human (simulated)", demoSummary.metrics.manual],
+                      ["VulnForest", demoSummary.metrics.vuln_forest],
+                      ["VulnNeural", demoSummary.metrics.vuln_neural],
+                      ["VulnReason", demoSummary.metrics.vuln_reason],
+                    ].map(([label, m]) => (
+                      <tr key={String(label)}>
+                        <td>{String(label)}</td>
+                        <td>{m?.tp}</td>
+                        <td>{m?.fp}</td>
+                        <td>{m?.fn}</td>
+                        <td>{m?.precision}</td>
+                        <td>{m?.recall}</td>
+                        <td>{m?.f1}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
             </div>
           </section>
         )}
