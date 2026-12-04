@@ -76,8 +76,15 @@ def test_vuln_reason_error_taxonomy() -> None:
     assert stats_js.error_taxonomy["invalid_json"] == 1
 
 
-def test_real_bloghub_mode_rejects_synthetic_data(tmp_path: Path) -> None:
+def test_real_bloghub_mode_rejects_synthetic_data(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import aipt.experiment_runner as er
     from aipt.schemas import EvidenceType, Observation
+
+    monkeypatch.setattr(
+        er,
+        "prepare_lab_manifests",
+        lambda *_a, **_kw: {"lab_manifest": {"runtime_containment_verified": True, "containment_ok": True}},
+    )
 
     txt = "BlogHub synthetic test observation."
     obs_file = tmp_path / "bh_syn.json"

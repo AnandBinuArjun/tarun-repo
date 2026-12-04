@@ -1,0 +1,62 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "experiment_id": "demo-exp-seed-42",
+  "generator_version": "1.0.0",
+  "random_seed": 42,
+  "scenario_count": 20,
+  "simulated_timings_seconds": {
+    "manual_active_seconds": 1392.65,
+    "vuln_forest_inference_seconds": 0.103,
+    "vuln_neural_inference_seconds": 0.3744,
+    "vuln_reason_inference_seconds": 25.74
+  },
+  "metrics": {
+    "manual": {
+      "total_candidates": 17,
+      "tp": 16,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.9412,
+      "recall": 0.8,
+      "f1": 0.8649,
+      "coverage": 0.8
+    },
+    "vuln_forest": {
+      "total_candidates": 19,
+      "tp": 17,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.8947,
+      "recall": 0.85,
+      "f1": 0.8718,
+      "coverage": 0.85
+    },
+    "vuln_neural": {
+      "total_candidates": 17,
+      "tp": 15,
+      "fp": 2,
+      "fn": 5,
+      "precision": 0.8824,
+      "recall": 0.75,
+      "f1": 0.8108,
+      "coverage": 0.75
+    },
+    "vuln_reason": {
+      "total_candidates": 16,
+      "tp": 15,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.9375,
+      "recall": 0.75,
+      "f1": 0.8333,
+      "coverage": 0.75
+    }
+  },
+  "rq2_additional_confirmed": {
+    "VulnForest": 3,
+    "VulnNeural": 2,
+    "VulnReason": 3
+  },
+  "rq3_simulated_review_seconds": 2563.91,
+  "is_synthetic": true
+}

@@ -10,6 +10,8 @@ import {
   RunMetricsSummary,
 } from "./api/client";
 
+type ExecutionMode = "synthetic_smoke" | "synthetic_demo" | "real_bloghub" | "final_comparison";
+
 type PageKey =
   | "overview"
   | "lab"
@@ -23,7 +25,8 @@ type PageKey =
   | "rq2"
   | "rq3"
   | "stats"
-  | "export";
+  | "export"
+  | "demo";
 
 const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: "overview", label: "Overview" },
@@ -39,10 +42,12 @@ const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: "rq3", label: "RQ3 Limitations" },
   { key: "stats", label: "Statistical Analysis" },
   { key: "export", label: "Export & Audit" },
+  { key: "demo", label: "Demo Mode" },
 ];
 
 export default function App() {
   const [page, setPage] = useState<PageKey>("overview");
+  const [executionMode, setExecutionMode] = useState<ExecutionMode>("synthetic_smoke");
   const [token, setToken] = useState<string>("");
   const [observations, setObservations] = useState<ObservationItem[]>([]);
   const [experiments, setExperiments] = useState<ExperimentItem[]>([]);
@@ -196,6 +201,20 @@ export default function App() {
           aria-label="Role Bearer Token"
           style={{ marginBottom: "0.75rem" }}
         />
+        <label htmlFor="exec-mode" style={{ fontSize: "0.75rem", color: "var(--muted)" }}>
+          Execution Mode
+        </label>
+        <select
+          id="exec-mode"
+          value={executionMode}
+          onChange={(e) => setExecutionMode(e.target.value as ExecutionMode)}
+          style={{ marginBottom: "0.75rem", width: "100%" }}
+        >
+          <option value="synthetic_smoke">synthetic_smoke</option>
+          <option value="synthetic_demo">synthetic_demo</option>
+          <option value="real_bloghub">real_bloghub</option>
+          <option value="final_comparison">final_comparison</option>
+        </select>
         {NAV_ITEMS.map((item) => (
           <button
             key={item.key}
@@ -213,6 +232,13 @@ export default function App() {
           <div className="card" role="status" style={{ borderColor: "var(--accent)" }}>
             <strong>Authentication Required:</strong> Paste your role Bearer token from <code>.env</code> in the sidebar
             to load observations, models, experiments, and blinded reviews.
+          </div>
+        )}
+
+        {(executionMode === "synthetic_demo" || page === "demo") && (
+          <div className="card" role="status" style={{ borderColor: "var(--warn)", backgroundColor: "rgba(245, 158, 11, 0.12)" }}>
+            <span className="badge badge-synthetic">SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE</span>{" "}
+            <span>Demo Mode active. Illustrative outputs are strictly isolated from real BlogHub experiments.</span>
           </div>
         )}
 
@@ -529,7 +555,26 @@ export default function App() {
           <section>
             <h1>Manual Baseline</h1>
             <div className="empty-state">
-              Manual baseline submissions are ingested via `aipt manual-import` per docs/ASSESSOR_PROTOCOL.md.
+              Manual baseline submissions are ingested via <code>/manual/sessions</code> or <code>aipt manual-import</code> per docs/ASSESSOR_PROTOCOL.md.
+            </div>
+          </section>
+        )}
+
+        {page === "demo" && (
+          <section aria-labelledby="demo-heading">
+            <h1 id="demo-heading">Synthetic Demonstration Mode</h1>
+            <div className="card">
+              <p>
+                <strong>Provenance:</strong> <code>SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE</code>
+              </p>
+              <p>
+                Generate isolated illustrative study artifacts under <code>results/demo_study/</code> using{" "}
+                <code>python scripts/generate_demo_study.py --seed 42 --scenarios 20</code>.
+              </p>
+              <p>
+                Demo outputs are strictly separated from <code>real_bloghub</code> and <code>final_comparison</code>{" "}
+                experiments and must never be reported as empirical dissertation results.
+              </p>
             </div>
           </section>
         )}

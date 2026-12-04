@@ -1,0 +1,6 @@
+Watermark,SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE,Seed,42
+Model,TP,FP,FN,Precision,Recall,F1
+Manual (simulated-assessor-01),16,1,4,0.9412,0.8,0.8649
+VulnForest,17,2,3,0.8947,0.85,0.8718
+VulnNeural,15,2,5,0.8824,0.75,0.8108
+VulnReason,15,1,5,0.9375,0.75,0.8333

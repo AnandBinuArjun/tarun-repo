@@ -1,0 +1,23 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "generator_version": "1.0.0",
+  "random_seed": 42,
+  "created_utc": "2026-12-04T11:43:00.039782+00:00",
+  "synthetic_scenario_count": 20,
+  "parameters": {
+    "manual_sensitivity": 0.65,
+    "forest_sensitivity": 0.75,
+    "neural_sensitivity": 0.7,
+    "reason_sensitivity": 0.8
+  },
+  "artifact_hashes": {
+    "charts/demo_f1_comparison.png": "1c2fc8b443cd5b426c9ad7709a0167d48e0880d149603e5ca9df725e3e2cdc4d",
+    "demo_results.xlsx": "a3c039f5fc83200fe05aaee999d20a3cdc72a8551fd7d8238dc584dd42e96adf",
+    "DEMO_STUDY_REPORT.md": "37bc208aa30e54719240d841b05751bcfd366efcb1390a63198ee9e8070beade",
+    "DEMO_STUDY_REPORT.pdf": "7f3529802893cca6596808ed95fd948bace7232e856dc70e3e4e68fa68101276",
+    "findings.json": "0d59dbc923eb06b90984b8bdb2f7132b74aaf45180285664892996eaa8a0628a",
+    "reviews.json": "698d9c2c8155f8e076d1b429a5d0cbb4ad1246d40e06d7eef6467d2e59cb23e5",
+    "summary.csv": "4571092f55635dc7fa065d85e2f1ab20e2f334c7418b62f3af4ecf1a375ed7d7",
+    "summary.json": "612d2eea7af43c7d031b6ec40de11d91952d77508d8a7ae4ec14044d20e02253"
+  }
+}
