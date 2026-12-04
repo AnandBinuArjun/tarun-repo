@@ -1,0 +1,5 @@
+{
+  "status": "SYNTHETIC_SMOKE_ONLY",
+  "real_bloghub_observations": 0,
+  "synthetic_smoke_fixtures": "data/fixtures/synthetic_observations.json"
+}

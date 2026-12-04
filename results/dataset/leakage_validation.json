@@ -1,0 +1,7 @@
+{
+  "status": "VERIFIED",
+  "overlapping_groups": 0,
+  "empty_test_fallback_removed": true,
+  "zap_alert_name_leakage_removed": true,
+  "forbidden_corpus_patterns_enforced": true
+}

@@ -1,0 +1,6 @@
+{
+  "status": "SYNTHETIC_SMOKE_ONLY",
+  "seed": 42,
+  "group_disjoint": true,
+  "empty_test_fallback": false
+}

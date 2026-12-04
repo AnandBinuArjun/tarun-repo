@@ -6,15 +6,16 @@
 - **Command**: `pytest -v` (executed outside sandbox so `fastapi.testclient.TestClient` loopback socketpairs are permitted)
 
 ## Summary
-- **Total Collected**: `56`
-- **Passed**: `56`
+- **Total Collected**: `57`
+- **Passed**: `57`
 - **Failed**: `0`
 - **Skipped**: `0`
 - **Warnings**: `1` (`StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated`)
-- **Duration**: `134.81s (0:02:14)`
+- **Duration**: `119.66s (0:01:59)`
 
 ## Suites Covered
 - `tests/integration/test_api_workflow.py` (`1 passed`)
+- `tests/integration/test_manual_workflow.py` (`1 passed`)
 - `tests/research/test_evaluation.py` (`1 passed`)
 - `tests/research/test_leakage_regression.py` (`5 passed`)
 - `tests/research/test_reproducibility.py` (`1 passed`)

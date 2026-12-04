@@ -1,0 +1,6 @@
+{
+  "status": "RUNTIME_NOT_AVAILABLE",
+  "docker_available": false,
+  "containers": [],
+  "note": "docker CLI is not installed on this Windows host"
+}
