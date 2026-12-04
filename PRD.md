@@ -1,11 +1,31 @@
-# Product requirements (BlogHub-Only)
-## Goal
-Answer RQ1 performance/reliability, RQ2 verified additional vulnerabilities, RQ3 limitations and human verification using BlogHub (`127.0.0.1:5001`) as the sole authorised target. Primary scope is evidence-based vulnerability identification, not autonomous exploitation.
-## Requirements
-- FR1 Import and hash sanitised lab observations; reject malformed input.
-- FR2 Train two supervised models and configure one local RAG model; register versions and splits.
-- FR3 Record independent manual baseline and blinded verification.
-- FR4 Run matched experiments, preserve raw predictions, deduplicate and export metrics.
-- FR5 Provide CLI and optional dashboard with explicit missing-data states.
-## Acceptance
-A clean installation can process synthetic fixtures through import, training, inference, review and export. Real results require actual labelled laboratory data. No external target access. Prioritise scientific validity over UI polish.
+# Product Requirements Document (PRD)
+
+## Table of Contents
+
+- [1. Product Vision & Problem Statement](#1-product-vision-&-problem-statement)
+- [2. Research Objectives & User Roles](#2-research-objectives-&-user-roles)
+- [3. Functional & Non-Functional Requirements](#3-functional-&-non-functional-requirements)
+- [4. Acceptance Criteria & Constraints](#4-acceptance-criteria-&-constraints)
+
+## 1. Product Vision & Problem Statement
+
+Deliver a reproducible, leakage-free research platform comparing manual penetration testing against three local AI paradigms on a single controlled vulnerable web application (BlogHub).
+
+## 2. Research Objectives & User Roles
+
+Roles enforced by `backend/auth.py`: `analyst` (evidence import & model runs), `reviewer` (blinded finding verification), `evaluator` (ground-truth vault & final evaluation).
+
+## 3. Functional & Non-Functional Requirements
+
+- 4 execution modes (`synthetic_smoke`, `synthetic_demo`, `real_bloghub`, `final_comparison`).
+- Fail-closed runtime containment gate (`runtime_containment_verified == true`).
+- Strict `SYNTHETIC_DEMO` vs `REAL_BLOGHUB_EXPERIMENT` separation.
+
+## 4. Acceptance Criteria & Constraints
+
+All automated unit, integration, security, leakage, and deliverable validation tests must pass; simulated results must never masquerade as empirical BlogHub evidence.
+
+## Related Documentation
+
+- `ARCHITECTURE.md`
+- `SECURITY.md`

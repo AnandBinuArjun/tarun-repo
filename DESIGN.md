@@ -1,2 +1,24 @@
-# Dashboard design
-Dark neutral research UI, background #10151D, surfaces #1B2430, accent #38BDF8; ensure WCAG AA contrast. Sidebar: Overview, Dataset, Models, Experiments, Manual baseline, Findings, Review, RQ1, RQ2, RQ3, Export. Overview shows real run counts only. Model page displays version, split hash, training curves and resource usage. Review page displays evidence and anonymised candidate, with accept/reject/unknown and mandatory rationale. Charts show denominators, uncertainty and missing data. Keyboard navigation, accessible labels, no colour-only status. Synthetic fixtures clearly marked.
+# UI & Dashboard Design Specification
+
+## Table of Contents
+
+- [1. Design Principles & Palette](#1-design-principles-&-palette)
+- [2. Dashboard Views & Demo Mode](#2-dashboard-views-&-demo-mode)
+- [3. Accessibility & Responsiveness](#3-accessibility-&-responsiveness)
+
+## 1. Design Principles & Palette
+
+Dark academic cybersecurity theme defined in `frontend/src/index.css` using high-contrast navy (`#0b1120`), slate (`#1e293b`), purple (`#a855f7`), sky (`#38bdf8`), and crisp white (`#f8fafc`) surfaces.
+
+## 2. Dashboard Views & Demo Mode
+
+`frontend/src/App.tsx` provides 14 views including Lab Control, Evidence, Model Registry, Manual Baseline, Human Review, RQ1–RQ3, and an explicit **Demo Mode** displaying a persistent `SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE` banner.
+
+## 3. Accessibility & Responsiveness
+
+Semantic `<aside>`, `<main>`, `<section>`, `aria-labelledby`, `role="status"`, and `role="alert"` landmarks ensure screen-reader clarity and responsive layout.
+
+## Related Documentation
+
+- `frontend/src/App.tsx`
+- `frontend/src/index.css`

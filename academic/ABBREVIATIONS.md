@@ -1,0 +1,3 @@
+# List of Abbreviations
+
+AIPT-RF, CWE, CVE, CVSS, FAISS, LLM, MLP, OWASP, PTES, RAG, RBAC, RF, RQ, WSTG.
