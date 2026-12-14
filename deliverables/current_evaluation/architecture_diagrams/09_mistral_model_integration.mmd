@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Prompt + RAG"]
+    N1["Ollama Adapter (mistral.py)"]
+    N0 --> N1
+    N2["mistral:7b (Q4_K_M)"]
+    N1 --> N2
+    N3["JSON Schema Validator"]
+    N2 --> N3
+    N4["Canonical Finding"]
+    N3 --> N4

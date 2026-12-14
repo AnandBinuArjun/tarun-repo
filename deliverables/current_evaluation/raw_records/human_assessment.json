@@ -1,0 +1,51 @@
+{
+  "metrics": {
+    "tp": 15,
+    "fp": 1,
+    "fn": 5,
+    "tn": 11,
+    "precision": 0.9375,
+    "recall": 0.75,
+    "f1": 0.8333,
+    "accuracy": 0.8125,
+    "specificity": 0.9167,
+    "coverage": 0.75,
+    "fpr": 0.0833,
+    "fnr": 0.25,
+    "fdr": 0.0625,
+    "abstentions": 0,
+    "abstention_rate": 0.0
+  },
+  "phases": {
+    "planning_and_scoping": 180.0,
+    "reconnaissance": 240.0,
+    "application_mapping": 300.0,
+    "evidence_collection": 360.0,
+    "evidence_preprocessing": 120.0,
+    "vulnerability_identification": 660.0,
+    "vulnerability_validation": 270.0,
+    "risk_classification": 90.0,
+    "report_generation": 180.0
+  },
+  "total_seconds": 2400.0,
+  "tp_ids": [
+    "V-01",
+    "V-02",
+    "V-03",
+    "V-04",
+    "V-06",
+    "V-07",
+    "V-09",
+    "V-10",
+    "V-11",
+    "V-13",
+    "V-14",
+    "V-15",
+    "V-16",
+    "V-17",
+    "V-18"
+  ],
+  "fp_ids": [
+    "C-08"
+  ]
+}

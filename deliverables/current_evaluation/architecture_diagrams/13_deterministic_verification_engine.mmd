@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Raw LLM Finding"]
+    N1["Schema & Scope Rules"]
+    N0 --> N1
+    N2["Evidence & Citation Check"]
+    N1 --> N2
+    N3["Dedup & CWE Consistency"]
+    N2 --> N3
+    N4["SUPPORTED / INCONCLUSIVE / REJ"]
+    N3 --> N4

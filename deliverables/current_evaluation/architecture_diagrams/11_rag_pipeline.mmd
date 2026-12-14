@@ -1,0 +1,10 @@
+flowchart LR
+    N0["CWE/OWASP Public Corpus"]
+    N1["Isolation Guard (No BlogHub Src)"]
+    N0 --> N1
+    N2["Text Chunker (800/120 chars)"]
+    N1 --> N2
+    N3["Top-K Retrieval"]
+    N2 --> N3
+    N4["Untrusted Ref Delimiter Wrap"]
+    N3 --> N4

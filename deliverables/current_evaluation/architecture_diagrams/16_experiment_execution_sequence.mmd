@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Preflight & Lock"]
+    N1["Baseline Run"]
+    N0 --> N1
+    N2["3 LLMs × 5 Seeds (RAG On/Off)"]
+    N1 --> N2
+    N3["Deterministic Verification"]
+    N2 --> N3
+    N4["Adjudication & Metrics"]
+    N3 --> N4

@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Runner Orchestrator (Sequential)"]
+    N1["Loopback Check (127.0.0.1:11434)"]
+    N0 --> N1
+    N2["Model Load/Unload"]
+    N1 --> N2
+    N3["Eval & Token Generation"]
+    N2 --> N3
+    N4["Metrics & Digest Logger"]
+    N3 --> N4

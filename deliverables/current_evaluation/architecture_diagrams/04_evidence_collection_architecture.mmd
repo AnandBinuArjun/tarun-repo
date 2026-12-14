@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Approved Routes"]
+    N1["Operator Capture"]
+    N0 --> N1
+    N2["Header/Body Sanitiser"]
+    N1 --> N2
+    N3["SHA-256 Digest & Metadata"]
+    N2 --> N3
+    N4["Restricted Raw Store"]
+    N3 --> N4

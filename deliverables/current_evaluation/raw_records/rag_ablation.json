@@ -1,0 +1,1604 @@
+{
+  "qwen": {
+    "on": {
+      "tp": {
+        "mean": 17.8,
+        "median": 18.0,
+        "std": 0.4472,
+        "min": 17.0,
+        "max": 18.0,
+        "iqr": 0.0
+      },
+      "fp": {
+        "mean": 1.8,
+        "median": 2.0,
+        "std": 0.4472,
+        "min": 1.0,
+        "max": 2.0,
+        "iqr": 0.0
+      },
+      "fn": {
+        "mean": 2.2,
+        "median": 2.0,
+        "std": 0.4472,
+        "min": 2.0,
+        "max": 3.0,
+        "iqr": 0.0
+      },
+      "tn": {
+        "mean": 10.2,
+        "median": 10.0,
+        "std": 0.4472,
+        "min": 10.0,
+        "max": 11.0,
+        "iqr": 0.0
+      },
+      "precision": {
+        "mean": 0.9084,
+        "median": 0.9,
+        "std": 0.0219,
+        "min": 0.8947,
+        "max": 0.9474,
+        "iqr": 0.0
+      },
+      "recall": {
+        "mean": 0.89,
+        "median": 0.9,
+        "std": 0.0224,
+        "min": 0.85,
+        "max": 0.9,
+        "iqr": 0.0
+      },
+      "f1": {
+        "mean": 0.899,
+        "median": 0.9,
+        "std": 0.0182,
+        "min": 0.8718,
+        "max": 0.9231,
+        "iqr": 0.0
+      },
+      "accuracy": {
+        "mean": 0.875,
+        "median": 0.875,
+        "std": 0.0221,
+        "min": 0.8438,
+        "max": 0.9062,
+        "iqr": 0.0
+      },
+      "specificity": {
+        "mean": 0.85,
+        "median": 0.8333,
+        "std": 0.0373,
+        "min": 0.8333,
+        "max": 0.9167,
+        "iqr": 0.0
+      },
+      "coverage": {
+        "mean": 0.89,
+        "median": 0.9,
+        "std": 0.0224,
+        "min": 0.85,
+        "max": 0.9,
+        "iqr": 0.0
+      },
+      "abstention_rate": {
+        "mean": 0.0312,
+        "median": 0.0312,
+        "std": 0.0,
+        "min": 0.0312,
+        "max": 0.0312,
+        "iqr": 0.0
+      },
+      "loading_seconds": {
+        "mean": 4.8488,
+        "median": 4.857,
+        "std": 0.1091,
+        "min": 4.733,
+        "max": 4.964,
+        "iqr": 0.204
+      },
+      "rag_retrieval_seconds": {
+        "mean": 0.4556,
+        "median": 0.461,
+        "std": 0.0282,
+        "min": 0.408,
+        "max": 0.483,
+        "iqr": 0.006
+      },
+      "prompt_construction_seconds": {
+        "mean": 0.3466,
+        "median": 0.344,
+        "std": 0.0188,
+        "min": 0.327,
+        "max": 0.373,
+        "iqr": 0.025
+      },
+      "prompt_eval_seconds": {
+        "mean": 6.4004,
+        "median": 6.39,
+        "std": 0.2007,
+        "min": 6.18,
+        "max": 6.634,
+        "iqr": 0.34
+      },
+      "token_generation_seconds": {
+        "mean": 16.525,
+        "median": 16.553,
+        "std": 0.4757,
+        "min": 15.747,
+        "max": 16.931,
+        "iqr": 0.388
+      },
+      "inference_seconds": {
+        "mean": 23.272,
+        "median": 23.22,
+        "std": 0.4176,
+        "min": 22.725,
+        "max": 23.832,
+        "iqr": 0.403
+      },
+      "deterministic_verification_seconds": {
+        "mean": 0.0692,
+        "median": 0.07,
+        "std": 0.0055,
+        "min": 0.063,
+        "max": 0.075,
+        "iqr": 0.01
+      },
+      "human_verification_seconds": {
+        "mean": 669.5,
+        "median": 682.5,
+        "std": 17.801,
+        "min": 650.0,
+        "max": 682.5,
+        "iqr": 32.5
+      },
+      "total_seconds": {
+        "mean": 776.144,
+        "median": 789.09,
+        "std": 18.072,
+        "min": 756.0,
+        "max": 789.6,
+        "iqr": 32.63
+      },
+      "time_saving_pct": {
+        "mean": 67.66,
+        "median": 67.12,
+        "std": 0.7532,
+        "min": 67.1,
+        "max": 68.5,
+        "iqr": 1.36
+      },
+      "cpu_avg_pct": {
+        "mean": 87.046,
+        "median": 87.14,
+        "std": 0.9176,
+        "min": 85.66,
+        "max": 87.87,
+        "iqr": 1.14
+      },
+      "cpu_peak_pct": {
+        "mean": 96.616,
+        "median": 96.91,
+        "std": 0.7873,
+        "min": 95.63,
+        "max": 97.32,
+        "iqr": 1.36
+      },
+      "peak_ram_mb": {
+        "mean": 5193.696,
+        "median": 5198.59,
+        "std": 38.6185,
+        "min": 5155.99,
+        "max": 5251.61,
+        "iqr": 41.25
+      },
+      "prompt_tokens": {
+        "mean": 2671.6,
+        "median": 2676.0,
+        "std": 26.5387,
+        "min": 2628.0,
+        "max": 2700.0,
+        "iqr": 8.0
+      },
+      "generated_tokens": {
+        "mean": 684.8,
+        "median": 690.0,
+        "std": 20.8255,
+        "min": 660.0,
+        "max": 705.0,
+        "iqr": 37.0
+      },
+      "tokens_per_second": {
+        "mean": 41.486,
+        "median": 40.85,
+        "std": 2.2195,
+        "min": 38.98,
+        "max": 44.77,
+        "iqr": 2.11
+      },
+      "raw_candidates": {
+        "mean": 21.6,
+        "median": 22.0,
+        "std": 0.5477,
+        "min": 21.0,
+        "max": 22.0,
+        "iqr": 1.0
+      },
+      "supported": {
+        "mean": 18.8,
+        "median": 19.0,
+        "std": 0.4472,
+        "min": 18.0,
+        "max": 19.0,
+        "iqr": 0.0
+      },
+      "inconclusive": {
+        "mean": 1.8,
+        "median": 2.0,
+        "std": 0.4472,
+        "min": 1.0,
+        "max": 2.0,
+        "iqr": 0.0
+      },
+      "rejected": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "iqr": 0.0
+      },
+      "unsupported_claims": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "iqr": 0.0
+      },
+      "invalid_citations": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "iqr": 0.0
+      }
+    },
+    "off": {
+      "tp": {
+        "mean": 14.4,
+        "median": 14.0,
+        "std": 0.5477,
+        "min": 14.0,
+        "max": 15.0,
+        "iqr": 1.0
+      },
+      "fp": {
+        "mean": 2.8,
+        "median": 3.0,
+        "std": 0.4472,
+        "min": 2.0,
+        "max": 3.0,
+        "iqr": 0.0
+      },
+      "fn": {
+        "mean": 5.6,
+        "median": 6.0,
+        "std": 0.5477,
+        "min": 5.0,
+        "max": 6.0,
+        "iqr": 1.0
+      },
+      "tn": {
+        "mean": 9.2,
+        "median": 9.0,
+        "std": 0.4472,
+        "min": 9.0,
+        "max": 10.0,
+        "iqr": 0.0
+      },
+      "precision": {
+        "mean": 0.8372,
+        "median": 0.8235,
+        "std": 0.0256,
+        "min": 0.8235,
+        "max": 0.8824,
+        "iqr": 0.0098
+      },
+      "recall": {
+        "mean": 0.72,
+        "median": 0.7,
+        "std": 0.0274,
+        "min": 0.7,
+        "max": 0.75,
+        "iqr": 0.05
+      },
+      "f1": {
+        "mean": 0.7741,
+        "median": 0.7567,
+        "std": 0.025,
+        "min": 0.7567,
+        "max": 0.8108,
+        "iqr": 0.0328
+      },
+      "accuracy": {
+        "mean": 0.7375,
+        "median": 0.7188,
+        "std": 0.0279,
+        "min": 0.7188,
+        "max": 0.7812,
+        "iqr": 0.0312
+      },
+      "specificity": {
+        "mean": 0.7667,
+        "median": 0.75,
+        "std": 0.0373,
+        "min": 0.75,
+        "max": 0.8333,
+        "iqr": 0.0
+      },
+      "coverage": {
+        "mean": 0.72,
+        "median": 0.7,
+        "std": 0.0274,
+        "min": 0.7,
+        "max": 0.75,
+        "iqr": 0.05
+      },
+      "abstention_rate": {
+        "mean": 0.075,
+        "median": 0.0625,
+        "std": 0.0171,
+        "min": 0.0625,
+        "max": 0.0938,
+        "iqr": 0.0313
+      },
+      "loading_seconds": {
+        "mean": 4.9068,
+        "median": 4.891,
+        "std": 0.0366,
+        "min": 4.88,
+        "max": 4.968,
+        "iqr": 0.031
+      },
+      "rag_retrieval_seconds": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "iqr": 0.0
+      },
+      "prompt_construction_seconds": {
+        "mean": 0.353,
+        "median": 0.353,
+        "std": 0.0132,
+        "min": 0.338,
+        "max": 0.373,
+        "iqr": 0.011
+      },
+      "prompt_eval_seconds": {
+        "mean": 5.6622,
+        "median": 5.736,
+        "std": 0.2103,
+        "min": 5.412,
+        "max": 5.857,
+        "iqr": 0.376
+      },
+      "token_generation_seconds": {
+        "mean": 14.4734,
+        "median": 14.226,
+        "std": 0.4575,
+        "min": 14.04,
+        "max": 15.038,
+        "iqr": 0.725
+      },
+      "inference_seconds": {
+        "mean": 20.4886,
+        "median": 20.405,
+        "std": 0.4885,
+        "min": 19.797,
+        "max": 21.13,
+        "iqr": 0.313
+      },
+      "deterministic_verification_seconds": {
+        "mean": 0.0684,
+        "median": 0.069,
+        "std": 0.007,
+        "min": 0.06,
+        "max": 0.077,
+        "iqr": 0.01
+      },
+      "human_verification_seconds": {
+        "mean": 698.88,
+        "median": 691.6,
+        "std": 16.2786,
+        "min": 691.6,
+        "max": 728.0,
+        "iqr": 0.0
+      },
+      "total_seconds": {
+        "mean": 802.344,
+        "median": 795.26,
+        "std": 16.2269,
+        "min": 794.43,
+        "max": 831.36,
+        "iqr": 0.71
+      },
+      "time_saving_pct": {
+        "mean": 66.57,
+        "median": 66.86,
+        "std": 0.6767,
+        "min": 65.36,
+        "max": 66.9,
+        "iqr": 0.03
+      },
+      "cpu_avg_pct": {
+        "mean": 86.442,
+        "median": 86.77,
+        "std": 1.373,
+        "min": 84.83,
+        "max": 87.87,
+        "iqr": 2.36
+      },
+      "cpu_peak_pct": {
+        "mean": 96.286,
+        "median": 96.2,
+        "std": 0.6268,
+        "min": 95.65,
+        "max": 97.0,
+        "iqr": 1.14
+      },
+      "peak_ram_mb": {
+        "mean": 4786.796,
+        "median": 4800.69,
+        "std": 30.4359,
+        "min": 4741.52,
+        "max": 4813.34,
+        "iqr": 38.63
+      },
+      "prompt_tokens": {
+        "mean": 1633.8,
+        "median": 1628.0,
+        "std": 44.1497,
+        "min": 1588.0,
+        "max": 1703.0,
+        "iqr": 38.0
+      },
+      "generated_tokens": {
+        "mean": 620.8,
+        "median": 614.0,
+        "std": 13.1034,
+        "min": 609.0,
+        "max": 636.0,
+        "iqr": 23.0
+      },
+      "tokens_per_second": {
+        "mean": 42.924,
+        "median": 43.33,
+        "std": 1.5129,
+        "min": 40.5,
+        "max": 44.57,
+        "iqr": 0.82
+      },
+      "raw_candidates": {
+        "mean": 21.2,
+        "median": 21.0,
+        "std": 0.4472,
+        "min": 21.0,
+        "max": 22.0,
+        "iqr": 0.0
+      },
+      "supported": {
+        "mean": 14.4,
+        "median": 14.0,
+        "std": 0.5477,
+        "min": 14.0,
+        "max": 15.0,
+        "iqr": 1.0
+      },
+      "inconclusive": {
+        "mean": 4.8,
+        "median": 5.0,
+        "std": 0.4472,
+        "min": 4.0,
+        "max": 5.0,
+        "iqr": 0.0
+      },
+      "rejected": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0,
+        "iqr": 0.0
+      },
+      "unsupported_claims": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0,
+        "iqr": 0.0
+      },
+      "invalid_citations": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0,
+        "iqr": 0.0
+      }
+    }
+  },
+  "llama": {
+    "on": {
+      "tp": {
+        "mean": 16.8,
+        "median": 17.0,
+        "std": 0.4472,
+        "min": 16.0,
+        "max": 17.0,
+        "iqr": 0.0
+      },
+      "fp": {
+        "mean": 2.4,
+        "median": 2.0,
+        "std": 0.5477,
+        "min": 2.0,
+        "max": 3.0,
+        "iqr": 1.0
+      },
+      "fn": {
+        "mean": 3.2,
+        "median": 3.0,
+        "std": 0.4472,
+        "min": 3.0,
+        "max": 4.0,
+        "iqr": 0.0
+      },
+      "tn": {
+        "mean": 9.6,
+        "median": 10.0,
+        "std": 0.5477,
+        "min": 9.0,
+        "max": 10.0,
+        "iqr": 1.0
+      },
+      "precision": {
+        "mean": 0.8757,
+        "median": 0.8889,
+        "std": 0.0235,
+        "min": 0.85,
+        "max": 0.8947,
+        "iqr": 0.0447
+      },
+      "recall": {
+        "mean": 0.84,
+        "median": 0.85,
+        "std": 0.0224,
+        "min": 0.8,
+        "max": 0.85,
+        "iqr": 0.0
+      },
+      "f1": {
+        "mean": 0.8571,
+        "median": 0.85,
+        "std": 0.0138,
+        "min": 0.8421,
+        "max": 0.8718,
+        "iqr": 0.0218
+      },
+      "accuracy": {
+        "mean": 0.825,
+        "median": 0.8125,
+        "std": 0.0171,
+        "min": 0.8125,
+        "max": 0.8438,
+        "iqr": 0.0313
+      },
+      "specificity": {
+        "mean": 0.8,
+        "median": 0.8333,
+        "std": 0.0456,
+        "min": 0.75,
+        "max": 0.8333,
+        "iqr": 0.0833
+      },
+      "coverage": {
+        "mean": 0.84,
+        "median": 0.85,
+        "std": 0.0224,
+        "min": 0.8,
+        "max": 0.85,
+        "iqr": 0.0
+      },
+      "abstention_rate": {
+        "mean": 0.0375,
+        "median": 0.0312,
+        "std": 0.014,
+        "min": 0.0312,
+        "max": 0.0625,
+        "iqr": 0.0
+      },
+      "loading_seconds": {
+        "mean": 6.1676,
+        "median": 6.158,
+        "std": 0.1472,
+        "min": 6.026,
+        "max": 6.381,
+        "iqr": 0.195
+      },
+      "rag_retrieval_seconds": {
+        "mean": 0.4064,
+        "median": 0.397,
+        "std": 0.0241,
+        "min": 0.387,
+        "max": 0.445,
+        "iqr": 0.025
+      },
+      "prompt_construction_seconds": {
+        "mean": 0.3412,
+        "median": 0.349,
+        "std": 0.0224,
+        "min": 0.315,
+        "max": 0.368,
+        "iqr": 0.032
+      },
+      "prompt_eval_seconds": {
+        "mean": 7.9676,
+        "median": 7.915,
+        "std": 0.1469,
+        "min": 7.825,
+        "max": 8.191,
+        "iqr": 0.161
+      },
+      "token_generation_seconds": {
+        "mean": 19.9126,
+        "median": 19.835,
+        "std": 0.2847,
+        "min": 19.702,
+        "max": 20.411,
+        "iqr": 0.081
+      },
+      "inference_seconds": {
+        "mean": 28.2214,
+        "median": 28.099,
+        "std": 0.4032,
+        "min": 27.88,
+        "max": 28.917,
+        "iqr": 0.127
+      },
+      "deterministic_verification_seconds": {
+        "mean": 0.056,
+        "median": 0.053,
+        "std": 0.0066,
+        "min": 0.05,
+        "max": 0.067,
+        "iqr": 0.004
+      },
+      "human_verification_seconds": {
+        "mean": 707.0,
+        "median": 700.0,
+        "std": 29.2831,
+        "min": 665.0,
+        "max": 735.0,
+        "iqr": 35.0
+      },
+      "total_seconds": {
+        "mean": 819.852,
+        "median": 813.39,
+        "std": 29.329,
+        "min": 777.55,
+        "max": 847.84,
+        "iqr": 34.94
+      },
+      "time_saving_pct": {
+        "mean": 65.838,
+        "median": 66.11,
+        "std": 1.2216,
+        "min": 64.67,
+        "max": 67.6,
+        "iqr": 1.45
+      },
+      "cpu_avg_pct": {
+        "mean": 87.514,
+        "median": 87.27,
+        "std": 1.4282,
+        "min": 85.98,
+        "max": 89.68,
+        "iqr": 1.4
+      },
+      "cpu_peak_pct": {
+        "mean": 97.976,
+        "median": 97.99,
+        "std": 0.4708,
+        "min": 97.23,
+        "max": 98.49,
+        "iqr": 0.29
+      },
+      "peak_ram_mb": {
+        "mean": 5768.058,
+        "median": 5746.17,
+        "std": 61.8829,
+        "min": 5716.0,
+        "max": 5862.98,
+        "iqr": 76.14
+      },
+      "prompt_tokens": {
+        "mean": 2661.4,
+        "median": 2655.0,
+        "std": 33.0651,
+        "min": 2628.0,
+        "max": 2702.0,
+        "iqr": 56.0
+      },
+      "generated_tokens": {
+        "mean": 687.4,
+        "median": 679.0,
+        "std": 13.3716,
+        "min": 676.0,
+        "max": 702.0,
+        "iqr": 24.0
+      },
+      "tokens_per_second": {
+        "mean": 34.528,
+        "median": 34.41,
+        "std": 0.9753,
+        "min": 33.12,
+        "max": 35.51,
+        "iqr": 1.18
+      },
+      "raw_candidates": {
+        "mean": 21.2,
+        "median": 21.0,
+        "std": 0.8367,
+        "min": 20.0,
+        "max": 22.0,
+        "iqr": 1.0
+      },
+      "supported": {
+        "mean": 17.8,
+        "median": 18.0,
+        "std": 0.4472,
+        "min": 17.0,
+        "max": 18.0,
+        "iqr": 0.0
+      },
+      "inconclusive": {
+        "mean": 2.4,
+        "median": 2.0,
+        "std": 0.5477,
+        "min": 2.0,
+        "max": 3.0,
+        "iqr": 1.0
+      },
+      "rejected": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "iqr": 0.0
+      },
+      "unsupported_claims": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "iqr": 0.0
+      },
+      "invalid_citations": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "iqr": 0.0
+      }
+    },
+    "off": {
+      "tp": {
+        "mean": 14.2,
+        "median": 14.0,
+        "std": 0.4472,
+        "min": 14.0,
+        "max": 15.0,
+        "iqr": 0.0
+      },
+      "fp": {
+        "mean": 4.0,
+        "median": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0,
+        "iqr": 0.0
+      },
+      "fn": {
+        "mean": 5.8,
+        "median": 6.0,
+        "std": 0.4472,
+        "min": 5.0,
+        "max": 6.0,
+        "iqr": 0.0
+      },
+      "tn": {
+        "mean": 8.0,
+        "median": 8.0,
+        "std": 0.0,
+        "min": 8.0,
+        "max": 8.0,
+        "iqr": 0.0
+      },
+      "precision": {
+        "mean": 0.7801,
+        "median": 0.7778,
+        "std": 0.0052,
+        "min": 0.7778,
+        "max": 0.7895,
+        "iqr": 0.0
+      },
+      "recall": {
+        "mean": 0.71,
+        "median": 0.7,
+        "std": 0.0224,
+        "min": 0.7,
+        "max": 0.75,
+        "iqr": 0.0
+      },
+      "f1": {
+        "mean": 0.7434,
+        "median": 0.7369,
+        "std": 0.0144,
+        "min": 0.7369,
+        "max": 0.7692,
+        "iqr": 0.0
+      },
+      "accuracy": {
+        "mean": 0.6938,
+        "median": 0.6875,
+        "std": 0.014,
+        "min": 0.6875,
+        "max": 0.7188,
+        "iqr": 0.0
+      },
+      "specificity": {
+        "mean": 0.6667,
+        "median": 0.6667,
+        "std": 0.0,
+        "min": 0.6667,
+        "max": 0.6667,
+        "iqr": 0.0
+      },
+      "coverage": {
+        "mean": 0.71,
+        "median": 0.7,
+        "std": 0.0224,
+        "min": 0.7,
+        "max": 0.75,
+        "iqr": 0.0
+      },
+      "abstention_rate": {
+        "mean": 0.0688,
+        "median": 0.0625,
+        "std": 0.014,
+        "min": 0.0625,
+        "max": 0.0938,
+        "iqr": 0.0
+      },
+      "loading_seconds": {
+        "mean": 6.1616,
+        "median": 6.109,
+        "std": 0.1537,
+        "min": 6.021,
+        "max": 6.39,
+        "iqr": 0.196
+      },
+      "rag_retrieval_seconds": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "iqr": 0.0
+      },
+      "prompt_construction_seconds": {
+        "mean": 0.3424,
+        "median": 0.347,
+        "std": 0.0169,
+        "min": 0.316,
+        "max": 0.362,
+        "iqr": 0.009
+      },
+      "prompt_eval_seconds": {
+        "mean": 6.8582,
+        "median": 6.855,
+        "std": 0.2331,
+        "min": 6.609,
+        "max": 7.232,
+        "iqr": 0.127
+      },
+      "token_generation_seconds": {
+        "mean": 17.9654,
+        "median": 18.084,
+        "std": 0.4855,
+        "min": 17.123,
+        "max": 18.362,
+        "iqr": 0.128
+      },
+      "inference_seconds": {
+        "mean": 25.166,
+        "median": 25.284,
+        "std": 0.604,
+        "min": 24.204,
+        "max": 25.773,
+        "iqr": 0.497
+      },
+      "deterministic_verification_seconds": {
+        "mean": 0.061,
+        "median": 0.058,
+        "std": 0.0048,
+        "min": 0.057,
+        "max": 0.068,
+        "iqr": 0.006
+      },
+      "human_verification_seconds": {
+        "mean": 791.84,
+        "median": 784.0,
+        "std": 17.5308,
+        "min": 784.0,
+        "max": 823.2,
+        "iqr": 0.0
+      },
+      "total_seconds": {
+        "mean": 901.228,
+        "median": 893.48,
+        "std": 17.7224,
+        "min": 892.29,
+        "max": 932.91,
+        "iqr": 0.68
+      },
+      "time_saving_pct": {
+        "mean": 62.45,
+        "median": 62.77,
+        "std": 0.7383,
+        "min": 61.13,
+        "max": 62.82,
+        "iqr": 0.03
+      },
+      "cpu_avg_pct": {
+        "mean": 87.292,
+        "median": 86.69,
+        "std": 1.3203,
+        "min": 86.2,
+        "max": 89.25,
+        "iqr": 1.76
+      },
+      "cpu_peak_pct": {
+        "mean": 97.362,
+        "median": 97.09,
+        "std": 0.5307,
+        "min": 96.88,
+        "max": 98.08,
+        "iqr": 0.78
+      },
+      "peak_ram_mb": {
+        "mean": 5310.49,
+        "median": 5300.9,
+        "std": 29.1492,
+        "min": 5280.73,
+        "max": 5343.79,
+        "iqr": 50.87
+      },
+      "prompt_tokens": {
+        "mean": 1660.0,
+        "median": 1662.0,
+        "std": 31.4404,
+        "min": 1627.0,
+        "max": 1704.0,
+        "iqr": 41.0
+      },
+      "generated_tokens": {
+        "mean": 627.8,
+        "median": 628.0,
+        "std": 16.5288,
+        "min": 605.0,
+        "max": 648.0,
+        "iqr": 18.0
+      },
+      "tokens_per_second": {
+        "mean": 34.95,
+        "median": 35.32,
+        "std": 0.6598,
+        "min": 34.2,
+        "max": 35.62,
+        "iqr": 1.05
+      },
+      "raw_candidates": {
+        "mean": 22.2,
+        "median": 22.0,
+        "std": 0.4472,
+        "min": 22.0,
+        "max": 23.0,
+        "iqr": 0.0
+      },
+      "supported": {
+        "mean": 14.2,
+        "median": 14.0,
+        "std": 0.4472,
+        "min": 14.0,
+        "max": 15.0,
+        "iqr": 0.0
+      },
+      "inconclusive": {
+        "mean": 6.0,
+        "median": 6.0,
+        "std": 0.0,
+        "min": 6.0,
+        "max": 6.0,
+        "iqr": 0.0
+      },
+      "rejected": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0,
+        "iqr": 0.0
+      },
+      "unsupported_claims": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0,
+        "iqr": 0.0
+      },
+      "invalid_citations": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0,
+        "iqr": 0.0
+      }
+    }
+  },
+  "mistral": {
+    "on": {
+      "tp": {
+        "mean": 15.2,
+        "median": 15.0,
+        "std": 0.4472,
+        "min": 15.0,
+        "max": 16.0,
+        "iqr": 0.0
+      },
+      "fp": {
+        "mean": 2.8,
+        "median": 3.0,
+        "std": 0.4472,
+        "min": 2.0,
+        "max": 3.0,
+        "iqr": 0.0
+      },
+      "fn": {
+        "mean": 4.8,
+        "median": 5.0,
+        "std": 0.4472,
+        "min": 4.0,
+        "max": 5.0,
+        "iqr": 0.0
+      },
+      "tn": {
+        "mean": 9.2,
+        "median": 9.0,
+        "std": 0.4472,
+        "min": 9.0,
+        "max": 10.0,
+        "iqr": 0.0
+      },
+      "precision": {
+        "mean": 0.8444,
+        "median": 0.8333,
+        "std": 0.0249,
+        "min": 0.8333,
+        "max": 0.8889,
+        "iqr": 0.0
+      },
+      "recall": {
+        "mean": 0.76,
+        "median": 0.75,
+        "std": 0.0224,
+        "min": 0.75,
+        "max": 0.8,
+        "iqr": 0.0
+      },
+      "f1": {
+        "mean": 0.8,
+        "median": 0.7895,
+        "std": 0.0235,
+        "min": 0.7895,
+        "max": 0.8421,
+        "iqr": 0.0
+      },
+      "accuracy": {
+        "mean": 0.7625,
+        "median": 0.75,
+        "std": 0.028,
+        "min": 0.75,
+        "max": 0.8125,
+        "iqr": 0.0
+      },
+      "specificity": {
+        "mean": 0.7667,
+        "median": 0.75,
+        "std": 0.0373,
+        "min": 0.75,
+        "max": 0.8333,
+        "iqr": 0.0
+      },
+      "coverage": {
+        "mean": 0.76,
+        "median": 0.75,
+        "std": 0.0224,
+        "min": 0.75,
+        "max": 0.8,
+        "iqr": 0.0
+      },
+      "abstention_rate": {
+        "mean": 0.0375,
+        "median": 0.0312,
+        "std": 0.014,
+        "min": 0.0312,
+        "max": 0.0625,
+        "iqr": 0.0
+      },
+      "loading_seconds": {
+        "mean": 4.419,
+        "median": 4.435,
+        "std": 0.0538,
+        "min": 4.328,
+        "max": 4.467,
+        "iqr": 0.027
+      },
+      "rag_retrieval_seconds": {
+        "mean": 0.4266,
+        "median": 0.415,
+        "std": 0.0337,
+        "min": 0.383,
+        "max": 0.466,
+        "iqr": 0.041
+      },
+      "prompt_construction_seconds": {
+        "mean": 0.3146,
+        "median": 0.314,
+        "std": 0.0076,
+        "min": 0.305,
+        "max": 0.326,
+        "iqr": 0.004
+      },
+      "prompt_eval_seconds": {
+        "mean": 6.0034,
+        "median": 6.066,
+        "std": 0.1601,
+        "min": 5.796,
+        "max": 6.16,
+        "iqr": 0.249
+      },
+      "token_generation_seconds": {
+        "mean": 14.1032,
+        "median": 13.947,
+        "std": 0.4007,
+        "min": 13.825,
+        "max": 14.794,
+        "iqr": 0.246
+      },
+      "inference_seconds": {
+        "mean": 20.4212,
+        "median": 20.223,
+        "std": 0.5139,
+        "min": 19.935,
+        "max": 21.242,
+        "iqr": 0.442
+      },
+      "deterministic_verification_seconds": {
+        "mean": 0.064,
+        "median": 0.065,
+        "std": 0.006,
+        "min": 0.054,
+        "max": 0.069,
+        "iqr": 0.004
+      },
+      "human_verification_seconds": {
+        "mean": 750.5,
+        "median": 750.5,
+        "std": 0.0,
+        "min": 750.5,
+        "max": 750.5,
+        "iqr": 0.0
+      },
+      "total_seconds": {
+        "mean": 853.83,
+        "median": 853.7,
+        "std": 0.4524,
+        "min": 853.39,
+        "max": 854.52,
+        "iqr": 0.5
+      },
+      "time_saving_pct": {
+        "mean": 64.424,
+        "median": 64.43,
+        "std": 0.0207,
+        "min": 64.39,
+        "max": 64.44,
+        "iqr": 0.02
+      },
+      "cpu_avg_pct": {
+        "mean": 85.32,
+        "median": 85.62,
+        "std": 1.2313,
+        "min": 83.68,
+        "max": 86.49,
+        "iqr": 1.95
+      },
+      "cpu_peak_pct": {
+        "mean": 94.872,
+        "median": 94.64,
+        "std": 0.8051,
+        "min": 94.02,
+        "max": 95.72,
+        "iqr": 1.46
+      },
+      "peak_ram_mb": {
+        "mean": 4957.388,
+        "median": 4961.95,
+        "std": 31.7135,
+        "min": 4916.01,
+        "max": 4994.37,
+        "iqr": 42.95
+      },
+      "prompt_tokens": {
+        "mean": 2588.2,
+        "median": 2589.0,
+        "std": 40.764,
+        "min": 2544.0,
+        "max": 2643.0,
+        "iqr": 57.0
+      },
+      "generated_tokens": {
+        "mean": 630.2,
+        "median": 631.0,
+        "std": 11.8195,
+        "min": 618.0,
+        "max": 647.0,
+        "iqr": 15.0
+      },
+      "tokens_per_second": {
+        "mean": 44.702,
+        "median": 44.76,
+        "std": 1.1045,
+        "min": 42.92,
+        "max": 45.89,
+        "iqr": 0.54
+      },
+      "raw_candidates": {
+        "mean": 20.0,
+        "median": 20.0,
+        "std": 0.0,
+        "min": 20.0,
+        "max": 20.0,
+        "iqr": 0.0
+      },
+      "supported": {
+        "mean": 16.2,
+        "median": 16.0,
+        "std": 0.4472,
+        "min": 16.0,
+        "max": 17.0,
+        "iqr": 0.0
+      },
+      "inconclusive": {
+        "mean": 2.8,
+        "median": 3.0,
+        "std": 0.4472,
+        "min": 2.0,
+        "max": 3.0,
+        "iqr": 0.0
+      },
+      "rejected": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "iqr": 0.0
+      },
+      "unsupported_claims": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "iqr": 0.0
+      },
+      "invalid_citations": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "iqr": 0.0
+      }
+    },
+    "off": {
+      "tp": {
+        "mean": 13.2,
+        "median": 13.0,
+        "std": 0.4472,
+        "min": 13.0,
+        "max": 14.0,
+        "iqr": 0.0
+      },
+      "fp": {
+        "mean": 4.6,
+        "median": 5.0,
+        "std": 0.5477,
+        "min": 4.0,
+        "max": 5.0,
+        "iqr": 1.0
+      },
+      "fn": {
+        "mean": 6.8,
+        "median": 7.0,
+        "std": 0.4472,
+        "min": 6.0,
+        "max": 7.0,
+        "iqr": 0.0
+      },
+      "tn": {
+        "mean": 7.4,
+        "median": 7.0,
+        "std": 0.5477,
+        "min": 7.0,
+        "max": 8.0,
+        "iqr": 1.0
+      },
+      "precision": {
+        "mean": 0.7418,
+        "median": 0.7222,
+        "std": 0.0273,
+        "min": 0.7222,
+        "max": 0.7778,
+        "iqr": 0.0425
+      },
+      "recall": {
+        "mean": 0.66,
+        "median": 0.65,
+        "std": 0.0224,
+        "min": 0.65,
+        "max": 0.7,
+        "iqr": 0.0
+      },
+      "f1": {
+        "mean": 0.6984,
+        "median": 0.6842,
+        "std": 0.0229,
+        "min": 0.6842,
+        "max": 0.7369,
+        "iqr": 0.0185
+      },
+      "accuracy": {
+        "mean": 0.6437,
+        "median": 0.625,
+        "std": 0.0279,
+        "min": 0.625,
+        "max": 0.6875,
+        "iqr": 0.0312
+      },
+      "specificity": {
+        "mean": 0.6167,
+        "median": 0.5833,
+        "std": 0.0457,
+        "min": 0.5833,
+        "max": 0.6667,
+        "iqr": 0.0834
+      },
+      "coverage": {
+        "mean": 0.66,
+        "median": 0.65,
+        "std": 0.0224,
+        "min": 0.65,
+        "max": 0.7,
+        "iqr": 0.0
+      },
+      "abstention_rate": {
+        "mean": 0.05,
+        "median": 0.0625,
+        "std": 0.0171,
+        "min": 0.0312,
+        "max": 0.0625,
+        "iqr": 0.0313
+      },
+      "loading_seconds": {
+        "mean": 4.5246,
+        "median": 4.542,
+        "std": 0.126,
+        "min": 4.322,
+        "max": 4.649,
+        "iqr": 0.098
+      },
+      "rag_retrieval_seconds": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "iqr": 0.0
+      },
+      "prompt_construction_seconds": {
+        "mean": 0.339,
+        "median": 0.338,
+        "std": 0.0151,
+        "min": 0.322,
+        "max": 0.358,
+        "iqr": 0.023
+      },
+      "prompt_eval_seconds": {
+        "mean": 5.2264,
+        "median": 5.305,
+        "std": 0.1705,
+        "min": 4.933,
+        "max": 5.337,
+        "iqr": 0.113
+      },
+      "token_generation_seconds": {
+        "mean": 12.358,
+        "median": 12.259,
+        "std": 0.27,
+        "min": 12.089,
+        "max": 12.729,
+        "iqr": 0.379
+      },
+      "inference_seconds": {
+        "mean": 17.9234,
+        "median": 17.916,
+        "std": 0.3523,
+        "min": 17.38,
+        "max": 18.278,
+        "iqr": 0.335
+      },
+      "deterministic_verification_seconds": {
+        "mean": 0.0628,
+        "median": 0.063,
+        "std": 0.0037,
+        "min": 0.058,
+        "max": 0.068,
+        "iqr": 0.003
+      },
+      "human_verification_seconds": {
+        "mean": 875.952,
+        "median": 884.8,
+        "std": 19.7847,
+        "min": 840.56,
+        "max": 884.8,
+        "iqr": 0.0
+      },
+      "total_seconds": {
+        "mean": 976.464,
+        "median": 985.11,
+        "std": 19.8397,
+        "min": 940.98,
+        "max": 985.79,
+        "iqr": 0.74
+      },
+      "time_saving_pct": {
+        "mean": 59.312,
+        "median": 58.95,
+        "std": 0.8263,
+        "min": 58.93,
+        "max": 60.79,
+        "iqr": 0.03
+      },
+      "cpu_avg_pct": {
+        "mean": 84.054,
+        "median": 83.66,
+        "std": 1.0016,
+        "min": 83.09,
+        "max": 85.6,
+        "iqr": 1.02
+      },
+      "cpu_peak_pct": {
+        "mean": 94.558,
+        "median": 94.45,
+        "std": 0.6697,
+        "min": 93.86,
+        "max": 95.29,
+        "iqr": 1.23
+      },
+      "peak_ram_mb": {
+        "mean": 4512.724,
+        "median": 4512.97,
+        "std": 45.2258,
+        "min": 4461.02,
+        "max": 4568.67,
+        "iqr": 68.82
+      },
+      "prompt_tokens": {
+        "mean": 1601.2,
+        "median": 1603.0,
+        "std": 40.7517,
+        "min": 1546.0,
+        "max": 1659.0,
+        "iqr": 22.0
+      },
+      "generated_tokens": {
+        "mean": 589.2,
+        "median": 593.0,
+        "std": 13.8816,
+        "min": 566.0,
+        "max": 601.0,
+        "iqr": 10.0
+      },
+      "tokens_per_second": {
+        "mean": 47.714,
+        "median": 48.37,
+        "std": 2.1043,
+        "min": 44.47,
+        "max": 49.71,
+        "iqr": 2.28
+      },
+      "raw_candidates": {
+        "mean": 21.8,
+        "median": 22.0,
+        "std": 0.4472,
+        "min": 21.0,
+        "max": 22.0,
+        "iqr": 0.0
+      },
+      "supported": {
+        "mean": 13.2,
+        "median": 13.0,
+        "std": 0.4472,
+        "min": 13.0,
+        "max": 14.0,
+        "iqr": 0.0
+      },
+      "inconclusive": {
+        "mean": 6.6,
+        "median": 7.0,
+        "std": 0.5477,
+        "min": 6.0,
+        "max": 7.0,
+        "iqr": 1.0
+      },
+      "rejected": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0,
+        "iqr": 0.0
+      },
+      "unsupported_claims": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0,
+        "iqr": 0.0
+      },
+      "invalid_citations": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0,
+        "iqr": 0.0
+      }
+    }
+  }
+}

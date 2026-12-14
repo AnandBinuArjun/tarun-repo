@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Corpus Chunks"]
+    N1["Embedding Encoder"]
+    N0 --> N1
+    N2["FAISS IndexFlatIP (NumPy fallback)"]
+    N1 --> N2
+    N3["Cosine Top-K"]
+    N2 --> N3
+    N4["Citation ID Registry"]
+    N3 --> N4

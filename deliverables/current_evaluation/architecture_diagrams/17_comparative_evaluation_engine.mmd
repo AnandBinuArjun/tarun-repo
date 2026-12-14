@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Canonical ID v2 Matcher"]
+    N1["Confusion Matrix Builder"]
+    N0 --> N1
+    N2["RQ1 / RQ2 / RQ3 Calculators"]
+    N1 --> N2
+    N3["Descriptive Stats (Mean/IQR/Std)"]
+    N2 --> N3
+    N4["Validation Gate"]
+    N3 --> N4

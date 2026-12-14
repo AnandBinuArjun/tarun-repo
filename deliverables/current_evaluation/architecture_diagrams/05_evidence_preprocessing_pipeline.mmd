@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Raw Observation"]
+    N1["Schema Validation"]
+    N0 --> N1
+    N2["Secret Redaction"]
+    N1 --> N2
+    N3["Canonical Path Normalisation"]
+    N2 --> N3
+    N4["Frozen JSON Manifest"]
+    N3 --> N4

@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Operator Zone"]
+    N1["Loopback API Boundary"]
+    N0 --> N1
+    N2["Offline Model Worker Zone"]
+    N1 --> N2
+    N3["Untrusted Evidence Delimiters"]
+    N2 --> N3
+    N4["Evaluator Vault (Isolated)"]
+    N3 --> N4

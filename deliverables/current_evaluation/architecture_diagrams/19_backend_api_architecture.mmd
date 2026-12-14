@@ -1,0 +1,10 @@
+flowchart LR
+    N0["FastAPI App (port 8000)"]
+    N1["Fail-Closed RBAC (SHA-256 Tokens)"]
+    N0 --> N1
+    N2["Routes: lab/manual/ runs/findings"]
+    N1 --> N2
+    N3["Unified Runner"]
+    N2 --> N3
+    N4["PostgreSQL 16 / SQLite (Alembic)"]
+    N3 --> N4

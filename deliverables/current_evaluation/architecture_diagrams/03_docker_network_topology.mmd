@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Host Loopback 127.0.0.1:5001"]
+    N1["Internal Docker Bridge (no egress)"]
+    N0 --> N1
+    N2["BlogHub Container"]
+    N1 --> N2
+    N3["MailHog (private)"]
+    N2 --> N3
+    N4["Offline Model Worker Plane"]
+    N3 --> N4

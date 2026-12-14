@@ -1,0 +1,12 @@
+flowchart LR
+    N0["experiments"]
+    N1["observations"]
+    N0 --> N1
+    N2["model_runs"]
+    N1 --> N2
+    N3["findings"]
+    N2 --> N3
+    N4["verification_events"]
+    N3 --> N4
+    N5["human_reviews"]
+    N4 --> N5

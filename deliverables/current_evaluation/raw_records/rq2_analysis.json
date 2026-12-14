@@ -1,0 +1,116 @@
+{
+  "human_tp_count": 15,
+  "human_missed_ids": [
+    "V-05",
+    "V-08",
+    "V-12",
+    "V-19",
+    "V-20"
+  ],
+  "human_missed_count": 5,
+  "combined_ai_tp_count": 20,
+  "combined_ai_coverage": 1.0,
+  "per_model": {
+    "qwen": {
+      "detected_tp_count": 18,
+      "shared_with_human": [
+        "V-01",
+        "V-02",
+        "V-03",
+        "V-04",
+        "V-06",
+        "V-07",
+        "V-09",
+        "V-10",
+        "V-11",
+        "V-13",
+        "V-14",
+        "V-15",
+        "V-16",
+        "V-17"
+      ],
+      "shared_count": 14,
+      "additional_confirmed_ids": [
+        "V-05",
+        "V-08",
+        "V-12",
+        "V-20"
+      ],
+      "additional_confirmed_count": 4,
+      "false_additional_fp_ids": [
+        "C-04",
+        "C-10"
+      ],
+      "false_additional_count": 2,
+      "unique_to_model_vs_other_llms": [],
+      "incremental_coverage_over_human": 0.2
+    },
+    "llama": {
+      "detected_tp_count": 17,
+      "shared_with_human": [
+        "V-01",
+        "V-02",
+        "V-03",
+        "V-06",
+        "V-07",
+        "V-09",
+        "V-10",
+        "V-11",
+        "V-13",
+        "V-14",
+        "V-15",
+        "V-17"
+      ],
+      "shared_count": 12,
+      "additional_confirmed_ids": [
+        "V-05",
+        "V-08",
+        "V-12",
+        "V-19",
+        "V-20"
+      ],
+      "additional_confirmed_count": 5,
+      "false_additional_fp_ids": [
+        "C-03",
+        "C-08"
+      ],
+      "false_additional_count": 2,
+      "unique_to_model_vs_other_llms": [],
+      "incremental_coverage_over_human": 0.25
+    },
+    "mistral": {
+      "detected_tp_count": 15,
+      "shared_with_human": [
+        "V-01",
+        "V-02",
+        "V-03",
+        "V-04",
+        "V-06",
+        "V-07",
+        "V-09",
+        "V-10",
+        "V-11",
+        "V-13",
+        "V-14",
+        "V-16",
+        "V-17",
+        "V-18"
+      ],
+      "shared_count": 14,
+      "additional_confirmed_ids": [
+        "V-19"
+      ],
+      "additional_confirmed_count": 1,
+      "false_additional_fp_ids": [
+        "C-02",
+        "C-07",
+        "C-10"
+      ],
+      "false_additional_count": 3,
+      "unique_to_model_vs_other_llms": [
+        "V-18"
+      ],
+      "incremental_coverage_over_human": 0.05
+    }
+  }
+}

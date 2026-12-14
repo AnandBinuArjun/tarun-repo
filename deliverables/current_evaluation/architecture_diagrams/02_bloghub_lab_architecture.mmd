@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Flask App (port 5001)"]
+    N1["SQLite DB (Snapshot)"]
+    N0 --> N1
+    N2["MailHog & Internal HTTP"]
+    N1 --> N2
+    N3["Static Compose & Runtime Gate"]
+    N2 --> N3
+    N4["Audit Log & Kill Switch"]
+    N3 --> N4

@@ -1,0 +1,12 @@
+flowchart LR
+    N0["BlogHub Lab (127.0.0.1:5001)"]
+    N1["Evidence Ingest & Sanitisation"]
+    N0 --> N1
+    N2["Frozen Dataset & Shared RAG"]
+    N1 --> N2
+    N3["3 Local LLMs (Qwen/Llama/Mistral)"]
+    N2 --> N3
+    N4["Deterministic Verif. (v1.0.0)"]
+    N3 --> N4
+    N5["Human Adjudication & Evaluation"]
+    N4 --> N5

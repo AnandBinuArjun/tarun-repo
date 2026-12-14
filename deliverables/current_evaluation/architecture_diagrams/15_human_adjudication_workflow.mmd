@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Verification Queue"]
+    N1["Blinded Reviewer"]
+    N0 --> N1
+    N2["Decision: TP / FP / Inc"]
+    N1 --> N2
+    N3["CWE & Severity Correction"]
+    N2 --> N3
+    N4["Append-Only Review Log"]
+    N3 --> N4

@@ -1,0 +1,35 @@
+{
+  "evaluation_id": "eval-llm-20261214-v2",
+  "provenance": "SCENARIO_BASED_PRESENTATION \u2014 ILLUSTRATIVE (NOT LIVE MEASUREMENTS)",
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "positive_plus_control_eq_32",
+      "passed": true
+    },
+    {
+      "name": "human_timing_sum",
+      "passed": true
+    },
+    {
+      "name": "human_confusion_identities",
+      "passed": true
+    },
+    {
+      "name": "qwen_rq2_le_human_missed",
+      "passed": true
+    },
+    {
+      "name": "llama_rq2_le_human_missed",
+      "passed": true
+    },
+    {
+      "name": "mistral_rq2_le_human_missed",
+      "passed": true
+    },
+    {
+      "name": "all_trials_checked",
+      "passed": true
+    }
+  ]
+}
