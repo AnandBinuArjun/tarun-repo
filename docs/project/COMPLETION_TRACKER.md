@@ -7,13 +7,14 @@
 
 ## 1. Status Summary
 
-See `docs/COMPLETION_TRACKER.md` for phase-by-phase `VERIFIED` / `BLOCKED` / `HUMAN_ACTION_REQUIRED` statuses.
+See [../COMPLETION_TRACKER.md](../COMPLETION_TRACKER.md) for phase-by-phase `VERIFIED` / `BLOCKED` / `HUMAN_ACTION_REQUIRED` statuses covering the LLM-only architecture (**Qwen 2.5 7B**, **Llama 3.1 8B**, **Mistral 7B**), deterministic verification engine, scenario-based presentation deliverables (`b5f9eb9`), and live evaluation blockers (`BLOCKED_DOCKER_OLLAMA_HUMAN_PENDING`).
 
 ## 2. References
 
-Cross-checked against `results/testing/test_summary.json` and `results/demo_study/summary.json`.
+Cross-checked against `results/presentation_evaluation/summary.json`, `results/live_experiments/LIVE_STATUS.json`, and `deliverables/`.
 
 ## Related Documentation
 
-- `docs/FINAL_COMPLETION_REPORT.md`
-- `docs/FINAL_TEST_REPORT.md`
+- [../COMPLETION_TRACKER.md](../COMPLETION_TRACKER.md)
+- [../FINAL_COMPLETION_REPORT.md](../FINAL_COMPLETION_REPORT.md)
+- [../FINAL_TEST_REPORT.md](../FINAL_TEST_REPORT.md)
