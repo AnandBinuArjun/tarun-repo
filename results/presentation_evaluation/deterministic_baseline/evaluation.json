@@ -1,0 +1,21 @@
+{
+  "provenance": "SCENARIO_BASED_PRESENTATION \u2014 ILLUSTRATIVE (NOT LIVE MEASUREMENTS)",
+  "metrics": {
+    "tp": 8,
+    "fp": 4,
+    "fn": 12,
+    "tn": 8,
+    "precision": 0.6667,
+    "recall": 0.4,
+    "f1": 0.5,
+    "accuracy": 0.5,
+    "specificity": 0.6667,
+    "fpr": 0.3333,
+    "fnr": 0.6,
+    "fdr": 0.3333,
+    "coverage": 0.4,
+    "abstentions": 0,
+    "abstention_rate": 0.0
+  },
+  "inference_seconds": 0.14
+}

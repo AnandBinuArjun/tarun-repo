@@ -1,0 +1,30 @@
+{
+  "provenance": "SCENARIO_BASED_PRESENTATION \u2014 ILLUSTRATIVE (NOT LIVE MEASUREMENTS)",
+  "metrics": {
+    "tp": 15,
+    "fp": 1,
+    "fn": 5,
+    "tn": 11,
+    "precision": 0.9375,
+    "recall": 0.75,
+    "f1": 0.8333,
+    "accuracy": 0.8125,
+    "specificity": 0.9167,
+    "fpr": 0.0833,
+    "fnr": 0.25,
+    "fdr": 0.0625,
+    "coverage": 0.75,
+    "abstentions": 0,
+    "abstention_rate": 0.0
+  },
+  "phases": {
+    "scope_preparation": 180.0,
+    "reconnaissance": 240.0,
+    "application_mapping": 300.0,
+    "evidence_collection": 360.0,
+    "vulnerability_identification": 780.0,
+    "vulnerability_validation": 360.0,
+    "report_generation": 180.0
+  },
+  "total_seconds": 2400.0
+}

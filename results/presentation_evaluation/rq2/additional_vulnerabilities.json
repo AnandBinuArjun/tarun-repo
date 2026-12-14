@@ -1,0 +1,25 @@
+{
+  "provenance": "SCENARIO_BASED_PRESENTATION \u2014 ILLUSTRATIVE (NOT LIVE MEASUREMENTS)",
+  "beyond_manual": {
+    "qwen": [
+      "V-04",
+      "V-10",
+      "V-16"
+    ],
+    "llama": [
+      "V-04",
+      "V-10",
+      "V-11",
+      "V-16",
+      "V-17"
+    ],
+    "mistral": [
+      "V-10"
+    ]
+  },
+  "counts": {
+    "qwen": 3,
+    "llama": 5,
+    "mistral": 1
+  }
+}

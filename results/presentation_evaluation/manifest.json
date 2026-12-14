@@ -1,0 +1,27 @@
+{
+  "provenance": "SCENARIO_BASED_PRESENTATION \u2014 ILLUSTRATIVE (NOT LIVE MEASUREMENTS)",
+  "scenario_id": "llm-presentation-eval-v1",
+  "created_utc": "2026-12-14T13:24:34.069704+00:00",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "artifact_hashes": {
+    "deterministic_baseline/evaluation.json": "07d1b5ec8feef3e7f7105850d5ad492f1116e0b83c8f14164a329f4f9d878584",
+    "execution_timings/execution_timings.csv": "6c0ee59f2187893543448abe2d5a81870f84818146ace5d49dbca10d7fdb966a",
+    "execution_timings/execution_timings.json": "1d0f519785aa87256e183bdad44042fab9e4126762a408ae138feb9ee7f26275",
+    "five_trial_results/llama_five_trials.json": "87566a73128be9f8096ba653ad5df5d19bb427e5a8cd2e4ada991c38d498920a",
+    "five_trial_results/mistral_five_trials.json": "9e5657789cc83d54f0340cbed16f45e7d3192402e6e133d61ee22f50b6332cd8",
+    "five_trial_results/qwen_five_trials.json": "1834536b8b5a49c86c59f218ea888dfc2a080860184a8445c6b96a67a6414ae7",
+    "human/evaluation.json": "712960fed0194786e83b487716fb99795dbba76a6ac9526b674a0e09212ec408",
+    "llama/evaluation.json": "07ec774d45ef7206f1f3add4f811b62f0a5c2af757dc2ddd9707b57a5d1cc289",
+    "mistral/evaluation.json": "82b2284c9bed0751dc0bce8f23761d555a00a9b1f9c76923a8b5b0d2f680e091",
+    "qwen/evaluation.json": "903541114e34aa6d19f7f2da92d940367a15dfa2d928811f93ea51d0c3687dee",
+    "rq2/additional_vulnerabilities.json": "5296e33aa6871929f3479a6417c59a28786eb475c577328064900a5159db98dc",
+    "summary.json": "01a80fc090cbe5c29e62ff8a733d88b620e9e276c1297f7d1de51f91892d33e7",
+    "vulnerability_matrix/matrix.json": "b50c0f4f11ef36a66b23fcd29a7705b3a11f96d68b32448838e0a68150666fd2"
+  }
+}
