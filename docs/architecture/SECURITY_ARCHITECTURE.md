@@ -22,7 +22,7 @@ flowchart LR
   REV --> EVAL
 ```
 
-Rendered SVG/PNG: `results/demo_study/architecture/03_data_flow_diagram.png`
+Rendered SVG/PNG: `results/presentation_evaluation/architecture/04_evidence_collection.png`
 
 ## 3. Implementation Mapping
 
@@ -31,4 +31,4 @@ Verified against `src/aipt/`, `backend/`, `migrations/`, and `frontend/`.
 ## Related Documentation
 
 - `ARCHITECTURE.md`
-- `results/demo_study/architecture/03_data_flow_diagram.mmd`
+- `results/presentation_evaluation/architecture/04_evidence_collection.mmd`

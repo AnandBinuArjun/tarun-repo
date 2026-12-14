@@ -17,12 +17,12 @@ sequenceDiagram
   Operator->>Lab: Verify Containment & Snapshot
   Operator->>Dataset: Freeze Observations & Split
   Assessor->>API: Timed Manual Baseline + Lock
-  API->>Models: Run VulnForest, VulnNeural, VulnReason (5 seeds)
+  API->>Models: Run Qwen 2.5 7B, Llama 3.1 8B, Mistral 7B (5 seeds, RAG on/off)
   Reviewer->>API: Blinded Verification
   API->>Reports: Generate RQ1, RQ2, RQ3 & Stats
 ```
 
-Rendered SVG/PNG: `results/demo_study/architecture/15_experimental_sequence.png`
+Rendered SVG/PNG: `results/presentation_evaluation/architecture/13_end_to_end_sequence.png`
 
 ## 3. Implementation Mapping
 
@@ -31,4 +31,4 @@ Verified against `src/aipt/`, `backend/`, `migrations/`, and `frontend/`.
 ## Related Documentation
 
 - `ARCHITECTURE.md`
-- `results/demo_study/architecture/15_experimental_sequence.mmd`
+- `results/presentation_evaluation/architecture/13_end_to_end_sequence.mmd`

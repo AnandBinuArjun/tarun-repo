@@ -22,7 +22,7 @@ flowchart LR
   OLL --> VAL[JSON & Citation Validator]
 ```
 
-Rendered SVG/PNG: `results/demo_study/architecture/07_vulnreason_rag_architecture.png`
+Rendered SVG/PNG: `results/presentation_evaluation/architecture/08_rag_architecture.png`
 
 ## 3. Implementation Mapping
 
@@ -31,4 +31,4 @@ Verified against `src/aipt/`, `backend/`, `migrations/`, and `frontend/`.
 ## Related Documentation
 
 - `ARCHITECTURE.md`
-- `results/demo_study/architecture/07_vulnreason_rag_architecture.mmd`
+- `results/presentation_evaluation/architecture/08_rag_architecture.mmd`

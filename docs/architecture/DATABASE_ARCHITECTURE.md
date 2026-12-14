@@ -22,7 +22,7 @@ erDiagram
   FINDINGS ||--o{ REVIEWS : receives
 ```
 
-Rendered SVG/PNG: `results/demo_study/architecture/12_database_er_diagram.png`
+Rendered SVG/PNG: `results/presentation_evaluation/architecture/16_database_er_diagram.png`
 
 ## 3. Implementation Mapping
 
@@ -31,4 +31,4 @@ Verified against `src/aipt/`, `backend/`, `migrations/`, and `frontend/`.
 ## Related Documentation
 
 - `ARCHITECTURE.md`
-- `results/demo_study/architecture/12_database_er_diagram.mmd`
+- `results/presentation_evaluation/architecture/16_database_er_diagram.mmd`

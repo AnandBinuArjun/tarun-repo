@@ -21,7 +21,7 @@ flowchart TD
   R1 & R2 & R3 --> ORM[SQLAlchemy + Alembic]
 ```
 
-Rendered SVG/PNG: `results/demo_study/architecture/13_api_architecture.png`
+Rendered SVG/PNG: `results/presentation_evaluation/architecture/17_backend_api_architecture.png`
 
 ## 3. Implementation Mapping
 
@@ -30,4 +30,4 @@ Verified against `src/aipt/`, `backend/`, `migrations/`, and `frontend/`.
 ## Related Documentation
 
 - `ARCHITECTURE.md`
-- `results/demo_study/architecture/13_api_architecture.mmd`
+- `results/presentation_evaluation/architecture/17_backend_api_architecture.mmd`

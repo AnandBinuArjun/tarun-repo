@@ -8,7 +8,7 @@
 
 ## 1. Overview
 
-Comparative design of `VulnForest` (Scikit-learn RF), `VulnNeural` (PyTorch MLP), and `VulnReason` (Ollama Qwen2.5 + FAISS).
+Comparative LLM-only design of `Qwen 2.5 7B` (`qwen2.5:7b`), `Llama 3.1 8B` (`llama3.1:8b`), and `Mistral 7B` (`mistral:7b`) via local Ollama with shared defensive RAG and deterministic verification (`RULE_VERSION = "1.0.0"`). Legacy `VulnForest` and `VulnNeural` were archived under `archive/legacy_ml_20261214/`.
 
 ## 2. Architecture Diagram
 
@@ -23,7 +23,7 @@ flowchart TD
   ART --> EV
 ```
 
-Rendered SVG/PNG: `results/demo_study/architecture/04_model_training_architecture.png`
+Rendered SVG/PNG: `results/presentation_evaluation/architecture/06_three_llm_architecture.png`
 
 ## 3. Implementation Mapping
 
@@ -32,4 +32,4 @@ Verified against `src/aipt/`, `backend/`, `migrations/`, and `frontend/`.
 ## Related Documentation
 
 - `ARCHITECTURE.md`
-- `results/demo_study/architecture/04_model_training_architecture.mmd`
+- `results/presentation_evaluation/architecture/06_three_llm_architecture.mmd`

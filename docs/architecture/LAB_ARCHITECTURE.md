@@ -23,7 +23,7 @@ flowchart LR
   API[FastAPI 127.0.0.1:8000] --> OLL[Ollama 127.0.0.1:11434]
 ```
 
-Rendered SVG/PNG: `results/demo_study/architecture/02_lab_network_topology.png`
+Rendered SVG/PNG: `results/presentation_evaluation/architecture/03_docker_network_topology.png`
 
 ## 3. Implementation Mapping
 
@@ -32,4 +32,4 @@ Verified against `src/aipt/`, `backend/`, `migrations/`, and `frontend/`.
 ## Related Documentation
 
 - `ARCHITECTURE.md`
-- `results/demo_study/architecture/02_lab_network_topology.mmd`
+- `results/presentation_evaluation/architecture/03_docker_network_topology.mmd`
