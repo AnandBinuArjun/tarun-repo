@@ -471,6 +471,127 @@ def generate_demo_study(
     }
     (output_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
+    # Populate statistics/ with descriptive stats across the 5 seeded runs
+    stats_payload = {
+        "provenance": DEMO_PROVENANCE,
+        "trial_seeds": trial_seeds,
+        "validity_note": "Five random seeds measure repeated-run consistency only, not independent target applications.",
+        "models": {
+            "VulnForest": vf_res["agg"]["descriptive_stats"],
+            "VulnNeural": vn_res["agg"]["descriptive_stats"],
+            "VulnReason": vr_res["agg"]["descriptive_stats"],
+        },
+    }
+    (output_dir / "statistics" / "descriptive_stats.json").write_text(json.dumps(stats_payload, indent=2), encoding="utf-8")
+    stat_lines = [
+        "# Descriptive Statistical Analysis (Demo Study)",
+        "",
+        f"> **Provenance**: `{DEMO_PROVENANCE}`",
+        f"> **Validity Note**: {stats_payload['validity_note']}",
+        "",
+        "| Model | Metric | Mean | Median | Std | Min | Max | IQR |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for m_name, m_stats in stats_payload["models"].items():
+        for metric_k, vals in m_stats.items():
+            stat_lines.append(
+                f"| {m_name} | {metric_k} | {vals['mean']} | {vals['median']} | {vals['std']} | {vals['min']} | {vals['max']} | {vals['iqr']} |"
+            )
+    (output_dir / "statistics" / "STATISTICAL_ANALYSIS_REPORT.md").write_text("\n".join(stat_lines) + "\n", encoding="utf-8")
+
+    # Readable Markdown reports in every demo_study subfolder
+    matrix_md = [
+        "# Vulnerability Comparison Matrix (Demo Study)",
+        "",
+        f"> **Provenance**: `{DEMO_PROVENANCE}`",
+        "",
+        "| ID | Title | CWE | Component | Severity | Human | VulnForest | VulnNeural | VulnReason |",
+        "| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |",
+    ]
+    for r in matrix_rows:
+        matrix_md.append(
+            f"| {r['vuln_id']} | {r['title']} | {r['cwe']} | {r['component']} | {r['severity']} | "
+            f"{'YES' if r['human'] else 'NO'} | {'YES' if r['vulnforest'] else 'NO'} | "
+            f"{'YES' if r['vulnneural'] else 'NO'} | {'YES' if r['vulnreason'] else 'NO'} |"
+        )
+    (output_dir / "comparisons" / "COMPARATIVE_ANALYSIS_REPORT.md").write_text("\n".join(matrix_md) + "\n", encoding="utf-8")
+
+    hum_md = [
+        "# Human Assessment Summary (Simulated Assessor)",
+        "",
+        f"> **Provenance**: `{DEMO_PROVENANCE}` (`assessor=simulated-assessor-01`)",
+        f"- **TP**: `{human_metrics['tp']}` | **FP**: `{human_metrics['fp']}` | **FN**: `{human_metrics['fn']}` | **Precision**: `{human_metrics['precision']}` | **Recall**: `{human_metrics['recall']}` | **F1**: `{human_metrics['f1']}`",
+        f"- **Total Active Duration**: `{human_timing['total_active_seconds']}s`",
+        "",
+        "| Phase | Duration (s) |",
+        "| :--- | ---: |",
+        *[f"| {k} | {v} |" for k, v in human_timing["simulated_phase_seconds"].items()],
+    ]
+    (output_dir / "human_assessment" / "HUMAN_ASSESSMENT_REPORT.md").write_text("\n".join(hum_md) + "\n", encoding="utf-8")
+
+    time_md = [
+        "# Execution Time & Efficiency Report (Demo Study)",
+        "",
+        f"> **Provenance**: `{DEMO_PROVENANCE}`",
+        f"- **Human Total Active Duration**: `{timing_summary['human_total_seconds']}s`",
+        f"- **Shared Evidence Acquisition**: `{timing_summary['shared_evidence_acquisition_seconds']}s`",
+        "",
+        "| Model | Training (s) | Inference Only (s) | Verification (s) | AI+Review Total (s) | Time Saved (s) | Saving (%) |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        *[
+            f"| {m_k} | {v['training_seconds']} | {v['inference_only_seconds']} | {v['verification_seconds']} | {v['ai_assisted_total_seconds']} | {v['time_saved_seconds']} | {v['time_saving_pct']}% |"
+            for m_k, v in timing_summary["models"].items()
+        ],
+    ]
+    (output_dir / "timing" / "EXECUTION_TIME_REPORT.md").write_text("\n".join(time_md) + "\n", encoding="utf-8")
+
+    ver_md = [
+        "# Human Verification Summary (Simulated Reviewer)",
+        "",
+        f"> **Provenance**: `{DEMO_PROVENANCE}` (`reviewer=simulated-reviewer-01`)",
+        f"- **Total Reviews**: `{len(reviews)}` | **Confirmed**: `{sum(1 for r in reviews if r['decision'] == 'confirmed')}` | **Rejected**: `{sum(1 for r in reviews if r['decision'] == 'rejected')}`",
+        f"- **Total Simulated Verification Effort**: `{total_review_s}s`",
+        "",
+        "| Model | Confirmed Additional Beyond Manual (RQ2) | Simulated Review Time (s) |",
+        "| :--- | ---: | ---: |",
+        *[
+            f"| {m_k} | {summary['rq2_additional_confirmed'][m_k]} | {per_model_review_s[m_k]} |"
+            for m_k in ["VulnForest", "VulnNeural", "VulnReason"]
+        ],
+    ]
+    (output_dir / "verification" / "VERIFICATION_SUMMARY.md").write_text("\n".join(ver_md) + "\n", encoding="utf-8")
+
+    for dir_n, m_k, res_obj in [("vulnforest", "VulnForest", vf_res), ("vulnneural", "VulnNeural", vn_res), ("vulnreason", "VulnReason", vr_res)]:
+        run_md = [
+            f"# {m_k} 5-Seed Runs Summary (Demo Study)",
+            "",
+            f"> **Provenance**: `{DEMO_PROVENANCE}`",
+            "",
+            "| Seed | TP | FP | FN | Precision | Recall | F1 | Train (s) | Infer (s) | CPU (%) | Mem (MB) |",
+            "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            *[
+                f"| {r['seed']} | {r['tp']} | {r['fp']} | {r['fn']} | {r['precision']} | {r['recall']} | {r['f1']} | {r['training_seconds']} | {r['inference_seconds']} | {r['cpu_utilization_pct']} | {r['peak_memory_mb']} |"
+                for r in res_obj["agg"]["runs"]
+            ],
+        ]
+        (output_dir / dir_n / "MODEL_RUNS_REPORT.md").write_text("\n".join(run_md) + "\n", encoding="utf-8")
+
+    root_md = [
+        "# Demo Study Overview",
+        "",
+        f"> **Provenance**: `{DEMO_PROVENANCE}`",
+        f"- **Planted Demo Scenarios**: `{len(planted_scenarios)}` | **Non-Vulnerable Controls**: `{len(control_scenarios)}` | **Seeds**: `{trial_seeds}`",
+        "",
+        "| Participant | TP | FP | FN | Precision | Recall | F1 | AI+Review (s) |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        f"| Human (simulated-assessor-01) | {human_metrics['tp']} | {human_metrics['fp']} | {human_metrics['fn']} | {human_metrics['precision']} | {human_metrics['recall']} | {human_metrics['f1']} | {human_timing['total_active_seconds']} |",
+        *[
+            f"| {m_k} | {summary['metrics'][s_k]['tp']} | {summary['metrics'][s_k]['fp']} | {summary['metrics'][s_k]['fn']} | {summary['metrics'][s_k]['precision']} | {summary['metrics'][s_k]['recall']} | {summary['metrics'][s_k]['f1']} | {timing_summary['models'][m_k]['ai_assisted_total_seconds']} |"
+            for m_k, s_k in [("VulnForest", "vuln_forest"), ("VulnNeural", "vuln_neural"), ("VulnReason", "vuln_reason")]
+        ],
+    ]
+    (output_dir / "DEMO_STUDY_SUMMARY.md").write_text("\n".join(root_md) + "\n", encoding="utf-8")
+
     # Ensure results/real_bloghub directory scaffold exists honestly
     for rd in ["manifests", "observations", "experiments", "reports"]:
         (Path("results/real_bloghub") / rd).mkdir(parents=True, exist_ok=True)

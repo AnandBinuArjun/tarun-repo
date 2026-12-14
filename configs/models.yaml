@@ -1,55 +1,39 @@
-schema_version: "1.0.0"
+ollama:
+  base_url: http://127.0.0.1:11434
+  timeout_seconds: 300
+  execution_mode: sequential
 
-features:
-  max_tfidf_features: 512
-  tfidf_ngram_range: [1, 2]
-  min_df: 1
-  numeric_imputation_strategy: "median"
-  categorical_handle_unknown: "ignore"
-
-vuln_forest:
-  model_name: "VulnForest"
-  model_version: "1.0.0"
-  n_estimators: 200
-  max_depth: 20
-  min_samples_split: 5
-  class_weight: "balanced"
-  random_state: 42
-  calibrate_probabilities: true
-  min_calibration_samples: 20
-  default_threshold: 0.50
-  tuning_grid:
-    n_estimators: [100, 200]
-    max_depth: [10, 20]
-
-vuln_neural:
-  model_name: "VulnNeural"
-  model_version: "1.0.0"
-  hidden_dims: [128, 64]
-  dropout: 0.2
-  learning_rate: 0.001
-  weight_decay: 0.0001
-  batch_size: 32
-  max_epochs: 100
-  early_stopping_patience: 10
-  use_pos_weight: true
-  device: "auto"
-  default_threshold: 0.50
-
-vuln_reason:
-  model_name: "VulnReason"
-  model_version: "1.0.0"
-  ollama_base_url: "http://127.0.0.1:11434"
-  llm_model: "qwen2.5:7b-instruct"
-  embed_model: "nomic-embed-text"
+inference:
   temperature: 0.0
-  top_k: 5
-  chunk_size_chars: 800
-  chunk_overlap_chars: 120
-  timeout_seconds: 120
-  ablation_retrieval_off: false
-  confidence_policy: "null_unless_calibrated"
+  context_length: 4096
+  max_output_tokens: 1024
+  top_p: 0.9
 
-rule_baseline:
-  model_name: "DeterministicRuleBaseline"
-  model_version: "1.0.0"
+models:
+  vulnreason_qwen:
+    display_name: Qwen 2.5 7B
+    provider: ollama
+    model: qwen2.5:7b
+    enabled: true
+
+  vulnreason_llama:
+    display_name: Llama 3.1 8B
+    provider: ollama
+    model: llama3.1:8b
+    enabled: true
+
+  vulnreason_mistral:
+    display_name: Mistral 7B
+    provider: ollama
+    model: mistral:7b
+    enabled: true
+
+experiment:
+  seeds: [42, 101, 202, 303, 404]
+  repetitions: 5
+  rag_enabled: true
+  rag_ablation_enabled: true
+  deterministic_verification: true
+  human_verification: true
+  manual_baseline: true
+  deterministic_baseline: true

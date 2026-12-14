@@ -1,0 +1,115 @@
+{
+  "provenance": "SYNTHETIC_DEMO \u2014 NOT EXPERIMENTAL EVIDENCE",
+  "trial_seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "validity_note": "Five random seeds measure repeated-run consistency only, not independent target applications.",
+  "models": {
+    "VulnForest": {
+      "precision": {
+        "mean": 0.864,
+        "median": 0.8667,
+        "std": 0.0258,
+        "min": 0.8333,
+        "max": 0.8889,
+        "iqr": 0.0468
+      },
+      "recall": {
+        "mean": 0.76,
+        "median": 0.8,
+        "std": 0.0652,
+        "min": 0.65,
+        "max": 0.8,
+        "iqr": 0.05
+      },
+      "f1": {
+        "mean": 0.8074,
+        "median": 0.8205,
+        "std": 0.042,
+        "min": 0.7429,
+        "max": 0.8421,
+        "iqr": 0.0526
+      },
+      "inference_seconds": {
+        "mean": 0.1276,
+        "median": 0.1364,
+        "std": 0.0258,
+        "min": 0.0934,
+        "max": 0.1568,
+        "iqr": 0.0333
+      }
+    },
+    "VulnNeural": {
+      "precision": {
+        "mean": 0.8329,
+        "median": 0.8235,
+        "std": 0.0329,
+        "min": 0.8095,
+        "max": 0.8889,
+        "iqr": 0.0238
+      },
+      "recall": {
+        "mean": 0.79,
+        "median": 0.8,
+        "std": 0.0652,
+        "min": 0.7,
+        "max": 0.85,
+        "iqr": 0.1
+      },
+      "f1": {
+        "mean": 0.8094,
+        "median": 0.8293,
+        "std": 0.0355,
+        "min": 0.7567,
+        "max": 0.8421,
+        "iqr": 0.0398
+      },
+      "inference_seconds": {
+        "mean": 0.299,
+        "median": 0.2769,
+        "std": 0.0648,
+        "min": 0.231,
+        "max": 0.3713,
+        "iqr": 0.1122
+      }
+    },
+    "VulnReason": {
+      "precision": {
+        "mean": 0.9344,
+        "median": 0.9412,
+        "std": 0.0434,
+        "min": 0.8947,
+        "max": 1.0,
+        "iqr": 0.0465
+      },
+      "recall": {
+        "mean": 0.81,
+        "median": 0.8,
+        "std": 0.0418,
+        "min": 0.75,
+        "max": 0.85,
+        "iqr": 0.05
+      },
+      "f1": {
+        "mean": 0.8661,
+        "median": 0.8649,
+        "std": 0.0061,
+        "min": 0.8571,
+        "max": 0.8718,
+        "iqr": 0.0069
+      },
+      "inference_seconds": {
+        "mean": 25.5986,
+        "median": 25.7133,
+        "std": 2.0768,
+        "min": 22.2088,
+        "max": 27.645,
+        "iqr": 1.2693
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+verification:
+  rule_version: "1.0.0"
+  outcomes:
+    - SUPPORTED
+    - INCONCLUSIVE
+    - REJECTED
+  preserve_rejected_findings: true
+  categories:
+    - SQL injection
+    - XSS
+    - SSTI
+    - IDOR
+    - broken access control
+    - path traversal
+    - authentication weaknesses
+    - hardcoded credentials
+    - security misconfiguration
+    - sensitive data exposure
+    - CSRF
+    - SSRF

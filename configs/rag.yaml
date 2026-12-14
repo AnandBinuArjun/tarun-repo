@@ -1,0 +1,19 @@
+corpus:
+  sources:
+    - MITRE CWE
+    - OWASP Top 10
+    - OWASP Web Security Testing Guide
+    - NVD
+  forbidden_patterns:
+    - ground_truth
+    - evaluator_private
+    - bloghub-lab-master/source
+    - verifier
+    - manual_baseline
+
+retrieval:
+  backend: faiss_flat_ip_with_numpy_fallback
+  chunk_size_chars: 900
+  chunk_overlap_chars: 120
+  top_k: 4
+  embedding_dimension: 256

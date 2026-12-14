@@ -566,6 +566,26 @@ export default function App() {
           </section>
         )}
 
+        {page === "models" && (
+          <section aria-labelledby="models-heading">
+            <h1 id="models-heading">LLM Model Registry (Ollama)</h1>
+            <div className="grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
+              {[
+                { id: "vulnreason_qwen", name: "Qwen 2.5 7B", tag: "qwen2.5:7b" },
+                { id: "vulnreason_llama", name: "Llama 3.1 8B", tag: "llama3.1:8b" },
+                { id: "vulnreason_mistral", name: "Mistral 7B", tag: "mistral:7b" },
+              ].map((m) => (
+                <div key={m.id} className="card">
+                  <h3>{m.name}</h3>
+                  <p>ID: <code>{m.id}</code></p>
+                  <p>Ollama Tag: <code>{m.tag}</code></p>
+                  <p>Status: <code>{deps?.ollama === "ok" ? "ready" : (deps?.ollama ?? "blocked_ollama_unavailable")}</code></p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {page === "manual" && (
           <section>
             <h1>Manual Baseline</h1>
