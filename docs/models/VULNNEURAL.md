@@ -1,21 +1,15 @@
-# VulnNeural — PyTorch Deep Neural Network
+# VulnNeural — Archived Legacy Model
 
-## Table of Contents
+> **Status**: **ARCHIVED (`070e772`)** — Legacy PyTorch MLP implementation (`train_neural.py`, `test_neural.py`) was moved to `archive/legacy_ml_20261214/` during the AIPT-RF **LLM-Only Architecture Migration**.
 
-- [1. Architecture & Design](#1-architecture-&-design)
-- [2. Configuration & Metrics](#2-configuration-&-metrics)
+## 1. Current Active Suite
+AIPT-RF now evaluates exclusively three local Ollama LLMs against the authorised **BlogHub** laboratory (`bloghub-lab-01`, `http://127.0.0.1:5001`), alongside the **Deterministic Verification Engine**, **Deterministic Rule Baseline**, and **Human Manual Baseline**:
 
-## 1. Architecture & Design
+- **Qwen 2.5 7B** (`vulnreason_qwen` / `qwen2.5:7b`)
+- **Llama 3.1 8B** (`vulnreason_llama` / `llama3.1:8b`)
+- **Mistral 7B** (`vulnreason_mistral` / `mistral:7b`)
 
-PyTorch `VulnMLP` (`src/aipt/train_neural.py`) trained with `masked_bce_with_logits_loss` (masking unknown labels separately from absent), `AdamW` optimiser, and early stopping on validation loss.
-
-- **Demo Study Mean Metrics (SYNTHETIC_DEMO — NOT EXPERIMENTAL EVIDENCE)**: Precision `0.8329`, Recall `0.79`, F1 `0.8094`, Training `3.391s`, Inference `0.299s`.
-
-## 2. Configuration & Metrics
-
-All configurations are pinned in `configs/models.yaml` and verified by `tests/unit/test_{forest,neural,rag}.py`.
-
-## Related Documentation
-
-- `configs/models.yaml`
-- `reports/comparison/COMPARATIVE_ANALYSIS_REPORT.md`
+## 2. Related Documentation
+- [LLM_ONLY_OVERVIEW.md](LLM_ONLY_OVERVIEW.md)
+- [MODEL_COMPARISON.md](MODEL_COMPARISON.md)
+- [../../configs/models.yaml](../../configs/models.yaml)

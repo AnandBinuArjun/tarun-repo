@@ -1,19 +1,15 @@
 # Model Selection Rationale
 
-## Table of Contents
+## 1. Current Three-LLM Selection
+Following the LLM-only migration (`070e772`), AIPT-RF compares three independent 7B–8B local instruction-tuned LLMs running via Ollama (`http://127.0.0.1:11434`) to evaluate accuracy, RAG lift, verification overhead, and resource efficiency on identical frozen **BlogHub** evidence:
 
-- [1. Architecture & Design](#1-architecture-&-design)
-- [2. Configuration & Metrics](#2-configuration-&-metrics)
+- **Qwen 2.5 7B** (`qwen2.5:7b`) — strong structured JSON adherence and reasoning density.
+- **Llama 3.1 8B** (`llama3.1:8b`) — widely adopted open-weights baseline for security reasoning.
+- **Mistral 7B** (`mistral:7b`) — fast inference footprint for resource-constrained local hosts.
 
-## 1. Architecture & Design
+Legacy classical ML/MLP models (`VulnForest`, `VulnNeural`) were archived under `archive/legacy_ml_20261214/` so the primary comparative study focuses squarely on **RQ1–RQ3** for local LLM-assisted assessment versus human manual testing and a deterministic rule baseline.
 
-Three distinct paradigms—tree ensemble (`VulnForest`), neural MLP (`VulnNeural`), and retrieval-augmented LLM (`VulnReason`)—enable rigorous speed-vs-context comparisons.
-
-## 2. Configuration & Metrics
-
-All configurations are pinned in `configs/models.yaml` and verified by `tests/unit/test_{forest,neural,rag}.py`.
-
-## Related Documentation
-
-- `configs/models.yaml`
-- `reports/comparison/COMPARATIVE_ANALYSIS_REPORT.md`
+## 2. Related Documentation
+- [LLM_ONLY_OVERVIEW.md](LLM_ONLY_OVERVIEW.md)
+- [MODEL_COMPARISON.md](MODEL_COMPARISON.md)
+- [../../configs/models.yaml](../../configs/models.yaml)

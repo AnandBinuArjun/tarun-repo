@@ -1,19 +1,8 @@
-# Model Training Protocol
+# Model Training Protocol (Superseded — LLM-Only Architecture)
 
-## Table of Contents
+> **Status**: **SUPERSEDED (`070e772`)** — AIPT-RF no longer trains local classical ML or PyTorch MLP models (`VulnForest` and `VulnNeural` were archived to `archive/legacy_ml_20261214/`).
 
-- [1. Architecture & Design](#1-architecture-&-design)
-- [2. Configuration & Metrics](#2-configuration-&-metrics)
+## 1. Current Protocol
+The active framework evaluates three pre-trained local Ollama LLMs (**Qwen 2.5 7B**, **Llama 3.1 8B**, **Mistral 7B**) in **zero-shot + defensive RAG** mode across seeds `[42, 101, 202, 303, 404]` (`configs/models.yaml`, `configs/rag.yaml`). No fine-tuning or BlogHub source-code exposure is permitted.
 
-## 1. Architecture & Design
-
-Strict train-only preprocessing fit, validation-only threshold selection, and frozen held-out test evaluation across seeds `[42, 101, 202, 303, 404]`.
-
-## 2. Configuration & Metrics
-
-All configurations are pinned in `configs/models.yaml` and verified by `tests/unit/test_{forest,neural,rag}.py`.
-
-## Related Documentation
-
-- `configs/models.yaml`
-- `reports/comparison/COMPARATIVE_ANALYSIS_REPORT.md`
+See [MODEL_INFERENCE_PROTOCOL.md](MODEL_INFERENCE_PROTOCOL.md) for the active inference pipeline.
